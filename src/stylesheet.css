@@ -90,3 +90,60 @@
 .ec-style-dark .ec-btn, .ec-style-dark .ec-chip, .ec-style-dark .ec-act { background-color: rgba(255, 255, 255, 0.1); color: #ffffff; }
 .ec-style-dark .ec-btn:hover, .ec-style-dark .ec-chip:hover, .ec-style-dark .ec-act:hover { background-color: rgba(255, 255, 255, 0.18); }
 .ec-style-dark .ec-chip-box, .ec-style-dark .ec-sub { background-color: rgba(0, 0, 0, 0.25); }
+
+/* ---- Widgets da area de trabalho (estilos do desenho do Codex + ASCII) ---- */
+.ec-desktop-widget { background-color: rgba(0, 0, 0, 0.01); color: #cad3f5; spacing: 2px; padding: 1px; }
+.ec-desktop-time { color: currentColor; font-size: 1em; font-weight: 800; font-feature-settings: "tnum"; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); }
+.ec-desktop-date { color: #cad3f5; font-size: 0.34em; font-weight: 500; }
+.ec-desktop-glass { background-color: rgba(30, 32, 48, 0.82); border: 1px solid #494d64; border-radius: 16px; padding: 12px 16px; }
+.ec-desktop-glass .ec-desktop-date { margin-top: 3px; }
+.ec-desktop-editorial { spacing: 12px; }
+.ec-desktop-mark { width: 4px; height: 1.35em; margin-top: 2px; border-radius: 2px; }
+.ec-desktop-editorial .ec-desktop-date { margin-top: 2px; }
+.ec-desktop-sketch { border: 3px solid #8aadf4; border-radius: 48px; padding: 7px 17px; }
+.ec-desktop-sketch .ec-desktop-date { margin-top: 1px; }
+.ec-desktop-stack .ec-desktop-time { font-size: 1.12em; }
+.ec-desktop-stack .ec-desktop-date { font-size: 0.4em; }
+.ec-desktop-ascii { spacing: 6px; }
+.ec-desktop-ascii .ec-desktop-time { font-family: monospace; font-size: 0.24em; font-weight: 400; text-shadow: 0 0 10px rgba(0, 0, 0, 0.6); }
+.ec-desktop-ascii .ec-desktop-date { font-family: monospace; font-size: 0.26em; font-weight: 700; color: currentColor; }
+.ec-desktop-dragging { opacity: 0.82; }
+
+.ec-accent-blue { color: #8aadf4; }
+.ec-accent-lavender { color: #b7bdf8; }
+.ec-accent-green { color: #a6da95; }
+.ec-accent-yellow { color: #eed49f; }
+.ec-accent-red { color: #ed8796; }
+.ec-accent-peach { color: #f5a97f; }
+.ec-accent-pink { color: #f5bde6; }
+.ec-accent-mauve { color: #c6a0f6; }
+.ec-accent-teal { color: #8bd5ca; }
+.ec-accent-sky { color: #91d7e3; }
+.ec-accent-sapphire { color: #7dc4e4; }
+.ec-accent-rosewater { color: #f4dbd6; }
+
+/* St nao entende currentColor em borda/fundo: a cor do contorno e da barra sai de cada destaque. */
+.ec-desktop-sketch.ec-accent-blue { border-color: #8aadf4; }
+.ec-desktop-editorial.ec-accent-blue .ec-desktop-mark { background-color: #8aadf4; }
+.ec-desktop-sketch.ec-accent-lavender { border-color: #b7bdf8; }
+.ec-desktop-editorial.ec-accent-lavender .ec-desktop-mark { background-color: #b7bdf8; }
+.ec-desktop-sketch.ec-accent-green { border-color: #a6da95; }
+.ec-desktop-editorial.ec-accent-green .ec-desktop-mark { background-color: #a6da95; }
+.ec-desktop-sketch.ec-accent-yellow { border-color: #eed49f; }
+.ec-desktop-editorial.ec-accent-yellow .ec-desktop-mark { background-color: #eed49f; }
+.ec-desktop-sketch.ec-accent-red { border-color: #ed8796; }
+.ec-desktop-editorial.ec-accent-red .ec-desktop-mark { background-color: #ed8796; }
+.ec-desktop-sketch.ec-accent-peach { border-color: #f5a97f; }
+.ec-desktop-editorial.ec-accent-peach .ec-desktop-mark { background-color: #f5a97f; }
+.ec-desktop-sketch.ec-accent-pink { border-color: #f5bde6; }
+.ec-desktop-editorial.ec-accent-pink .ec-desktop-mark { background-color: #f5bde6; }
+.ec-desktop-sketch.ec-accent-mauve { border-color: #c6a0f6; }
+.ec-desktop-editorial.ec-accent-mauve .ec-desktop-mark { background-color: #c6a0f6; }
+.ec-desktop-sketch.ec-accent-teal { border-color: #8bd5ca; }
+.ec-desktop-editorial.ec-accent-teal .ec-desktop-mark { background-color: #8bd5ca; }
+.ec-desktop-sketch.ec-accent-sky { border-color: #91d7e3; }
+.ec-desktop-editorial.ec-accent-sky .ec-desktop-mark { background-color: #91d7e3; }
+.ec-desktop-sketch.ec-accent-sapphire { border-color: #7dc4e4; }
+.ec-desktop-editorial.ec-accent-sapphire .ec-desktop-mark { background-color: #7dc4e4; }
+.ec-desktop-sketch.ec-accent-rosewater { border-color: #f4dbd6; }
+.ec-desktop-editorial.ec-accent-rosewater .ec-desktop-mark { background-color: #f4dbd6; }
