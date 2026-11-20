@@ -360,6 +360,11 @@ async function run() {
       { id: 'd', kind: 'timer', style: 'sketch', accent: 'mauve', size: 34, x: 60, y: 45 },
       { id: 'e', kind: 'clock', style: 'editorial', accent: 'blue', size: 44, x: 60, y: 75 },
     ]);
+    const bgPath = GLib.getenv('EC_SHOT_BG');
+    if (bgPath) {
+      const bg = new Gio.Settings({ schema_id: 'org.gnome.desktop.background' });
+      for (const k of ['picture-uri', 'picture-uri-dark']) bg.set_string(k, `file://${bgPath}`);
+    }
     try { Main.welcomeDialog?.close?.(); } catch (_e) { /* sem dialogo de boas-vindas */ }
     Main.overview.hide();
     await wait(1200);
