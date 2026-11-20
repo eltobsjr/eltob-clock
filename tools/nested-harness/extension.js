@@ -322,7 +322,7 @@ async function run() {
   const wjson = list => s.set_string('desktop-widgets', JSON.stringify(list));
   s.reset('desktop-widgets');
   await wait(300);
-  check('widget padrao: 1 relogio ASCII', widgets().length === 1 && widgets()[0].has_style_class_name('ec-desktop-ascii'), widgets().map(w => w.style_class).join());
+  check('widget padrao: 1 painel ASCII', widgets().length === 1 && widgets()[0].has_style_class_name('ec-desktop-ascii'), widgets().map(w => w.style_class).join());
   const asciiText = widgets()[0]?.get_children()[0]?.text ?? '';
   check('relogio ASCII tem 5 linhas de blocos', asciiText.split('\n').length === 5 && asciiText.includes('█'), asciiText.split('\n').length);
   wjson([
@@ -354,8 +354,7 @@ async function run() {
   if (GLib.getenv('EC_SHOT_DIR')) {
     inst()._desk._client = fakeWeatherClient();
     wjson([
-      { id: 'a', kind: 'clock', style: 'ascii', accent: 'green', size: 56, x: 8, y: 12 },
-      { id: 'b', kind: 'date', style: 'ascii', accent: 'peach', size: 40, x: 8, y: 52 },
+      { id: 'a', kind: 'panel', style: 'ascii', accent: 'green', size: 56, x: 6, y: 10 },
       { id: 'c', kind: 'weather', style: 'glass', accent: 'sky', size: 34, x: 60, y: 12 },
       { id: 'd', kind: 'timer', style: 'sketch', accent: 'mauve', size: 34, x: 60, y: 45 },
       { id: 'e', kind: 'clock', style: 'editorial', accent: 'blue', size: 44, x: 60, y: 75 },
