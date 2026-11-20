@@ -7,23 +7,25 @@ ultimo-devtrack: "2026-11-20"
 # Estado — EltobClock
 
 ## Agora
-- `main` no commit `438f4b2` (local, sem push): v1.2.0 não lançada, com laboratório do relógio **e widgets da área de trabalho** (relógio, data, timer, cronômetro, clima; 6 estilos, inclusive ASCII).
-- Extensão instalada em `~/.local/share/gnome-shell/extensions/eltob-clock@eltobsjr.gmail.com` já com os widgets, mas **só carrega depois de sair e entrar na sessão** (Wayland).
-- O trabalho do Codex (branch `feat/desktop-clock-widget`, commit `e95b4b1`) foi desfeito na instalação; a branch e o worktree continuam existindo.
+- `main` limpa, **sem push**: v1.2.0 não lançada, com laboratório do relógio e **widgets da área de trabalho** (painel ASCII de hora, data e clima como padrão; relógio, data, timer, cronômetro e clima; 6 estilos).
+- Clima fixo em **Picos, PI** (local avulso por coordenadas em `org.gnome.shell.weather`); localização automática desligada, inclusive como padrão da extensão.
+- Extensão instalada em `~/.local/share/gnome-shell/extensions/eltob-clock@eltobsjr.gmail.com`, igual ao `src/`. O dono vai reiniciar o PC para carregá-la.
+- Branch e worktree do Codex foram apagados; só existe a `main`.
 
 ## Próximo passo
-Sair e entrar na sessão, conferir os widgets no fundo real e ajustar o estilo ASCII (opacidade do pontilhado, espaçamento).
+Depois do login: conferir os widgets no fundo real e o clima de Picos (barra, popup e painel). Ajustar o ASCII se o pontilhado `░░` ficar fraco ou o tamanho ruim.
 
 ## Bloqueios e dependências
 - Push/merge: só com OK explícito do dono.
-- Decisão do dono: apagar ou manter a branch/worktree do Codex.
 
 ## Pendências abertas
-- Revisar e publicar as capturas com o fundo real (`EC_SHOT_BG=~/.config/background EC_SHOT_DIR=<pasta> tools/nested-smoke-test.sh`).
+- Conferir o clima de Picos na barra, no popup e no painel (se aparecer outra cidade, investigar).
 - Rodar `tools/release-publish.sh` só depois de conferir (veio do upstream).
 
 ## Fatos voláteis
-- `Clutter.DragAction`/`ClickAction` não existem neste GNOME: arrasto e clique dos widgets são manuais (verificado em 2026-11-20).
-- O St não entende `currentColor` em borda e fundo (verificado em 2026-11-20).
-- Testes: node (clockfmt 10, layoutlogic 13, timerlogic 9, widgetlogic 7), `prefs-test.sh`, `validate.sh` e `nested-smoke-test.sh` passando em 2026-11-20.
+- `Clutter.DragAction`/`ClickAction` não existem neste GNOME: arrasto e clique dos widgets são manuais (2026-11-20).
+- O St não entende `currentColor` em borda e fundo (2026-11-20).
+- Picos não está no banco do libgweather por nome; usa-se local avulso com coordenadas (-7.0769, -41.4669) (2026-11-20).
+- Capturas com o fundo do dono: `EC_SHOT_BG=~/.config/background EC_SHOT_DIR=<pasta> tools/nested-smoke-test.sh`.
+- Testes passando em 2026-11-20: node (clockfmt 10, layoutlogic 13, timerlogic 9, widgetlogic 7), `prefs-test.sh`, `validate.sh`, `nested-smoke-test.sh`.
 - Fonte: `devtrack/2026-11-20.md`.
