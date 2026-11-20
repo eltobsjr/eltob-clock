@@ -33,7 +33,7 @@ export const DEFAULT_CLOCK_FORMAT = '%H:%M';
 export const MAX_FORMAT_LENGTH = 64;
 
 export const DEFAULT_WIDGETS = [{
-  id: 'w1', kind: 'panel', style: 'ascii', accent: 'green', size: 48, x: 50, y: 35, format: DEFAULT_CLOCK_FORMAT, showDate: true,
+  id: 'w1', kind: 'panel', style: 'ascii', accent: 'green', size: 48, x: 3, y: 6, format: DEFAULT_CLOCK_FORMAT, showDate: true,
 }];
 
 const clamp = (v, lo, hi, dflt) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.round(v))) : dflt);

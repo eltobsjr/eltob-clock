@@ -9,6 +9,7 @@ ultimo-devtrack: "2026-11-20"
 ## Agora
 - `main` limpa, **sem push**: v1.2.0 não lançada, com laboratório do relógio e **widgets da área de trabalho** (painel ASCII de hora, data e clima como padrão; relógio, data, timer, cronômetro e clima; 6 estilos).
 - Clima fixo em **Picos, PI** (local avulso por coordenadas em `org.gnome.shell.weather`); localização automática desligada, inclusive como padrão da extensão.
+- Widget padrão no canto superior esquerdo (x=3, y=6, em % da tela); a posição arrastada persiste entre logins.
 - Extensão instalada em `~/.local/share/gnome-shell/extensions/eltob-clock@eltobsjr.gmail.com`, igual ao `src/`. O dono vai reiniciar o PC para carregá-la.
 - Branch e worktree do Codex foram apagados; só existe a `main`.
 

@@ -58,7 +58,7 @@
       <description>Where the clock sits in the top bar: center (default), next to Activities on the left, or on the right before the system icons.</description>
     </key>
     <key name="desktop-widgets" type="s">
-      <default>'[{"id":"w1","kind":"panel","style":"ascii","accent":"green","size":48,"x":50,"y":35,"format":"%H:%M","showDate":true}]'</default>
+      <default>'[{"id":"w1","kind":"panel","style":"ascii","accent":"green","size":48,"x":3,"y":6,"format":"%H:%M","showDate":true}]'</default>
       <summary>Desktop widgets</summary>
       <description>JSON list of the widgets drawn on the desktop background (kind, style, accent, size, position, format). Edited on the Widgets page; an empty list shows none.</description>
     </key>
