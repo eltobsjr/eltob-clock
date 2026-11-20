@@ -317,12 +317,61 @@ async function run() {
   check('only-topbar off ainda formata', clock() === fmt('%d/%m/%Y %H:%M:%S'), clock());
   s.set_boolean('only-topbar', true);
 
+  // ── Widgets da area de trabalho ────────────────────────────────────
+  const widgets = () => findByClass(Main.layoutManager._backgroundGroup, 'ec-desktop-widget');
+  const wjson = list => s.set_string('desktop-widgets', JSON.stringify(list));
+  s.reset('desktop-widgets');
+  await wait(300);
+  check('widget padrao: 1 relogio ASCII', widgets().length === 1 && widgets()[0].has_style_class_name('ec-desktop-ascii'), widgets().map(w => w.style_class).join());
+  const asciiText = widgets()[0]?.get_children()[0]?.text ?? '';
+  check('relogio ASCII tem 5 linhas de blocos', asciiText.split('\n').length === 5 && asciiText.includes('█'), asciiText.split('\n').length);
+  wjson([
+    { id: 'a', kind: 'clock', style: 'glass', accent: 'peach', size: 40, x: 0, y: 0 },
+    { id: 'b', kind: 'date', style: 'editorial', accent: 'green', size: 36, x: 100, y: 100 },
+    { id: 'c', kind: 'weather', style: 'minimal', accent: 'sky', size: 30, x: 50, y: 50 },
+    { id: 'd', kind: 'timer', style: 'stack', accent: 'mauve', size: 30, x: 10, y: 80 },
+    { id: 'e', kind: 'stopwatch', style: 'sketch', accent: 'lavender', size: 30, x: 80, y: 10 },
+  ]);
+  await wait(400);
+  check('5 widgets de tipos e estilos diferentes', widgets().length === 5, widgets().length);
+  const mon = Main.layoutManager.primaryMonitor;
+  check('posicao 0/0 e 100/100 dentro da tela',
+    widgets()[0].x === mon.x && widgets()[0].y === mon.y &&
+    widgets()[1].x + widgets()[1].width <= mon.x + mon.width + 1 && widgets()[1].y + widgets()[1].height <= mon.y + mon.height + 1,
+    widgets().map(w => `${w.x},${w.y}`).join(' '));
+  wjson([{ id: 'a', kind: 'clock', style: 'glass', accent: 'peach', size: 40, x: 50, y: 50 }]);
+  await wait(300);
+  check('remover widgets', widgets().length === 1);
+  wjson([]);
+  await wait(300);
+  check('lista vazia: nenhum widget', widgets().length === 0);
+  s.set_string('desktop-widgets', 'lixo');
+  await wait(300);
+  check('JSON quebrado volta ao padrao', widgets().length === 1);
+  s.reset('desktop-widgets');
+  await wait(200);
+
+  if (GLib.getenv('EC_SHOT_DIR')) {
+    inst()._desk._client = fakeWeatherClient();
+    wjson([
+      { id: 'a', kind: 'clock', style: 'ascii', accent: 'green', size: 56, x: 8, y: 12 },
+      { id: 'b', kind: 'date', style: 'ascii', accent: 'peach', size: 40, x: 8, y: 52 },
+      { id: 'c', kind: 'weather', style: 'glass', accent: 'sky', size: 34, x: 60, y: 12 },
+      { id: 'd', kind: 'timer', style: 'sketch', accent: 'mauve', size: 34, x: 60, y: 45 },
+      { id: 'e', kind: 'clock', style: 'editorial', accent: 'blue', size: 44, x: 60, y: 75 },
+    ]);
+    try { Main.welcomeDialog?.close?.(); } catch (_e) { /* sem dialogo de boas-vindas */ }
+    Main.overview.hide();
+    await wait(1200);
+    await snap(`${GLib.getenv('EC_SHOT_DIR')}/widgets-desktop.png`);
+  }
   // ── Desativar devolve tudo; reativar refaz ─────────────────────────
   await Main.extensionManager.disableExtension(UUID);
   await wait(300);
   check('desativar devolve o relogio de onde saiu (esquerda -> centro)', dm.container.get_parent() === Main.panel._centerBox);
   check('desativar restaura o relogio', clock() === dm._clock.clock && dm._clockDisplay.visible, `${clock()} vs ${dm._clock.clock}`);
   check('coluna removida', findByClass(hbox(), 'ec-col').length === 0);
+  check('widgets removidos ao desativar', widgets().length === 0);
   check('compositor removido', findByClass(dm, 'ec-bar').length === 0);
   check('cartao de clima removido', findByClass(dm._displaysSection.get_parent(), 'ec-weather').length === 0);
   check('secoes nativas de volta', dm._displaysSection.visible === Main.sessionMode.allowSettings);

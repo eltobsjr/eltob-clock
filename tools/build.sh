@@ -21,6 +21,9 @@ FILES=(
   layoutlogic.js
   clockfmt.js
   labs.js
+  widgetlogic.js
+  desktopwidgets.js
+  widgetsprefs.js
   anim.js
   stylesheet.css
   icons/eltob-clock-symbolic.svg

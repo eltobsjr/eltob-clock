@@ -13,6 +13,7 @@ import { formatNow, formatShowsSeconds } from './presets.js';
 import { ClockState } from './clockstate.js';
 import { PopupLayout } from './popup.js';
 import { BarComposer } from './barcomposer.js';
+import { DesktopWidgets } from './desktopwidgets.js';
 
 // Labels fora do DateMenu da barra so sao tomados quando parecem um relogio inteiro
 // ("qua 13:17", "22/10 1:17 PM") ou tem classe/nome "clock". O relogio do GNOME escreve "13‎∶24".
@@ -65,6 +66,7 @@ export default class EltobClockExtension extends Extension {
     this._bar = null;
 
     this._attachPopup();
+    this._desk = new DesktopWidgets(this._settings, this._state ?? null, this._client ?? null);
     this._applyPosition();
 
     this._settingsChangedIds = [
@@ -105,6 +107,8 @@ export default class EltobClockExtension extends Extension {
       this._settings.disconnect(id);
     this._settingsChangedIds = null;
 
+    this._desk?.destroy();
+    this._desk = null;
     this._restorePosition();
     this._detachPopup();
     this._unhookAll();

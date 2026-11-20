@@ -10,13 +10,14 @@ import {
   formatNow, formatShowsSeconds, isValidFormat,
 } from './presets.js';
 import { buildLabs } from './labs.js';
+import { buildWidgetsPage } from './widgetsprefs.js';
 
 const REPO_URL = 'https://github.com/eltobsjr/eltob-clock';
 const UPSTREAM_URL = 'https://github.com/nickotmazgin/Linux-Numeric-Date-And-Clock';
 const AUTHOR = 'Nick Otmazgin (original), fork de Eltob';
 const SETTING_KEYS = [
   'format-string', 'update-interval', 'only-topbar', 'smooth-second', 'menu-style',
-  'timer-sound', 'weather-auto-location', 'bar-layout', 'popup-col2', 'popup-col3', 'clock-position', 'lab-config',
+  'timer-sound', 'weather-auto-location', 'bar-layout', 'popup-col2', 'popup-col3', 'clock-position', 'lab-config', 'desktop-widgets',
 ];
 const CHEATSHEET = [
   ['%d / %m / %Y', 'Day · month · year (22 / 10 / 2026)'],
@@ -239,9 +240,11 @@ export default class EltobClockPrefs extends ExtensionPreferences {
     pageAbout.add(groupLinks);
 
     const labs = buildLabs(settings);
+    const widgets = buildWidgetsPage(settings, _);
     window.add(labs.labPage);
     window.add(pageSettings);
     for (const pg of labs.pages) window.add(pg);
+    window.add(widgets.page);
     window.add(pageAbout);
     // O botão "Sobre" do popup pede a página Sobre.
     if (settings.get_string('prefs-page') === 'about') {
@@ -280,6 +283,7 @@ export default class EltobClockPrefs extends ExtensionPreferences {
       if (previewTimer) GLib.source_remove(previewTimer);
       previewTimer = 0;
       labs.dispose();
+      widgets.dispose();
       for (const id of settingsIds)
         settings.disconnect(id);
       return false;
