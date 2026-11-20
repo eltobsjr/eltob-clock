@@ -1,24 +1,29 @@
 ---
 tipo: estado
-atualizado: 2026-11-16
-ultimo-devtrack: "2026-11-13"
-origem: rascunho gerado na migração a partir do último devtrack (o /devtrack reescreve)
+atualizado: 2026-11-20
+ultimo-devtrack: "2026-11-20"
 ---
 
 # Estado — EltobClock
 
 ## Agora
-Último trabalho registrado: **Devtrack 2026-11-13 — eltob-clock (fork do Numeric Clock)** (2026-11-13).
-- Fork do Numeric Clock v17.7.0 (nickotmazgin, MIT; fonte: GitHub, NÃO a listagem velha do extensions.gnome.org 8566). Remoto upstream = original; origin ainda não existe (criar github.com/eltobsjr/eltob-clock só com OK). - Funções novas: (1) cronômetro e timer no menu do relógio (iniciar/pausar/zerar, durações pronta…
+- `main` no commit `438f4b2` (local, sem push): v1.2.0 não lançada, com laboratório do relógio **e widgets da área de trabalho** (relógio, data, timer, cronômetro, clima; 6 estilos, inclusive ASCII).
+- Extensão instalada em `~/.local/share/gnome-shell/extensions/eltob-clock@eltobsjr.gmail.com` já com os widgets, mas **só carrega depois de sair e entrar na sessão** (Wayland).
+- O trabalho do Codex (branch `feat/desktop-clock-widget`, commit `e95b4b1`) foi desfeito na instalação; a branch e o worktree continuam existindo.
 
 ## Próximo passo
-Ler src/ inteiro; rodar tools/validate.sh e tools/build.sh no worktree.
+Sair e entrar na sessão, conferir os widgets no fundo real e ajustar o estilo ASCII (opacidade do pontilhado, espaçamento).
 
 ## Bloqueios e dependências
-- (não inferido; revise)
+- Push/merge: só com OK explícito do dono.
+- Decisão do dono: apagar ou manter a branch/worktree do Codex.
 
-## Pendências abertas no último devtrack
-- nenhuma registrada
+## Pendências abertas
+- Revisar e publicar as capturas com o fundo real (`EC_SHOT_BG=~/.config/background EC_SHOT_DIR=<pasta> tools/nested-smoke-test.sh`).
+- Rodar `tools/release-publish.sh` só depois de conferir (veio do upstream).
 
 ## Fatos voláteis
-- Este estado reflete o devtrack de 2026-11-13 (em 2026-11) — fonte: `devtrack/2026-11-13.md`
+- `Clutter.DragAction`/`ClickAction` não existem neste GNOME: arrasto e clique dos widgets são manuais (verificado em 2026-11-20).
+- O St não entende `currentColor` em borda e fundo (verificado em 2026-11-20).
+- Testes: node (clockfmt 10, layoutlogic 13, timerlogic 9, widgetlogic 7), `prefs-test.sh`, `validate.sh` e `nested-smoke-test.sh` passando em 2026-11-20.
+- Fonte: `devtrack/2026-11-20.md`.

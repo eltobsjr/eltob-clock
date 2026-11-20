@@ -1,6 +1,6 @@
 ---
 tipo: indice
-gerado: 2026-11-16
+gerado: 2026-11-20
 gerado-por: scripts/build_index.py
 ---
 
@@ -13,7 +13,8 @@ gerado-por: scripts/build_index.py
 
 - [[ESTADO]]
 
-## Devtracks (1)
+## Devtracks (2)
 `devtrack/`
 
+- [[devtrack/2026-11-20]] — 2026-11-20 — Volta ao estado antes do Codex e widgets da área de trabalho (estilo ASCII) · devtrack · 2026-11-20
 - [[devtrack/2026-11-13]] — Devtrack 2026-11-13 — eltob-clock (fork do Numeric Clock) · devtrack · 2026-11-13
