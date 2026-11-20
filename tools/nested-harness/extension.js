@@ -383,6 +383,17 @@ async function run() {
   await wait(500);
   check('reativar refaz a coluna e a barra', findByClass(hbox(), 'ec-col').length === 1 && findByClass(dm, 'ec-bar').length === 1);
 
+  // Reiniciar o shell (o login) tem de devolver o widget exatamente onde o dono o deixou.
+  wjson([{ id: 'a', kind: 'panel', style: 'ascii', accent: 'green', size: 48, x: 7, y: 9 }]);
+  await wait(300);
+  const posBefore = `${widgets()[0].x},${widgets()[0].y}`;
+  await Main.extensionManager.disableExtension(UUID);
+  await Main.extensionManager.enableExtension(UUID);
+  await wait(600);
+  check('widget volta ao mesmo canto depois de reiniciar', widgets().length === 1 && `${widgets()[0].x},${widgets()[0].y}` === posBefore, `${posBefore} -> ${widgets()[0]?.x},${widgets()[0]?.y}`);
+  s.reset('desktop-widgets');
+  await wait(200);
+
   for (let i = 0; i < 3; i++) {
     await Main.extensionManager.disableExtension(UUID);
     await Main.extensionManager.enableExtension(UUID);
