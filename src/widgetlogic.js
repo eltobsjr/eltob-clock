@@ -3,13 +3,14 @@
 // Os 5 estilos e as 12 cores de destaque vem do desenho do widget feito antes pelo Codex.
 
 export const WIDGET_KINDS = {
+  panel: 'Hora, data e clima',
   clock: 'Relógio',
   date: 'Data',
   timer: 'Timer',
   stopwatch: 'Cronômetro',
   weather: 'Clima',
 };
-export const KIND_ORDER = ['clock', 'date', 'timer', 'stopwatch', 'weather'];
+export const KIND_ORDER = ['panel', 'clock', 'date', 'timer', 'stopwatch', 'weather'];
 
 export const WIDGET_STYLES = {
   ascii: 'ASCII',
@@ -32,7 +33,7 @@ export const DEFAULT_CLOCK_FORMAT = '%H:%M';
 export const MAX_FORMAT_LENGTH = 64;
 
 export const DEFAULT_WIDGETS = [{
-  id: 'w1', kind: 'clock', style: 'ascii', accent: 'green', size: 48, x: 50, y: 35, format: DEFAULT_CLOCK_FORMAT, showDate: true,
+  id: 'w1', kind: 'panel', style: 'ascii', accent: 'green', size: 48, x: 50, y: 35, format: DEFAULT_CLOCK_FORMAT, showDate: true,
 }];
 
 const clamp = (v, lo, hi, dflt) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.round(v))) : dflt);
@@ -88,7 +89,7 @@ export function addWidget(list, kind) {
   const used = new Set(list.map(w => w.id));
   const step = list.length % 5;
   const w = cleanWidget({
-    kind, style: 'glass', accent: 'blue', size: kind === 'clock' ? 48 : 36,
+    kind, style: 'glass', accent: 'blue', size: kind === 'clock' || kind === 'panel' ? 48 : 36,
     x: 20 + step * 12, y: 15 + step * 14,
   }, freshId(used));
   w.id = freshId(used);

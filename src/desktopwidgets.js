@@ -170,6 +170,16 @@ export class DesktopWidgets {
         const d = weatherPillData(this._client);
         return { main: d?.temp ?? '--°', sub: d?.conditions || 'sem clima' };
       }
+      case 'panel': {
+        const d = weatherPillData(this._client);
+        let place = '';
+        try { place = this._client?.info?.location?.get_name?.() ?? ''; } catch { /* sem cidade */ }
+        const wx = d ? `${d.temp} ${d.conditions}`.trim() : 'sem clima';
+        return {
+          main: formatNow(w.format),
+          sub: `${dt.format('%A, %-d %B') ?? ''}\n${[wx, place].filter(Boolean).join(' · ')}`,
+        };
+      }
       default: // clock
         return {
           main: formatNow(w.format),
@@ -183,7 +193,7 @@ export class DesktopWidgets {
     const asc = it.data.style === 'ascii';
     if (asc) it.time.clutter_text.set_markup(asciiMarkup(main));
     else if (it.time.text !== main) it.time.text = main;
-    const subText = asc && sub ? `// ${sub.toUpperCase()}` : sub;
+    const subText = asc && sub ? sub.split('\n').map(l => `// ${l.toUpperCase()}`).join('\n') : sub;
     if (it.date.text !== subText) it.date.text = subText;
     it.date.visible = subText !== '';
   }

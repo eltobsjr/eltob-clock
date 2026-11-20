@@ -5,11 +5,11 @@ import * as W from '../../src/widgetlogic.js';
 let n = 0;
 function t(name, fn) { fn(); n++; console.log(`PASS ${name}`); }
 
-t('parseWidgets: JSON quebrado ou nao-lista vira o padrao (relogio ASCII)', () => {
+t('parseWidgets: JSON quebrado ou nao-lista vira o padrao (painel ASCII)', () => {
   for (const bad of ['', 'xx', '{}', 'null']) {
     const l = W.parseWidgets(bad);
     assert.equal(l.length, 1);
-    assert.equal(l[0].kind, 'clock');
+    assert.equal(l[0].kind, 'panel');
     assert.equal(l[0].style, 'ascii');
   }
 });
