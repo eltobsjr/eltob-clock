@@ -133,6 +133,8 @@ export default class EltobClockExtension extends Extension {
     if (pos === 'center' && !this._homeBox) return;
     const target = this._positionBox(pos);
     if (!target || actor.get_parent() === target) return;
+    // Preso direto no painel = outra extensao (Dash to Panel) posiciona o relogio; tirar de la quebra o layout.
+    if (actor.get_parent() === Main.panel) return;
     this._homeBox ??= actor.get_parent();  // caixa de origem, para devolver ao desativar
     actor.get_parent()?.remove_child(actor);
     // Esquerda: depois de Atividades e dos itens do shell. Direita: antes dos icones do sistema.
@@ -144,7 +146,7 @@ export default class EltobClockExtension extends Extension {
     const actor = this._dateMenu()?.container;
     const home = this._homeBox;
     this._homeBox = null;
-    if (!actor || !home || actor.get_parent() === home) return;
+    if (!actor || !home || actor.get_parent() === home || actor.get_parent() === Main.panel) return;
     actor.get_parent()?.remove_child(actor);
     home.add_child(actor);
   }
@@ -254,6 +256,8 @@ export default class EltobClockExtension extends Extension {
       return out;
     const skip = new Set([Main.messageTray]);
     if (this._popup?._col3) skip.add(this._popup._col3);
+    // Empilhado, a hora vira um rotulo so ("13:00"), que parece um relogio: e nosso, nao tomar.
+    if (this._bar?.vertical) skip.add(this._bar.actor);
     if (dm?.menu?.actor)
       skip.add(dm.menu.actor);
     for (const lab of stageLabels(skip)) {

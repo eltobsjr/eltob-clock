@@ -2,12 +2,16 @@
 // Composicao da barra: monta, ao lado do relogio, os blocos que o usuario escolheu nas preferencias
 // (hora ou data com formato proprio, timer, cronometro, clima, texto livre), cada um como texto ou pilula.
 import Clutter from 'gi://Clutter';
+import GLib from 'gi://GLib';
+import Pango from 'gi://Pango';
 import St from 'gi://St';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { formatNow } from './presets.js';
 import { formatDuration, timerLevel } from './timerlogic.js';
 import { cleanBar, parseBlock } from './layoutlogic.js';
 import { weatherPillData } from './weatherview.js';
 import { setShown } from './anim.js';
+import { bigClockFormats, bigClockMarkup, isVerticalPanel, stackText } from './vertical.js';
 
 const PILL_CLASS = {
   'pill-neutral': 'ec-pill-neutral',
@@ -24,12 +28,53 @@ export function styleClassFor(style, level = 'ok') {
   return `ec-pill ${PILL_CLASS[style] ?? 'ec-pill-neutral'}`;
 }
 
+// St.BoxLayout: `orientation` no GNOME 48+, `vertical` antes disso.
+function isBoxVertical(box) {
+  return box.orientation !== undefined ? box.orientation === Clutter.Orientation.VERTICAL : box.vertical;
+}
+
+function setBoxVertical(box, vertical) {
+  if (box.orientation !== undefined) box.orientation = vertical ? Clutter.Orientation.VERTICAL : Clutter.Orientation.HORIZONTAL;
+  else box.vertical = vertical;
+}
+
+// O Dash to Panel reorienta as caixas do painel por conta propria (e volta para horizontal quando o
+// conteudo ja empilhado cabe na largura); enquanto o painel for vertical, a caixa continua empilhada.
+function holdVertical(box, wanted = () => true) {
+  return ['notify::orientation', 'notify::vertical'].map(sig => box.connect(sig, () => {
+    if (wanted() && !isBoxVertical(box)) setBoxVertical(box, true);
+  }));
+}
+
+function stackLabel(label) {
+  label.x_align = Clutter.ActorAlign.CENTER;
+  label.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+  label.clutter_text.line_alignment = Pango.Alignment.CENTER;
+}
+
 class Block {
   constructor(spec, ctx) {
     this.spec = spec;
     this.ctx = ctx;
     this.actor = this._build();
     this.actor.y_align = Clutter.ActorAlign.CENTER;
+    if (ctx.vertical) this._stack();
+  }
+
+  _stack() {
+    this.actor.x_align = Clutter.ActorAlign.CENTER;
+    if (this.spec.kind === 'weather') {
+      setBoxVertical(this.actor, true);
+      holdVertical(this.actor);
+      this._icon.x_align = Clutter.ActorAlign.CENTER;
+      stackLabel(this._text);
+    } else {
+      stackLabel(this.actor);
+    }
+  }
+
+  _fit(text) {
+    return this.ctx.vertical ? stackText(text) : text;
   }
 
   _label(text = '') {
@@ -46,7 +91,7 @@ class Block {
       box.add_child(this._text);
       return box;
     }
-    return this._label(kind === 'text' ? payload : '');
+    return this._label(kind === 'text' ? this._fit(payload) : '');
   }
 
   /** Atualiza texto e visibilidade a partir do estado atual. */
@@ -55,39 +100,49 @@ class Block {
     const { state, settings, client } = this.ctx;
     switch (kind) {
       case 'time':
-        this.actor.text = formatNow(payload || settings.get_string('format-string'));
+        const format = payload || settings.get_string('format-string');
+        const big = this.ctx.vertical ? bigClockFormats(format) : null;
+        if (big)
+          this.actor.clutter_text.set_markup(bigClockMarkup(big.map(f => (f ? formatNow(f) : ''))));
+        else
+          this.actor.text = this._fit(formatNow(format));
         break;
       case 'text':
         break;
       case 'stopwatch': {
         const on = state.sw.running || state.sw.accumulated > 0;
-        setShown(this.actor, on, 'h');
-        if (on) this.actor.text = `⏱ ${formatDuration(state.swElapsed())}${state.sw.running ? '' : ' ⏸'}`;
+        this._setShown(on);
+        if (on) this.actor.text = this._fit(`⏱ ${formatDuration(state.swElapsed())}${state.sw.running ? '' : ' ⏸'}`);
         break;
       }
       case 'timer': {
         const on = state.tm.state !== 'idle';
-        setShown(this.actor, on, 'h');
+        this._setShown(on);
         if (on) {
           const paused = state.tm.state === 'paused';
           const level = paused ? 'neutral' : timerLevel(state.tmFraction());
           this.actor.style_class = style === 'auto' ? styleClassFor('auto', level) : styleClassFor(style);
-          this.actor.text = `⏳ ${formatDuration(state.tmRemainingShown())}${paused ? ' ⏸' : ''}`;
+          this.actor.text = this._fit(`⏳ ${formatDuration(state.tmRemainingShown())}${paused ? ' ⏸' : ''}`);
         }
         break;
       }
       case 'weather': {
         const d = weatherPillData(client);
-        setShown(this.actor, !!d, 'h');
+        this._setShown(!!d);
         if (d) {
           this._icon.icon_name = d.icon;
           this._icon.visible = true;
           this._text.visible = payload !== 'icon';
-          this._text.text = payload === 'full' ? `${d.temp} ${d.conditions ?? ''}`.trim() : d.temp;
+          this._text.text = this._fit(payload === 'full' ? `${d.temp} ${d.conditions ?? ''}`.trim() : d.temp);
         }
         break;
       }
     }
+  }
+
+  // Blocos aparecem crescendo no sentido do painel.
+  _setShown(shown) {
+    setShown(this.actor, shown, this.ctx.vertical ? 'v' : 'h');
   }
 }
 
@@ -105,8 +160,17 @@ export class BarComposer {
     // O texto original do GNOME fica escondido (continua existindo: o shell escreve nele).
     dateMenu._clockDisplay.hide();
 
+    // Painel lateral: empilha. Pode virar vertical antes ou depois de nos (Dash to Panel ligado a qualquer hora).
+    this.vertical = false;
+    this._orientId = 0;
+    this._box = box;
+    this._holdIds = holdVertical(box, () => this.vertical);
+    holdVertical(this.actor, () => this.vertical);
+    this._panelId = Main.panel.connect('notify::allocation', () => this._queueOrientation());
+
     this._blocks = [];
     this._rebuild();
+    this._syncOrientation();
 
     this._unsub = state.connectChange(() => this.update());
     this._clientId = weatherClient?.connect('changed', () => this.update()) ?? 0;
@@ -120,9 +184,32 @@ export class BarComposer {
 
   _rebuild() {
     for (const b of this._blocks) b.actor.destroy();
-    this._blocks = this._spec().map(spec => new Block(spec, { state: this._state, settings: this._settings, client: this._client }));
+    this._blocks = this._spec().map(spec => new Block(spec, { state: this._state, settings: this._settings, client: this._client, vertical: this.vertical }));
     for (const b of this._blocks) this.actor.add_child(b.actor);
     this.update();
+  }
+
+  // Mudar o layout no meio de uma alocacao nao pode; fica para o proximo ocioso.
+  _queueOrientation() {
+    if (this._orientId) return;
+    this._orientId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+      this._orientId = 0;
+      this._syncOrientation();
+      return GLib.SOURCE_REMOVE;
+    });
+  }
+
+  _syncOrientation() {
+    // A alocacao, nao width/height: com relayout pendente esses devolvem o tamanho preferido (horizontal).
+    const alloc = Main.panel.get_allocation_box();
+    const vertical = isVerticalPanel(alloc.get_width(), alloc.get_height());
+    if (vertical === this.vertical) return;
+    this.vertical = vertical;
+    setBoxVertical(this._box, vertical);
+    setBoxVertical(this.actor, vertical);
+    this.actor.x_align = vertical ? Clutter.ActorAlign.CENTER : Clutter.ActorAlign.FILL;
+    this.actor[vertical ? 'add_style_class_name' : 'remove_style_class_name']('ec-vertical');
+    this._rebuild();
   }
 
   /** Algum bloco de hora mostra segundos? Decide se o relogio precisa andar a cada segundo. */
@@ -141,6 +228,12 @@ export class BarComposer {
       try { this._client.disconnect(this._clientId); } catch {}
     }
     for (const id of this._settingsIds) this._settings.disconnect(id);
+    Main.panel.disconnect(this._panelId);
+    if (this._orientId) GLib.source_remove(this._orientId);
+    this._orientId = 0;
+    for (const id of this._holdIds) this._box.disconnect(id);
+    if (this.vertical) setBoxVertical(this._box, false);
+    this.vertical = false;
     this.actor.destroy();
     this._dm._clockDisplay.show();
   }
