@@ -71,6 +71,12 @@
 .ec-pill-blue { background-color: rgba(138, 173, 244, 0.18); color: #8aadf4; }
 .ec-pill-neutral { background-color: rgba(54, 58, 79, 0.9); color: #cad3f5; }
 
+/* Painel lateral: blocos empilhados e centrados. O seletor longo vence o `padding: 0` que o Dash to Panel
+   aplica a tudo dentro do relogio vertical. */
+.ec-bar.ec-vertical { spacing: 4px; text-align: center; }
+.panel-button.clock-display .ec-bar.ec-vertical .ec-pill { padding: 4px 3px; margin: 0; border-radius: 12px; }
+.panel-button.clock-display .ec-bar.ec-vertical .ec-pill-wx { spacing: 2px; }
+
 /* ---- Estilo: Claro (so os nossos cartoes) ---- */
 .ec-style-light { color: #2e3436; border-left-color: rgba(0, 0, 0, 0.12); }
 .ec-style-light .ec-card { background-color: rgba(0, 0, 0, 0.06); }

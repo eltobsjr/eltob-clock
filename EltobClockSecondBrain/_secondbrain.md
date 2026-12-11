@@ -14,6 +14,7 @@ nomes:
   devtrack: "AAAA-MM-DD"
 criado: 2026-11-16
 migrado-de: legado
+quadro: manual
 ---
 
 # EltobClock — Manifesto do vault
