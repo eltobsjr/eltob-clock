@@ -1,7 +1,7 @@
 ---
 tipo: estado
-atualizado: 2026-12-11
-ultimo-devtrack: "2026-12-11"
+atualizado: 2026-12-12
+ultimo-devtrack: "2026-12-12 - Vidro nos outros indicadores"
 ---
 
 # Estado — EltobClock
