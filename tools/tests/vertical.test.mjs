@@ -42,4 +42,23 @@ t('relogio grande: separa hora, minuto, data e segundos', () => {
   assert.match(m, /16<\/span>\n.*48<\/span>\n.*qua<\/span>\n.*9 dez</);
 });
 
+t('relogio em anel: hora e minuto dentro, data embaixo', () => {
+  const m = V.ringClockMarkup(['20', '52', 'sex 11 dez', '']);
+  assert.match(m.center, /20<\/span>\n.*foreground="#8aadf4".*52<\/span>$/s);
+  assert.match(m.center, /size="115%"/);
+  assert.match(m.below, /sex<\/span>\n.*11 dez<\/span>$/s);
+  assert.equal(V.ringClockMarkup(['20', '52', '', '']).below, '', 'sem data nao sobra linha vazia');
+  assert.match(V.ringClockMarkup(['20', '52', 'sex 11 dez', '%S'.replace('%S', '09')]).below, /^.*09<\/span>\n.*sex/s, 'segundos antes da data');
+  assert.match(V.ringClockMarkup(['<1', '5&', '', '']).center, /&lt;1.*5&amp;/s, 'escapa o texto');
+});
+
+t('volta do anel: segundos do minuto de 0 a 1', () => {
+  assert.equal(V.secondsFraction(0), 0);
+  assert.equal(V.secondsFraction(30), 0.5);
+  assert.equal(V.secondsFraction(15, 500000), 15.5 / 60);
+  assert.equal(V.secondsFraction(59, 999999) < 1, true);
+  assert.equal(V.secondsFraction(75), 1, 'nunca passa de uma volta');
+  assert.equal(V.secondsFraction(-3), 0);
+});
+
 console.log(`${n} testes ok`);

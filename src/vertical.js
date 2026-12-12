@@ -39,15 +39,38 @@ export function bigClockFormats(format) {
   return [hour, '%M', date, rest];
 }
 
-/** Marcacao Pango do relogio grande: hora e minuto enormes, o resto pequeno embaixo. */
-export function bigClockMarkup([hour, minute, date = '', rest = ''], accent = '#8aadf4') {
-  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// Linhas pequenas abaixo da hora: segundos/AM-PM primeiro, depois a data ("sex" / "11 dez").
+function smallLines(date, rest) {
   const words = date.split(/\s+/).filter(Boolean);
   const lines = words.length === 3 ? [words[0], `${words[1]} ${words[2]}`] : words;
-  const small = [...rest.split(/\s+/).filter(Boolean), ...lines];
+  return [...rest.split(/\s+/).filter(Boolean), ...lines]
+    .map(w => `<span weight="bold" foreground="#a5adcb">${esc(w)}</span>`);
+}
+
+/** Marcacao Pango do relogio grande: hora e minuto enormes, o resto pequeno embaixo. */
+export function bigClockMarkup([hour, minute, date = '', rest = ''], accent = '#8aadf4') {
   return [
     `<span size="230%" weight="800">${esc(hour)}</span>`,
     `<span size="230%" weight="800" foreground="${accent}">${esc(minute)}</span>`,
-    ...small.map(w => `<span weight="bold" foreground="#a5adcb">${esc(w)}</span>`),
+    ...smallLines(date, rest),
   ].join('\n');
+}
+
+/** Relogio em anel: hora e minuto cabem dentro do anel (`center`); data e resto ficam embaixo (`below`). */
+export function ringClockMarkup([hour, minute, date = '', rest = ''], accent = '#8aadf4') {
+  return {
+    center: [
+      `<span size="115%" weight="800">${esc(hour)}</span>`,
+      `<span size="115%" weight="800" foreground="${accent}">${esc(minute)}</span>`,
+    ].join('\n'),
+    below: smallLines(date, rest).join('\n'),
+  };
+}
+
+/** Quanto da volta o anel ja deu: segundos do minuto atual, de 0 a 1. */
+export function secondsFraction(second, microsecond = 0) {
+  const s = Number(second) + Number(microsecond) / 1e6;
+  return Math.min(1, Math.max(0, s / 60));
 }
