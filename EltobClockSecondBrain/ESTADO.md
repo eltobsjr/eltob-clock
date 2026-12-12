@@ -13,7 +13,7 @@ ultimo-devtrack: "2026-12-11"
 - Worktrees `anel-barra` e `popup-vidro` e as branches `feat/anel-barra-vertical` e `feat/popup-blocos-vidro` estão mergeadas e foram mantidas (sem apagar).
 
 ## Próximo passo
-O vidro dos outros indicadores foi **aplicado em 2026-12-12** (Claude Usage, Nitro, WhatsApp, Celular, Área de Transferência, e Vitals/Configurações rápidas/Cafeína via `eltob-shell`); falta o dono conferir depois do login. Antes: Depois do login, conferir a barra, o anel e o popup de verdade. Em seguida, o dono pediu um design de vidro para os popups do Nitro, Claude Usage, WhatsApp Bridge e dos outros indicadores (artefato primeiro, depois aplicar).
+O vidro dos outros indicadores foi **aplicado e igualado ao desenho em 2026-12-12** (moldura global, caixa alta, ícones vetorizados, Celular em blocos, patch do Vitals em `~/tools/sistema/barra-lateral/vitals-vidro/`, Área de Transferência com a correção do histórico); o que ainda difere está no artefato "Roadmap: popups em vidro". Aplicado antes: **aplicado em 2026-12-12** (Claude Usage, Nitro, WhatsApp, Celular, Área de Transferência, e Vitals/Configurações rápidas/Cafeína via `eltob-shell`); falta o dono conferir depois do login. Antes: Depois do login, conferir a barra, o anel e o popup de verdade. Em seguida, o dono pediu um design de vidro para os popups do Nitro, Claude Usage, WhatsApp Bridge e dos outros indicadores (artefato primeiro, depois aplicar).
 
 ## Bloqueios e dependências
 - Push e merge: só com OK explícito do dono (dado em 2026-12-11 para esta leva; vale a mesma regra daqui para frente).
