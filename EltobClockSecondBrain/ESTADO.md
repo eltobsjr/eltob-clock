@@ -7,7 +7,7 @@ ultimo-devtrack: "2026-12-11"
 # Estado — EltobClock
 
 ## Agora
-- `main` com v1.2.0 ainda não lançada: widgets da área de trabalho, laboratório do relógio, layout vertical com **relógio em anel** e **popup em blocos de vidro** (bloco de hora em gradiente, curva de temperatura no clima, cartões de vidro, menu compacto). Tudo **mergeado e enviado** ao `origin/main` em 2026-12-11 (o popup ainda sem push, ver Bloqueios).
+- `main` com v1.2.0 ainda não lançada: widgets da área de trabalho, laboratório do relógio, layout vertical com **relógio em anel** e **popup em blocos de vidro** (bloco de hora em gradiente, curva de temperatura no clima, cartões de vidro, menu compacto). Tudo **mergeado e enviado** ao `origin/main` em 2026-12-11.
 - Extensão instalada = `src/` da `main` (conferido com `cmp`). Falta sair e entrar na sessão para carregar o anel, o popup e a barra lateral.
 - A barra lateral do dono (`~/tools/sistema/barra-lateral`, fora deste repo) foi refeita em ilhas e o container "⋯" abre no clique; ver o README de lá.
 - Worktrees `anel-barra` e `popup-vidro` e as branches `feat/anel-barra-vertical` e `feat/popup-blocos-vidro` estão mergeadas e foram mantidas (sem apagar).
