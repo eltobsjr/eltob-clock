@@ -9,7 +9,11 @@
 .ec-col { min-width: 290px; padding: 6px 6px 6px 14px; spacing: 8px; border-left: 1px solid rgba(73, 77, 100, 0.8); margin-left: 8px; color: #cad3f5; }
 .ec-row { spacing: 8px; }
 .ec-col-gap { spacing: 6px; }
-.ec-card { background-color: rgba(54, 58, 79, 0.55); border-radius: 12px; padding: 10px 12px; spacing: 6px; }
+/* Blocos de vidro: fundo translucido, contorno fino e raio 16 */
+.ec-card { background-color: rgba(36, 39, 58, 0.72); border: 1px solid rgba(202, 211, 245, 0.08); border-radius: 16px; padding: 12px 14px; spacing: 8px; }
+.ec-time-tile { background-gradient-direction: horizontal; background-gradient-start: #8aadf4; background-gradient-end: #b7bdf8; border-radius: 16px; padding: 14px 16px; spacing: 2px; color: #24273a; }
+.ec-time-tile .ec-clock { font-size: 2.4em; font-weight: 800; color: #24273a; }
+.ec-time-date { font-size: 0.92em; font-weight: 700; color: rgba(36, 39, 58, 0.78); }
 .ec-title { font-size: 0.82em; font-weight: 700; color: #b7bdf8; }
 .ec-dim { color: #a5adcb; }
 .ec-small { font-size: 0.85em; }
@@ -45,16 +49,17 @@
 .ec-sub-item:checked { background-color: rgba(138, 173, 244, 0.18); color: #8aadf4; }
 
 /* ---- Clima ---- */
-.ec-weather { padding: 10px 12px; spacing: 8px; }
+.ec-weather { padding: 12px 14px; spacing: 8px; background-gradient-direction: vertical; background-gradient-start: #2f3252; background-gradient-end: #1e2030; }
+.ec-curve { margin-top: 4px; }
 .ec-weather-now { spacing: 12px; }
-.ec-weather-temp { font-size: 1.9em; font-weight: 800; font-feature-settings: "tnum"; }
+.ec-weather-temp { font-size: 2.4em; font-weight: 800; font-feature-settings: "tnum"; }
 .ec-weather-icon { color: #cad3f5; }
 .ec-weather-minmax { spacing: 2px; }
 .ec-hours { spacing: 4px; padding-top: 2px; }
 .ec-hour { spacing: 2px; }
 .ec-hour-temp { font-size: 0.85em; font-weight: 700; font-feature-settings: "tnum"; }
 .ec-chips { spacing: 6px; }
-.ec-chip-box { background-color: rgba(36, 39, 58, 0.7); border-radius: 8px; padding: 5px 8px; }
+.ec-chip-box { background-color: rgba(24, 25, 38, 0.55); border-radius: 12px; padding: 6px 8px; }
 .ec-chip-value { font-size: 0.9em; font-weight: 700; }
 
 /* ---- Pilulas na barra ---- */
@@ -79,7 +84,8 @@
 
 /* ---- Estilo: Claro (so os nossos cartoes) ---- */
 .ec-style-light { color: #2e3436; border-left-color: rgba(0, 0, 0, 0.12); }
-.ec-style-light .ec-card { background-color: rgba(0, 0, 0, 0.06); }
+.ec-style-light .ec-card { background-color: rgba(0, 0, 0, 0.06); border-color: rgba(0, 0, 0, 0.08); }
+.ec-style-light .ec-weather { background-gradient-direction: none; }
 .ec-style-light .ec-title { color: #4c4f69; }
 .ec-style-light .ec-dim { color: #5c5f77; }
 .ec-style-light .ec-btn, .ec-style-light .ec-chip, .ec-style-light .ec-act { background-color: rgba(0, 0, 0, 0.09); color: #2e3436; }
@@ -90,7 +96,8 @@
 
 /* ---- Estilo: Escuro (neutro) ---- */
 .ec-style-dark { color: #ffffff; border-left-color: rgba(255, 255, 255, 0.1); }
-.ec-style-dark .ec-card { background-color: rgba(255, 255, 255, 0.07); }
+.ec-style-dark .ec-card { background-color: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.08); }
+.ec-style-dark .ec-weather { background-gradient-direction: none; }
 .ec-style-dark .ec-title { color: #c0bfbc; }
 .ec-style-dark .ec-dim { color: #b8b8b8; }
 .ec-style-dark .ec-btn, .ec-style-dark .ec-chip, .ec-style-dark .ec-act { background-color: rgba(255, 255, 255, 0.1); color: #ffffff; }
@@ -153,3 +160,7 @@
 .ec-desktop-editorial.ec-accent-sapphire .ec-desktop-mark { background-color: #7dc4e4; }
 .ec-desktop-sketch.ec-accent-rosewater { border-color: #f4dbd6; }
 .ec-desktop-editorial.ec-accent-rosewater .ec-desktop-mark { background-color: #f4dbd6; }
+
+/* Calendario nativo do popup: o dia de hoje usa o azul da paleta, nao o azul padrao do tema */
+.calendar-today, .calendar-today:selected { background-color: #8aadf4; color: #24273a; font-weight: 800; }
+.calendar-today:hover, .calendar-today:focus { background-color: #b7bdf8; color: #24273a; }

@@ -43,7 +43,7 @@
       <description>Each entry is "id|size". Ids: clock, timer, stopwatch, weather, actions. Sizes: normal, compact. A card that is in no column is hidden.</description>
     </key>
     <key name="popup-col3" type="as">
-      <default>['clock|normal', 'timer|normal', 'stopwatch|normal', 'actions|normal']</default>
+      <default>['clock|normal', 'timer|normal', 'stopwatch|normal', 'actions|compact']</default>
       <summary>Popup cards in the right column</summary>
       <description>Same format as popup-col2.</description>
     </key>
