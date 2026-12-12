@@ -7,6 +7,7 @@ import GWeather from 'gi://GWeather';
 import Pango from 'gi://Pango';
 import St from 'gi://St';
 import { fadeIn } from './anim.js';
+import { normalizeY, smoothSegments } from './sparkline.js';
 
 const MAX_HOURS = 5;
 
@@ -31,6 +32,18 @@ export function weatherPillData(client) {
     return null;
   }
 }
+
+function tempValue(info) {
+  try {
+    const [ok, v] = info.get_value_temp(GWeather.TemperatureUnit.DEFAULT);
+    return ok ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+const CURVE_H = 48;
+const CURVE_COLOR = [183, 189, 248];
 
 function locationName(loc) {
   const name = loc.get_name();
@@ -184,8 +197,18 @@ export class WeatherCard {
     const list = nextForecasts(info);
     if (list.length === 0) return;
     const row = new St.BoxLayout({ style_class: 'ec-hours', x_expand: true });
+    const cols = [];
+    const values = list.map(([, fc]) => tempValue(fc));
+    // curva de temperatura: um ponto por hora, no centro de cada coluna
+    if (list.length >= 2 && values.every(v => v !== null)) {
+      const curve = new St.DrawingArea({ style_class: 'ec-curve', height: CURVE_H, x_expand: true });
+      curve.connect('repaint', area => this._paintCurve(area, values, cols));
+      row.connect('notify::allocation', () => curve.queue_repaint());
+      this._body.add_child(curve);
+    }
     for (const [dt, fc] of list) {
       const col = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true, style_class: 'ec-hour' });
+      cols.push(col);
       const hh = dt.format('%Hh');
       col.add_child(new St.Label({ text: hh, style_class: 'ec-dim ec-small', x_align: Clutter.ActorAlign.CENTER }));
       col.add_child(new St.Icon({ icon_name: fc.get_symbolic_icon_name(), icon_size: 16, style_class: 'ec-hour-icon', x_align: Clutter.ActorAlign.CENTER }));
@@ -193,6 +216,42 @@ export class WeatherCard {
       row.add_child(col);
     }
     this._body.add_child(row);
+  }
+
+  _paintCurve(area, values, cols) {
+    const [w, h] = area.get_surface_size();
+    const [ax] = area.get_transformed_position();
+    const ys = normalizeY(values, h, 8);
+    const points = values.map((_, i) => {
+      const [cx] = cols[i]?.get_transformed_position() ?? [NaN];
+      const [cw] = cols[i]?.get_transformed_size() ?? [0];
+      const x = Number.isNaN(cx) || Number.isNaN(ax) || cw === 0 ? (i + 0.5) / values.length * w : cx - ax + cw / 2;
+      return [x, ys[i]];
+    });
+    const [R, G, B] = CURVE_COLOR.map(c => c / 255);
+    const cr = area.get_context();
+    const trace = () => {
+      cr.moveTo(...points[0]);
+      for (const { c1, c2, p } of smoothSegments(points)) cr.curveTo(...c1, ...c2, ...p);
+    };
+    // area sob a curva, bem suave
+    trace();
+    cr.lineTo(points.at(-1)[0], h);
+    cr.lineTo(points[0][0], h);
+    cr.closePath();
+    cr.setSourceRGBA(R, G, B, 0.12);
+    cr.fill();
+    trace();
+    cr.setLineWidth(2);
+    cr.setLineCap(1);
+    cr.setSourceRGBA(R, G, B, 1);
+    cr.stroke();
+    points.forEach(([x, y], i) => {
+      cr.arc(x, y, i === 0 ? 4 : 3, 0, 2 * Math.PI);
+      cr.setSourceRGBA(R, G, B, 1);
+      cr.fill();
+    });
+    cr.$dispose();
   }
 
   _chips(info) {

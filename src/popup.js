@@ -11,6 +11,7 @@ import { TIMER_PRESET_MINUTES, formatDuration, timerLevel } from './timerlogic.j
 import { cleanCols, parseCard } from './layoutlogic.js';
 import { WeatherCard } from './weatherview.js';
 import { collapseV, fadeIn, revealV, setShown } from './anim.js';
+import { formatHasDate } from './sparkline.js';
 
 export const MENU_STYLES = [['system', 'Padrão'], ['light', 'Claro'], ['dark', 'Escuro']];
 export { timerLevel };
@@ -64,15 +65,33 @@ class ClockCard extends Card {
   constructor(settings, size) {
     super();
     this._settings = settings;
-    this.actor = new St.BoxLayout({ style_class: `ec-row ec-head ${size === 'compact' ? 'ec-head-compact' : ''}`.trim(), x_expand: true });
+    this._compact = size === 'compact';
+    // Normal: bloco azul em gradiente com a hora grande (e a data embaixo, se o formato nao a mostra).
+    // Compacto: uma linha, como antes.
+    this.actor = this._compact
+      ? new St.BoxLayout({ style_class: 'ec-row ec-head ec-head-compact', x_expand: true })
+      : new St.BoxLayout({ style_class: 'ec-time-tile', orientation: Clutter.Orientation.VERTICAL, x_expand: true });
     this._clock = new St.Label({ style_class: 'ec-clock', x_expand: true, y_align: Clutter.ActorAlign.CENTER });
+    this._clock.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+    this._clock.clutter_text.line_wrap = true;
     this.actor.add_child(this._clock);
+    this._date = null;
+    if (!this._compact) {
+      this._date = new St.Label({ style_class: 'ec-time-date' });
+      this.actor.add_child(this._date);
+    }
     this._id = 0;
     this.update();
   }
 
   update() {
-    this._clock.text = formatNow(this._settings.get_string('format-string'));
+    const format = this._settings.get_string('format-string');
+    this._clock.text = formatNow(format);
+    if (this._date) {
+      const show = !formatHasDate(format);
+      this._date.visible = show;
+      if (show) this._date.text = formatNow('%A, %-d %B');
+    }
   }
 
   onOpen() {
