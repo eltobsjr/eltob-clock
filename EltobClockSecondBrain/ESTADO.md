@@ -13,7 +13,7 @@ ultimo-devtrack: "2026-12-11"
 - Worktrees `anel-barra` e `popup-vidro` e as branches `feat/anel-barra-vertical` e `feat/popup-blocos-vidro` estão mergeadas e foram mantidas (sem apagar).
 
 ## Próximo passo
-Depois do login, conferir a barra, o anel e o popup de verdade. Em seguida, o dono pediu um design de vidro para os popups do Nitro, Claude Usage, WhatsApp Bridge e dos outros indicadores (artefato primeiro, depois aplicar).
+O vidro dos outros indicadores foi **aplicado em 2026-12-12** (Claude Usage, Nitro, WhatsApp, Celular, Área de Transferência, e Vitals/Configurações rápidas/Cafeína via `eltob-shell`); falta o dono conferir depois do login. Antes: Depois do login, conferir a barra, o anel e o popup de verdade. Em seguida, o dono pediu um design de vidro para os popups do Nitro, Claude Usage, WhatsApp Bridge e dos outros indicadores (artefato primeiro, depois aplicar).
 
 ## Bloqueios e dependências
 - Push e merge: só com OK explícito do dono (dado em 2026-12-11 para esta leva; vale a mesma regra daqui para frente).
@@ -25,6 +25,7 @@ Depois do login, conferir a barra, o anel e o popup de verdade. Em seguida, o do
 - Barra: modo enxuto, ponto de atenção no "⋯", ícone de grade de origem desconhecida e os 3 monitores (o teste cobriu um).
 
 ## Fatos voláteis
+- Backup dos indicadores antes do vidro: `~/tools/sistema/barra-lateral/backup-indicadores-20261212-antes-vidro/`; rig de capturas: `~/tools/sistema/barra-lateral/teste-isolado/rig-popups.sh` (em 2026-12).
 - Backups da extensão antes das mudanças de 2026-12-11: `~/tools/sistema/barra-lateral/backup-clock-20261211-ring/` e `backup-clock-20261211-popup/` (popup, clima, estilo e schema).
 - O padrão de `popup-col3` agora termina em `actions|compact`; quem já gravou a chave no dconf não é afetado (em 2026-12).
 - O push neste ambiente exige SSH: `git -c url."git@github.com:".insteadOf="https://github.com/" push origin main` (o `origin` está em HTTPS e não há credencial HTTPS) (em 2026-12).
