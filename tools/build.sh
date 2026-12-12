@@ -26,6 +26,7 @@ FILES=(
   widgetsprefs.js
   anim.js
   vertical.js
+  ringclock.js
   stylesheet.css
   icons/eltob-clock-symbolic.svg
   schemas/org.gnome.shell.extensions.eltob-clock.gschema.xml

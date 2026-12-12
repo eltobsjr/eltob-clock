@@ -4,6 +4,7 @@ import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 import Shell from 'gi://Shell';
 import GWeather from 'gi://GWeather';
+import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 
@@ -111,7 +112,26 @@ async function visualShots(s, dm, inst) {
   await wait(300);
   st.tmCancel();
   st.swReset();
+  await ringShot(Main.extensionManager.lookup(UUID), dir);
   L('capturas em', dir);
+}
+
+// Relogio em anel do painel lateral. O painel do teste e horizontal, entao o anel e desenhado num cartao solto.
+async function ringShot(ext, dir) {
+  const { RingClock } = await import(`file://${ext.path}/ringclock.js`);
+  const { ringClockMarkup } = await import(`file://${ext.path}/vertical.js`);
+  const ring = new RingClock();
+  ring.setMarkup(ringClockMarkup([fmt('%H'), fmt('%M'), fmt('%a %-d %b'), '']));
+  const card = new St.Bin({
+    child: ring.actor,
+    style: 'background-color: #1e2030; border: 1px solid rgba(202,211,245,.12); border-radius: 20px; padding: 14px 0; width: 64px;',
+  });
+  Main.layoutManager.uiGroup.add_child(card);
+  card.set_position(120, 140);
+  await wait(600);
+  await snap(`${dir}/anel-barra.png`);
+  card.destroy();
+  L('anel capturado');
 }
 
 async function run() {
