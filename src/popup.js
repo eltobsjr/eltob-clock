@@ -66,7 +66,7 @@ class ClockCard extends Card {
     super();
     this._settings = settings;
     this._compact = size === 'compact';
-    // Normal: bloco azul em gradiente com a hora grande (e a data embaixo, se o formato nao a mostra).
+    // Normal: bloco azul de cor fixa com a hora grande (e a data embaixo, se o formato nao a mostra).
     // Compacto: uma linha, como antes.
     this.actor = this._compact
       ? new St.BoxLayout({ style_class: 'ec-row ec-head ec-head-compact', x_expand: true })

@@ -7,8 +7,8 @@ import Pango from 'gi://Pango';
 import St from 'gi://St';
 import { secondsFraction } from './vertical.js';
 
-const RING_SIZE = 50;
-const LINE_WIDTH = 3;
+const RING_SIZE = 60;
+const LINE_WIDTH = 3.5;
 // Catppuccin Macchiato: surface0 (trilho) e blue (progresso), em 0..1 para o Cairo.
 const TRACK = [0x36 / 255, 0x3a / 255, 0x4f / 255];
 const PROGRESS = [0x8a / 255, 0xad / 255, 0xf4 / 255];
