@@ -11,7 +11,8 @@ import { formatDuration, timerLevel } from './timerlogic.js';
 import { cleanBar, parseBlock } from './layoutlogic.js';
 import { weatherPillData } from './weatherview.js';
 import { setShown } from './anim.js';
-import { bigClockFormats, bigClockMarkup, isVerticalPanel, stackText } from './vertical.js';
+import { bigClockFormats, bigClockMarkup, isVerticalPanel, ringClockMarkup, stackText } from './vertical.js';
+import { RingClock } from './ringclock.js';
 
 const PILL_CLASS = {
   'pill-neutral': 'ec-pill-neutral',
@@ -63,6 +64,7 @@ class Block {
 
   _stack() {
     this.actor.x_align = Clutter.ActorAlign.CENTER;
+    if (this._ring) return; // o anel ja centraliza o que tem dentro
     if (this.spec.kind === 'weather') {
       setBoxVertical(this.actor, true);
       holdVertical(this.actor);
@@ -91,6 +93,11 @@ class Block {
       box.add_child(this._text);
       return box;
     }
+    // Painel lateral com hora e minuto: o relogio vira um anel de segundos com a data embaixo.
+    if (kind === 'time' && this.ctx.vertical && bigClockFormats(payload || this.ctx.settings.get_string('format-string'))) {
+      this._ring = new RingClock();
+      return this._ring.actor;
+    }
     return this._label(kind === 'text' ? this._fit(payload) : '');
   }
 
@@ -102,7 +109,10 @@ class Block {
       case 'time':
         const format = payload || settings.get_string('format-string');
         const big = this.ctx.vertical ? bigClockFormats(format) : null;
-        if (big)
+        if (this._ring) {
+          if (big) this._ring.setMarkup(ringClockMarkup(big.map(f => (f ? formatNow(f) : ''))));
+          else this._ring.setText(this._fit(formatNow(format)));
+        } else if (big)
           this.actor.clutter_text.set_markup(bigClockMarkup(big.map(f => (f ? formatNow(f) : ''))));
         else
           this.actor.text = this._fit(formatNow(format));
