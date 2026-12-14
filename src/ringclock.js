@@ -1,24 +1,15 @@
 // SPDX-License-Identifier: MIT
-// Relogio em anel do painel lateral: hora e minuto dentro de um anel que completa a volta a cada minuto,
-// com a data embaixo. So desenha; o texto vem de `ringClockMarkup` (vertical.js) e a barra decide quando usar.
+// Relogio digital do painel lateral (padrao Eltob da barra): um item por linha, tudo centralizado.
+//   02        ec-v-hour  (mono 22/800)
+//   10        ec-v-min   (mono 22/800, destaque)
+//   ----      ec-v-sep   (filete)
+//   SAB       ec-v-cap   (mono 10/700)
+//   12 dez    ec-v-val   (mono 13/700)
+// Tamanho, familia e cor vem do stylesheet.css (nao do Pango). So desenha; o texto vem de `ringClockParts`
+// (vertical.js) e a barra decide quando usar. O clima (icone + temperatura) e outro bloco da barra (barcomposer.js).
 import Clutter from 'gi://Clutter';
-import GLib from 'gi://GLib';
 import Pango from 'gi://Pango';
 import St from 'gi://St';
-import { secondsFraction } from './vertical.js';
-
-const RING_SIZE = 60;
-const LINE_WIDTH = 3.5;
-// Catppuccin Macchiato: surface0 (trilho) e blue (progresso), em 0..1 para o Cairo.
-const TRACK = [0x36 / 255, 0x3a / 255, 0x4f / 255];
-const PROGRESS = [0x8a / 255, 0xad / 255, 0xf4 / 255];
-const CAIRO_LINE_CAP_ROUND = 1;
-
-// St.BoxLayout: `orientation` no GNOME 48+, `vertical` antes disso.
-function setBoxVertical(box) {
-  if (box.orientation !== undefined) box.orientation = Clutter.Orientation.VERTICAL;
-  else box.vertical = true;
-}
 
 function centered(label) {
   label.x_align = Clutter.ActorAlign.CENTER;
@@ -27,77 +18,46 @@ function centered(label) {
   label.clutter_text.line_alignment = Pango.Alignment.CENTER;
 }
 
+function label(styleClass) {
+  const l = new St.Label({ style_class: styleClass });
+  centered(l);
+  return l;
+}
+
 export class RingClock {
   constructor() {
-    this.actor = new St.BoxLayout({ style_class: 'ec-ring-clock', x_align: Clutter.ActorAlign.CENTER });
-    setBoxVertical(this.actor);
-
-    const holder = new St.Widget({
-      style_class: 'ec-ring-holder',
-      layout_manager: new Clutter.BinLayout(),
-      width: RING_SIZE,
-      height: RING_SIZE,
+    // Vertical ja no construtor: mudar a orientacao depois deixa a data ao lado da hora na sessao real.
+    this.actor = new St.BoxLayout({
+      style_class: 'ec-ring-clock',
+      orientation: Clutter.Orientation.VERTICAL,
       x_align: Clutter.ActorAlign.CENTER,
     });
-    this._area = new St.DrawingArea({ x_expand: true, y_expand: true });
-    this._area.connect('repaint', area => this._paint(area));
-    this._center = new St.Label({ x_expand: true, y_expand: true });
-    centered(this._center);
-    holder.add_child(this._area);
-    holder.add_child(this._center);
 
-    this._below = new St.Label();
-    centered(this._below);
-    this.actor.add_child(holder);
-    this.actor.add_child(this._below);
-
-    // O anel anda a cada segundo, so enquanto estiver visivel.
-    this._tick = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 1, () => {
-      if (this.actor.mapped) this._area.queue_repaint();
-      return GLib.SOURCE_CONTINUE;
-    });
-    this.actor.connect('destroy', () => {
-      if (this._tick) GLib.source_remove(this._tick);
-      this._tick = 0;
-    });
+    this._hour = label('ec-v-hour');
+    this._min = label('ec-v-min');
+    this._sep = new St.Widget({ style_class: 'ec-v-sep', x_align: Clutter.ActorAlign.CENTER });
+    this._rest = label('ec-v-cap');
+    this._cap = label('ec-v-cap');
+    this._val = label('ec-v-val');
+    for (const w of [this._hour, this._min, this._sep, this._rest, this._cap, this._val]) this.actor.add_child(w);
   }
 
-  /** @param {{center: string, below: string}} markup saida de `ringClockMarkup` */
-  setMarkup({ center, below }) {
-    this._center.clutter_text.set_markup(center);
-    this._below.clutter_text.set_markup(below);
-    this._below.visible = below !== '';
-    this._area.queue_repaint();
+  /** @param {{hour: string, minute: string, rest: string, cap: string, val: string}} parts saida de `ringClockParts` */
+  setParts({ hour, minute, rest, cap, val }) {
+    this._hour.text = hour;
+    this._min.text = minute;
+    this._rest.text = rest;
+    this._cap.text = cap;
+    this._val.text = val;
+    this._rest.visible = rest !== '';
+    this._cap.visible = cap !== '';
+    this._val.visible = val !== '';
+    this._min.visible = minute !== '';
+    this._sep.visible = rest !== '' || cap !== '' || val !== '';
   }
 
-  /** Formato sem hora e minuto: mostra o texto simples dentro do anel. */
+  /** Formato sem hora e minuto: mostra o texto simples no lugar dos numeros. */
   setText(text) {
-    this._center.text = text;
-    this._below.text = '';
-    this._below.visible = false;
-    this._area.queue_repaint();
-  }
-
-  _paint(area) {
-    const [w, h] = area.get_surface_size();
-    const cr = area.get_context();
-    const radius = Math.min(w, h) / 2 - LINE_WIDTH / 2 - 0.5;
-    const cx = w / 2;
-    const cy = h / 2;
-    cr.setLineWidth(LINE_WIDTH);
-    cr.setLineCap(CAIRO_LINE_CAP_ROUND);
-
-    cr.setSourceRGBA(...TRACK, 1);
-    cr.arc(cx, cy, radius, 0, 2 * Math.PI);
-    cr.stroke();
-
-    const now = GLib.DateTime.new_now_local();
-    const fraction = secondsFraction(now.get_second(), now.get_microsecond());
-    if (fraction > 0) {
-      cr.setSourceRGBA(...PROGRESS, 1);
-      cr.arc(cx, cy, radius, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * fraction);
-      cr.stroke();
-    }
-    cr.$dispose();
+    this.setParts({ hour: text, minute: '', rest: '', cap: '', val: '' });
   }
 }

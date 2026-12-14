@@ -10,80 +10,84 @@
 .ec-row { spacing: 8px; }
 .ec-col-gap { spacing: 6px; }
 /* Blocos de vidro: fundo translucido, contorno fino e raio 16 */
-.ec-card { background-color: rgba(36, 39, 58, 0.72); border: 1px solid rgba(202, 211, 245, 0.08); border-radius: 16px; padding: 12px 14px; spacing: 8px; }
-.ec-time-tile { background-color: #8aadf4; border-radius: 16px; padding: 14px 16px; spacing: 2px; color: #24273a; }
-.ec-time-tile .ec-clock { font-size: 2.4em; font-weight: 800; color: #24273a; }
-.ec-time-date { font-size: 0.92em; font-weight: 700; color: rgba(36, 39, 58, 0.78); }
-.ec-title { font-size: 0.82em; font-weight: 700; color: #b7bdf8; }
+.ec-card { background-color: rgba(54, 58, 79, 0.5); border: 1px solid rgba(202, 211, 245, 0.10); border-radius: 16px; padding: 12px; spacing: 8px; }
+.ec-time-tile { background-color: #8aadf4; border-radius: 16px; padding: 12px; spacing: 4px; color: #181926; }
+.ec-time-tile .ec-clock { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; color: #181926; }
+.ec-time-date { font-size: 13px; font-weight: 700; color: rgba(24, 25, 38, 0.78); }
+.ec-title { font-size: 11px; font-weight: 700; letter-spacing: 0.66px; color: #a5adcb; }
 .ec-dim { color: #a5adcb; }
-.ec-small { font-size: 0.85em; }
-.ec-tiny { font-size: 0.72em; }
+.ec-small { font-size: 12px; }
+.ec-tiny { font-size: 11px; }
 .ec-head { padding: 2px 2px 0 2px; }
-.ec-clock { font-size: 1.6em; font-weight: 800; font-feature-settings: "tnum"; }
+.ec-clock { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; font-feature-settings: "tnum"; }
 
 /* ---- Botoes e chips ---- */
-.ec-btn { background-color: #363a4f; color: #cad3f5; border-radius: 8px; padding: 5px 10px; font-size: 0.9em; font-weight: 700; text-align: center; }
-.ec-btn:hover, .ec-btn:focus { background-color: #494d64; }
-.ec-btn-primary { background-color: #8aadf4; color: #24273a; }
-.ec-btn-primary:hover, .ec-btn-primary:focus { background-color: #b7bdf8; }
+.ec-btn { background-color: #363a4f; color: #cad3f5; border-radius: 12px; height: 36px; padding: 0 12px; font-size: 13px; font-weight: 700; text-align: center; }
+.ec-btn:hover, .ec-btn:focus { background-color: rgba(138, 173, 244, 0.16); }
+.ec-btn-primary { background-color: #8aadf4; color: #181926; }
+.ec-btn-primary:hover, .ec-btn-primary:focus { background-color: #8aadf4; }
 .ec-chip-row { spacing: 4px; }
-.ec-chip { background-color: #363a4f; color: #cad3f5; border-radius: 100px; padding: 2px 9px; font-size: 0.85em; font-weight: 700; }
-.ec-chip:hover, .ec-chip:focus { background-color: #494d64; }
-.ec-chip:checked { background-color: #8aadf4; color: #24273a; }
+.ec-chip { background-color: #363a4f; color: #cad3f5; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 700; }
+.ec-chip:hover, .ec-chip:focus { background-color: rgba(138, 173, 244, 0.16); }
+.ec-chip:checked { background-color: #8aadf4; color: #181926; }
 
 /* ---- Timer e cronometro ---- */
 .ec-timer-body { spacing: 12px; }
-.ec-ring-text { font-size: 0.95em; font-weight: 800; font-feature-settings: "tnum"; }
-.ec-sw-time { font-size: 2.2em; font-weight: 800; font-feature-settings: "tnum"; padding: 2px 0 4px 0; }
+.ec-ring-text { font-size: 13px; font-weight: 800; font-feature-settings: "tnum"; }
+.ec-sw-time { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; font-feature-settings: "tnum"; padding: 2px 0 4px 0; }
 
 /* ---- Acoes ---- */
-.ec-act { background-color: #363a4f; color: #cad3f5; border-radius: 8px; height: 32px; padding: 0 10px; font-size: 0.85em; font-weight: 700; }
-.ec-act:hover, .ec-act:focus { background-color: #494d64; }
+.ec-act { background-color: #363a4f; color: #cad3f5; border-radius: 12px; height: 36px; padding: 0 12px; font-size: 12px; font-weight: 700; }
+.ec-act:hover, .ec-act:focus { background-color: rgba(138, 173, 244, 0.16); }
 .ec-act-box { spacing: 8px; }
 .ec-act-ic { color: #8aadf4; }
 .ec-act-chev { color: #8087a2; }
 .ec-sub { padding: 4px; background-color: rgba(36, 39, 58, 0.7); border-radius: 12px; }
 .ec-sub-scroll { max-height: 190px; margin-top: 4px; }
-.ec-sub-item { border-radius: 8px; padding: 5px 8px; font-size: 0.85em; color: #cad3f5; }
-.ec-sub-item:hover, .ec-sub-item:focus { background-color: #363a4f; }
-.ec-sub-item:checked { background-color: rgba(138, 173, 244, 0.18); color: #8aadf4; }
+.ec-sub-item { border-radius: 8px; padding: 5px 8px; font-size: 12px; color: #cad3f5; }
+.ec-sub-item:hover, .ec-sub-item:focus { background-color: rgba(138, 173, 244, 0.16); }
+.ec-sub-item:checked { background-color: rgba(138, 173, 244, 0.22); color: #8aadf4; }
 
 /* ---- Clima ---- */
-.ec-weather { padding: 12px 14px; spacing: 8px; background-color: #24273a; }
+.ec-weather { padding: 12px; spacing: 8px; background-color: rgba(54, 58, 79, 0.5); }
 .ec-curve { margin-top: 4px; }
 .ec-weather-now { spacing: 12px; }
-.ec-weather-temp { font-size: 2.4em; font-weight: 800; font-feature-settings: "tnum"; }
+.ec-weather-temp { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; font-feature-settings: "tnum"; }
 .ec-weather-icon { color: #cad3f5; }
 .ec-weather-minmax { spacing: 2px; }
 .ec-hours { spacing: 4px; padding-top: 2px; }
 .ec-hour { spacing: 2px; }
-.ec-hour-temp { font-size: 0.85em; font-weight: 700; font-feature-settings: "tnum"; }
+.ec-hour-temp { font-size: 12px; font-weight: 700; font-feature-settings: "tnum"; }
 .ec-chips { spacing: 6px; }
 .ec-chip-box { background-color: rgba(24, 25, 38, 0.55); border-radius: 12px; padding: 6px 8px; }
-.ec-chip-value { font-size: 0.9em; font-weight: 700; }
+.ec-chip-value { font-size: 13px; font-weight: 700; }
 
 /* ---- Pilulas na barra ---- */
 .ec-bar { spacing: 6px; }
 .ec-bar-plain { font-weight: bold; }
-.ec-compact-time { font-size: 1.25em; font-weight: 800; font-feature-settings: "tnum"; min-width: 70px; }
-.ec-head-compact .ec-clock { font-size: 1.15em; }
+.ec-compact-time { font-size: 15px; font-weight: 800; font-feature-settings: "tnum"; min-width: 70px; }
+.ec-head-compact .ec-clock { font-size: 15px; }
 .ec-weather-body { spacing: 8px; }
-.ec-pill { font-size: 0.78em; font-weight: 700; border-radius: 100px; padding: 1px 8px; margin: 0 2px; font-feature-settings: "tnum"; }
+.ec-pill { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 8px; margin: 0 2px; font-feature-settings: "tnum"; }
 .ec-pill-wx { spacing: 4px; }
-.ec-pill-ok { background-color: rgba(166, 218, 149, 0.18); color: #a6da95; }
-.ec-pill-warn { background-color: rgba(238, 212, 159, 0.18); color: #eed49f; }
-.ec-pill-crit { background-color: rgba(237, 135, 150, 0.22); color: #ed8796; }
-.ec-pill-blue { background-color: rgba(138, 173, 244, 0.18); color: #8aadf4; }
-.ec-pill-neutral { background-color: rgba(54, 58, 79, 0.9); color: #cad3f5; }
+.ec-pill-ok { background-color: rgba(166, 218, 149, 0.16); color: #a6da95; }
+.ec-pill-warn { background-color: rgba(238, 212, 159, 0.16); color: #eed49f; }
+.ec-pill-crit { background-color: rgba(237, 135, 150, 0.16); color: #ed8796; }
+.ec-pill-blue { background-color: rgba(138, 173, 244, 0.16); color: #8aadf4; }
+.ec-pill-neutral { background-color: #363a4f; color: #cad3f5; }
 
-/* Painel lateral: blocos empilhados e centrados. O seletor longo vence o `padding: 0` que o Dash to Panel
-   aplica a tudo dentro do relogio vertical. */
+/* Painel lateral (padrao Eltob da barra): blocos empilhados, centrados, um item por linha. O seletor longo vence o
+   `padding: 0` que o Dash to Panel aplica a tudo dentro do relogio vertical. */
 .ec-bar.ec-vertical { spacing: 4px; text-align: center; }
-.panel-button.clock-display .ec-bar.ec-vertical .ec-pill { padding: 4px 3px; margin: 0; border-radius: 12px; }
-.panel-button.clock-display .ec-bar.ec-vertical .ec-pill-wx { spacing: 2px; }
-/* barra de 76 px: data e clima embaixo do anel em 13 px */
-.panel-button.clock-display .ec-bar.ec-vertical .ec-ring-clock StLabel { font-size: 13px; }
-.panel-button.clock-display .ec-bar.ec-vertical StLabel { font-size: 13px; }
+.panel-button.clock-display .ec-bar.ec-vertical .ec-pill { padding: 0; margin: 0; border-radius: 12px; }
+.panel-button.clock-display .ec-bar.ec-vertical .ec-pill-wx { spacing: 4px; background-color: transparent !important; border: 0 !important; box-shadow: none !important; }
+.panel-button.clock-display .ec-ring-clock { spacing: 0; }
+.panel-button.clock-display .ec-v-hour, .panel-button.clock-display .ec-v-min { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; font-feature-settings: "tnum"; color: #cad3f5; padding: 0; margin: 0; }
+.panel-button.clock-display .ec-v-min { color: #8aadf4; }
+.panel-button.clock-display .ec-v-cap { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.4px; color: #a5adcb; padding: 0; margin: 0; }
+.panel-button.clock-display .ec-v-val { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; font-feature-settings: "tnum"; color: #cad3f5; padding: 0; margin: 0; }
+.panel-button.clock-display .ec-v-icon { icon-size: 18px; color: #cad3f5; padding: 0; margin: 0; }
+.panel-button.clock-display .ec-v-sep { width: 32px; height: 1px; background-color: rgba(202, 211, 245, 0.12); margin: 4px 0; padding: 0; }
 
 /* ---- Estilo: Claro (so os nossos cartoes) ---- */
 .ec-style-light { color: #2e3436; border-left-color: rgba(0, 0, 0, 0.12); }
@@ -112,9 +116,9 @@
 .ec-desktop-glass { background-color: rgba(30, 32, 48, 0.82); border: 1px solid #494d64; border-radius: 16px; padding: 12px 16px; }
 .ec-desktop-glass .ec-desktop-date { margin-top: 3px; }
 .ec-desktop-editorial { spacing: 12px; }
-.ec-desktop-mark { width: 4px; height: 1.35em; margin-top: 2px; border-radius: 2px; }
+.ec-desktop-mark { width: 4px; height: 1.35em; margin-top: 2px; border-radius: 8px; }
 .ec-desktop-editorial .ec-desktop-date { margin-top: 2px; }
-.ec-desktop-sketch { border: 3px solid #8aadf4; border-radius: 48px; padding: 7px 17px; }
+.ec-desktop-sketch { border: 3px solid #8aadf4; border-radius: 999px; padding: 7px 17px; }
 .ec-desktop-sketch .ec-desktop-date { margin-top: 1px; }
 .ec-desktop-stack .ec-desktop-time { font-size: 1.12em; }
 .ec-desktop-stack .ec-desktop-date { font-size: 0.4em; }
@@ -163,5 +167,5 @@
 .ec-desktop-editorial.ec-accent-rosewater .ec-desktop-mark { background-color: #f4dbd6; }
 
 /* Calendario nativo do popup: o dia de hoje usa o azul da paleta, nao o azul padrao do tema */
-.calendar-today, .calendar-today:selected { background-color: #8aadf4; color: #24273a; font-weight: 800; }
-.calendar-today:hover, .calendar-today:focus { background-color: #b7bdf8; color: #24273a; }
+.calendar-today, .calendar-today:selected { background-color: #8aadf4; color: #181926; font-weight: 700; }
+.calendar-today:hover, .calendar-today:focus { background-color: #8aadf4; color: #181926; }

@@ -58,15 +58,13 @@ export function bigClockMarkup([hour, minute, date = '', rest = ''], accent = '#
   ].join('\n');
 }
 
-/** Relogio em anel: hora e minuto cabem dentro do anel (`center`); data e resto ficam embaixo (`below`). */
-export function ringClockMarkup([hour, minute, date = '', rest = ''], accent = '#8aadf4') {
-  return {
-    center: [
-      `<span size="115%" weight="800">${esc(hour)}</span>`,
-      `<span size="115%" weight="800" foreground="${accent}">${esc(minute)}</span>`,
-    ].join('\n'),
-    below: smallLines(date, rest).join('\n'),
-  };
+/** Relogio digital do painel lateral, uma coisa por linha: hora e minuto, data (`cap` sobre `val`)
+ *  e o resto (segundos, AM/PM) em `rest`. O tamanho, a familia e a cor vêm do CSS (padrao Eltob), nao do Pango. */
+export function ringClockParts([hour, minute, date = '', rest = '']) {
+  const words = String(date).split(/\s+/).filter(Boolean);
+  const cap = words.length >= 2 ? words[0].toLocaleUpperCase('pt-BR') : '';
+  const val = words.length >= 2 ? words.slice(1).join(' ') : words.join(' ');
+  return { hour: String(hour), minute: String(minute), rest: String(rest).trim(), cap, val };
 }
 
 /** Quanto da volta o anel ja deu: segundos do minuto atual, de 0 a 1. */

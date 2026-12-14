@@ -149,7 +149,7 @@ export class WeatherCard {
 
   _header() {
     const row = new St.BoxLayout({ style_class: 'ec-row' });
-    row.add_child(new St.Label({ text: 'Clima', style_class: 'ec-title', x_expand: true }));
+    row.add_child(new St.Label({ text: 'CLIMA', style_class: 'ec-title', x_expand: true }));
     if (this._client.hasLocation) {
       try {
         row.add_child(label(locationName(this._client.info.location), 'ec-dim ec-small'));
