@@ -11,7 +11,7 @@ import { formatDuration, timerLevel } from './timerlogic.js';
 import { cleanBar, parseBlock } from './layoutlogic.js';
 import { weatherPillData } from './weatherview.js';
 import { setShown } from './anim.js';
-import { bigClockFormats, bigClockMarkup, isVerticalPanel, ringClockMarkup, stackText } from './vertical.js';
+import { bigClockFormats, bigClockMarkup, isVerticalPanel, ringClockParts, stackText } from './vertical.js';
 import { RingClock } from './ringclock.js';
 
 const PILL_CLASS = {
@@ -87,8 +87,11 @@ class Block {
     const { kind, payload } = this.spec;
     if (kind === 'weather') {
       const box = new St.BoxLayout({ style_class: `${styleClassFor(this.spec.style)} ec-pill-wx` });
-      this._icon = new St.Icon({ icon_size: 14, style_class: 'ec-pill-icon', y_align: Clutter.ActorAlign.CENTER });
-      this._text = new St.Label({ y_align: Clutter.ActorAlign.CENTER });
+      // Painel lateral: filete, icone de 18 e a temperatura em mono 13/700, sem pilula (padrao Eltob).
+      const v = this.ctx.vertical;
+      this._icon = new St.Icon({ icon_size: v ? 18 : 14, style_class: v ? 'ec-v-icon' : 'ec-pill-icon', y_align: Clutter.ActorAlign.CENTER });
+      this._text = new St.Label({ y_align: Clutter.ActorAlign.CENTER, style_class: v ? 'ec-v-val' : '' });
+      if (v) box.add_child(new St.Widget({ style_class: 'ec-v-sep', x_align: Clutter.ActorAlign.CENTER }));
       box.add_child(this._icon);
       box.add_child(this._text);
       return box;
@@ -110,7 +113,7 @@ class Block {
         const format = payload || settings.get_string('format-string');
         const big = this.ctx.vertical ? bigClockFormats(format) : null;
         if (this._ring) {
-          if (big) this._ring.setMarkup(ringClockMarkup(big.map(f => (f ? formatNow(f) : ''))));
+          if (big) this._ring.setParts(ringClockParts(big.map(f => (f ? formatNow(f) : ''))));
           else this._ring.setText(this._fit(formatNow(format)));
         } else if (big)
           this.actor.clutter_text.set_markup(bigClockMarkup(big.map(f => (f ? formatNow(f) : ''))));

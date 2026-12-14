@@ -32,7 +32,8 @@ function button(text, styleClass, onClick) {
 
 function card(title, grow = false) {
   const c = new St.BoxLayout({ style_class: 'ec-card', orientation: Clutter.Orientation.VERTICAL, x_expand: true, y_expand: grow });
-  if (title) c.add_child(new St.Label({ text: title, style_class: 'ec-title' }));
+  // rótulo de seção do padrão Eltob: sempre em caixa-alta (o St não tem text-transform)
+  if (title) c.add_child(new St.Label({ text: title.toLocaleUpperCase('pt-BR'), style_class: 'ec-title' }));
   return c;
 }
 

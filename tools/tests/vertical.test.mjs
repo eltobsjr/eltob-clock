@@ -42,14 +42,12 @@ t('relogio grande: separa hora, minuto, data e segundos', () => {
   assert.match(m, /16<\/span>\n.*48<\/span>\n.*qua<\/span>\n.*9 dez</);
 });
 
-t('relogio em anel: hora e minuto dentro, data embaixo', () => {
-  const m = V.ringClockMarkup(['20', '52', 'sex 11 dez', '']);
-  assert.match(m.center, /20<\/span>\n.*foreground="#8aadf4".*52<\/span>$/s);
-  assert.match(m.center, /size="115%"/);
-  assert.match(m.below, /sex<\/span>\n.*11 dez<\/span>$/s);
-  assert.equal(V.ringClockMarkup(['20', '52', '', '']).below, '', 'sem data nao sobra linha vazia');
-  assert.match(V.ringClockMarkup(['20', '52', 'sex 11 dez', '%S'.replace('%S', '09')]).below, /^.*09<\/span>\n.*sex/s, 'segundos antes da data');
-  assert.match(V.ringClockMarkup(['<1', '5&', '', '']).center, /&lt;1.*5&amp;/s, 'escapa o texto');
+t('relogio digital: hora, minuto, e a data como legenda sobre valor', () => {
+  assert.deepEqual(V.ringClockParts(['20', '52', 'sáb 12 dez', '']), { hour: '20', minute: '52', rest: '', cap: 'SÁB', val: '12 dez' });
+  assert.deepEqual(V.ringClockParts(['20', '52', '', '']), { hour: '20', minute: '52', rest: '', cap: '', val: '' }, 'sem data nao sobra linha');
+  assert.equal(V.ringClockParts(['20', '52', '12', '']).val, '12', 'so um pedaco vira valor');
+  assert.equal(V.ringClockParts(['20', '52', 'sáb 12 dez', '09']).rest, '09', 'segundos em linha propria');
+  assert.equal(V.ringClockParts(['<1', '5&', '', '']).hour, '<1', 'texto puro: o St escapa sozinho');
 });
 
 t('volta do anel: segundos do minuto de 0 a 1', () => {
