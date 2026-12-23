@@ -81,6 +81,8 @@
       <choices>
         <choice value="settings"/>
         <choice value="about"/>
+        <choice value="presets"/>
+        <choice value="widgets"/>
       </choices>
       <default>'settings'</default>
       <summary>Preferences page to open</summary>

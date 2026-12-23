@@ -1,3 +1,7 @@
+/* Eltob Clock — gerado pelo instalador (eltob-setup.py).
+   Paleta: Catppuccin Macchiato · destaque: blue.
+   Não edite as cores aqui: rode ./install.sh --reconfigure. */
+
 /* Eltob Clock — visual da familia "Eltob Indicator Design v1".
    Paleta Catppuccin Macchiato, acento azul. Tokens:
    mantle #1e2030 · base #24273a · surface0 #363a4f · surface1 #494d64 · text #cad3f5
@@ -169,3 +173,143 @@
 /* Calendario nativo do popup: o dia de hoje usa o azul da paleta, nao o azul padrao do tema */
 .calendar-today, .calendar-today:selected { background-color: #8aadf4; color: #181926; font-weight: 700; }
 .calendar-today:hover, .calendar-today:focus { background-color: #8aadf4; color: #181926; }
+
+/* ==== tema Moldura ==== */
+.tema-moldura-eltob-clock .ec-col { min-width: 290px; padding: 6px 6px 6px 14px; spacing: 8px; border-left: 1px solid rgba(58, 64, 96, 0.8); margin-left: 8px; color: #dfe5fa; }
+.tema-moldura-eltob-clock .ec-row { spacing: 8px; }
+.tema-moldura-eltob-clock .ec-col-gap { spacing: 6px; }
+.tema-moldura-eltob-clock .ec-card { background-color: rgba(43, 47, 71, 0.5); border: 1px solid rgba(223, 229, 250, 0.10); border-radius: 16px; padding: 12px; spacing: 8px; }
+.tema-moldura-eltob-clock .ec-time-tile { background-color: #eeb572; border-radius: 16px; padding: 12px; spacing: 4px; color: #181a28; }
+.tema-moldura-eltob-clock .ec-time-tile .ec-clock { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; color: #181a28; }
+.tema-moldura-eltob-clock .ec-time-date { font-size: 13px; font-weight: 700; color: rgba(24, 26, 40, 0.78); }
+.tema-moldura-eltob-clock .ec-title { font-size: 11px; font-weight: 700; letter-spacing: 0.66px; color: #aeb7d6; }
+.tema-moldura-eltob-clock .ec-dim { color: #aeb7d6; }
+.tema-moldura-eltob-clock .ec-small { font-size: 12px; }
+.tema-moldura-eltob-clock .ec-tiny { font-size: 11px; }
+.tema-moldura-eltob-clock .ec-head { padding: 2px 2px 0 2px; }
+.tema-moldura-eltob-clock .ec-clock { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; font-feature-settings: "tnum"; }
+.tema-moldura-eltob-clock .ec-btn { background-color: #2b2f47; color: #dfe5fa; border-radius: 12px; height: 36px; padding: 0 12px; font-size: 13px; font-weight: 700; text-align: center; }
+.tema-moldura-eltob-clock .ec-btn:hover, .tema-moldura-eltob-clock .ec-btn:focus { background-color: rgba(238, 181, 114, 0.16); }
+.tema-moldura-eltob-clock .ec-btn-primary { background-color: #eeb572; color: #181a28; }
+.tema-moldura-eltob-clock .ec-btn-primary:hover, .tema-moldura-eltob-clock .ec-btn-primary:focus { background-color: #eeb572; }
+.tema-moldura-eltob-clock .ec-chip-row { spacing: 4px; }
+.tema-moldura-eltob-clock .ec-chip { background-color: #2b2f47; color: #dfe5fa; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 700; }
+.tema-moldura-eltob-clock .ec-chip:hover, .tema-moldura-eltob-clock .ec-chip:focus { background-color: rgba(238, 181, 114, 0.16); }
+.tema-moldura-eltob-clock .ec-chip:checked { background-color: #eeb572; color: #181a28; }
+.tema-moldura-eltob-clock .ec-timer-body { spacing: 12px; }
+.tema-moldura-eltob-clock .ec-ring-text { font-size: 13px; font-weight: 800; font-feature-settings: "tnum"; }
+.tema-moldura-eltob-clock .ec-sw-time { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; font-feature-settings: "tnum"; padding: 2px 0 4px 0; }
+.tema-moldura-eltob-clock .ec-act { background-color: #2b2f47; color: #dfe5fa; border-radius: 12px; height: 36px; padding: 0 12px; font-size: 12px; font-weight: 700; }
+.tema-moldura-eltob-clock .ec-act:hover, .tema-moldura-eltob-clock .ec-act:focus { background-color: rgba(238, 181, 114, 0.16); }
+.tema-moldura-eltob-clock .ec-act-box { spacing: 8px; }
+.tema-moldura-eltob-clock .ec-act-ic { color: #eeb572; }
+.tema-moldura-eltob-clock .ec-act-chev { color: #8b94b8; }
+.tema-moldura-eltob-clock .ec-sub { padding: 4px; background-color: rgba(30, 32, 48, 0.7); border-radius: 12px; }
+.tema-moldura-eltob-clock .ec-sub-scroll { max-height: 190px; margin-top: 4px; }
+.tema-moldura-eltob-clock .ec-sub-item { border-radius: 8px; padding: 5px 8px; font-size: 12px; color: #dfe5fa; }
+.tema-moldura-eltob-clock .ec-sub-item:hover, .tema-moldura-eltob-clock .ec-sub-item:focus { background-color: rgba(238, 181, 114, 0.16); }
+.tema-moldura-eltob-clock .ec-sub-item:checked { background-color: rgba(238, 181, 114, 0.22); color: #eeb572; }
+.tema-moldura-eltob-clock .ec-weather { padding: 12px; spacing: 8px; background-color: rgba(43, 47, 71, 0.5); }
+.tema-moldura-eltob-clock .ec-curve { margin-top: 4px; }
+.tema-moldura-eltob-clock .ec-weather-now { spacing: 12px; }
+.tema-moldura-eltob-clock .ec-weather-temp { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; font-feature-settings: "tnum"; }
+.tema-moldura-eltob-clock .ec-weather-icon { color: #dfe5fa; }
+.tema-moldura-eltob-clock .ec-weather-minmax { spacing: 2px; }
+.tema-moldura-eltob-clock .ec-hours { spacing: 4px; padding-top: 2px; }
+.tema-moldura-eltob-clock .ec-hour { spacing: 2px; }
+.tema-moldura-eltob-clock .ec-hour-temp { font-size: 12px; font-weight: 700; font-feature-settings: "tnum"; }
+.tema-moldura-eltob-clock .ec-chips { spacing: 6px; }
+.tema-moldura-eltob-clock .ec-chip-box { background-color: rgba(24, 26, 40, 0.55); border-radius: 12px; padding: 6px 8px; }
+.tema-moldura-eltob-clock .ec-chip-value { font-size: 13px; font-weight: 700; }
+.tema-moldura-eltob-clock .ec-bar { spacing: 6px; }
+.tema-moldura-eltob-clock .ec-bar-plain { font-weight: bold; }
+.tema-moldura-eltob-clock .ec-compact-time { font-size: 15px; font-weight: 800; font-feature-settings: "tnum"; min-width: 70px; }
+.tema-moldura-eltob-clock .ec-head-compact .ec-clock { font-size: 15px; }
+.tema-moldura-eltob-clock .ec-weather-body { spacing: 8px; }
+.tema-moldura-eltob-clock .ec-pill { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 8px; margin: 0 2px; font-feature-settings: "tnum"; }
+.tema-moldura-eltob-clock .ec-pill-wx { spacing: 4px; }
+.tema-moldura-eltob-clock .ec-pill-ok { background-color: rgba(166, 218, 149, 0.16); color: #a6da95; }
+.tema-moldura-eltob-clock .ec-pill-warn { background-color: rgba(238, 212, 159, 0.16); color: #eed49f; }
+.tema-moldura-eltob-clock .ec-pill-crit { background-color: rgba(237, 135, 150, 0.16); color: #ed8796; }
+.tema-moldura-eltob-clock .ec-pill-blue { background-color: rgba(238, 181, 114, 0.16); color: #eeb572; }
+.tema-moldura-eltob-clock .ec-pill-neutral { background-color: #2b2f47; color: #dfe5fa; }
+.tema-moldura-eltob-clock .ec-bar.ec-vertical { spacing: 4px; text-align: center; }
+.tema-moldura-eltob-clock .panel-button.clock-display .ec-bar.ec-vertical .ec-pill { padding: 0; margin: 0; border-radius: 12px; }
+.tema-moldura-eltob-clock .panel-button.clock-display .ec-bar.ec-vertical .ec-pill-wx { spacing: 4px; background-color: transparent !important; border: 0 !important; box-shadow: none !important; }
+.tema-moldura-eltob-clock .panel-button.clock-display .ec-ring-clock { spacing: 0; }
+.tema-moldura-eltob-clock .panel-button.clock-display .ec-v-hour, .tema-moldura-eltob-clock .panel-button.clock-display .ec-v-min { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; font-feature-settings: "tnum"; color: #dfe5fa; padding: 0; margin: 0; }
+.tema-moldura-eltob-clock .panel-button.clock-display .ec-v-min { color: #eeb572; }
+.tema-moldura-eltob-clock .panel-button.clock-display .ec-v-cap { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.4px; color: #aeb7d6; padding: 0; margin: 0; }
+.tema-moldura-eltob-clock .panel-button.clock-display .ec-v-val { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; font-feature-settings: "tnum"; color: #dfe5fa; padding: 0; margin: 0; }
+.tema-moldura-eltob-clock .panel-button.clock-display .ec-v-icon { icon-size: 18px; color: #dfe5fa; padding: 0; margin: 0; }
+.tema-moldura-eltob-clock .panel-button.clock-display .ec-v-sep { width: 32px; height: 1px; background-color: rgba(223, 229, 250, 0.12); margin: 4px 0; padding: 0; }
+.tema-moldura-eltob-clock .ec-style-light { color: #2e3436; border-left-color: rgba(0, 0, 0, 0.12); }
+.tema-moldura-eltob-clock .ec-style-light .ec-card { background-color: rgba(0, 0, 0, 0.06); border-color: rgba(0, 0, 0, 0.08); }
+.tema-moldura-eltob-clock .ec-style-light .ec-title { color: #4c4f69; }
+.tema-moldura-eltob-clock .ec-style-light .ec-dim { color: #5c5f77; }
+.tema-moldura-eltob-clock .ec-style-light .ec-btn, .tema-moldura-eltob-clock .ec-style-light .ec-chip, .tema-moldura-eltob-clock .ec-style-light .ec-act { background-color: rgba(0, 0, 0, 0.09); color: #2e3436; }
+.tema-moldura-eltob-clock .ec-style-light .ec-btn:hover, .tema-moldura-eltob-clock .ec-style-light .ec-chip:hover, .tema-moldura-eltob-clock .ec-style-light .ec-act:hover { background-color: rgba(0, 0, 0, 0.16); }
+.tema-moldura-eltob-clock .ec-style-light .ec-btn-primary, .tema-moldura-eltob-clock .ec-style-light .ec-chip:checked { background-color: #1e66f5; color: #ffffff; }
+.tema-moldura-eltob-clock .ec-style-light .ec-chip-box, .tema-moldura-eltob-clock .ec-style-light .ec-sub { background-color: rgba(0, 0, 0, 0.05); }
+.tema-moldura-eltob-clock .ec-style-light .ec-weather-icon, .tema-moldura-eltob-clock .ec-style-light .ec-act-ic { color: #1e66f5; }
+.tema-moldura-eltob-clock .ec-style-dark { color: #ffffff; border-left-color: rgba(255, 255, 255, 0.1); }
+.tema-moldura-eltob-clock .ec-style-dark .ec-card { background-color: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.08); }
+.tema-moldura-eltob-clock .ec-style-dark .ec-title { color: #c0bfbc; }
+.tema-moldura-eltob-clock .ec-style-dark .ec-dim { color: #b8b8b8; }
+.tema-moldura-eltob-clock .ec-style-dark .ec-btn, .tema-moldura-eltob-clock .ec-style-dark .ec-chip, .tema-moldura-eltob-clock .ec-style-dark .ec-act { background-color: rgba(255, 255, 255, 0.1); color: #ffffff; }
+.tema-moldura-eltob-clock .ec-style-dark .ec-btn:hover, .tema-moldura-eltob-clock .ec-style-dark .ec-chip:hover, .tema-moldura-eltob-clock .ec-style-dark .ec-act:hover { background-color: rgba(255, 255, 255, 0.18); }
+.tema-moldura-eltob-clock .ec-style-dark .ec-chip-box, .tema-moldura-eltob-clock .ec-style-dark .ec-sub { background-color: rgba(0, 0, 0, 0.25); }
+.tema-moldura-eltob-clock .ec-desktop-widget { background-color: rgba(0, 0, 0, 0.01); color: #dfe5fa; spacing: 2px; padding: 1px; }
+.tema-moldura-eltob-clock .ec-desktop-time { color: currentColor; font-size: 1em; font-weight: 800; font-feature-settings: "tnum"; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); }
+.tema-moldura-eltob-clock .ec-desktop-date { color: #dfe5fa; font-size: 0.34em; font-weight: 500; }
+.tema-moldura-eltob-clock .ec-desktop-glass { background-color: rgba(30, 32, 48, 0.82); border: 1px solid #3a4060; border-radius: 16px; padding: 12px 16px; }
+.tema-moldura-eltob-clock .ec-desktop-glass .ec-desktop-date { margin-top: 3px; }
+.tema-moldura-eltob-clock .ec-desktop-editorial { spacing: 12px; }
+.tema-moldura-eltob-clock .ec-desktop-mark { width: 4px; height: 1.35em; margin-top: 2px; border-radius: 8px; }
+.tema-moldura-eltob-clock .ec-desktop-editorial .ec-desktop-date { margin-top: 2px; }
+.tema-moldura-eltob-clock .ec-desktop-sketch { border: 3px solid #eeb572; border-radius: 999px; padding: 7px 17px; }
+.tema-moldura-eltob-clock .ec-desktop-sketch .ec-desktop-date { margin-top: 1px; }
+.tema-moldura-eltob-clock .ec-desktop-stack .ec-desktop-time { font-size: 1.12em; }
+.tema-moldura-eltob-clock .ec-desktop-stack .ec-desktop-date { font-size: 0.4em; }
+.tema-moldura-eltob-clock .ec-desktop-ascii { spacing: 6px; }
+.tema-moldura-eltob-clock .ec-desktop-ascii .ec-desktop-time { font-family: monospace; font-size: 0.24em; font-weight: 400; text-shadow: 0 0 10px rgba(0, 0, 0, 0.6); }
+.tema-moldura-eltob-clock .ec-desktop-ascii .ec-desktop-date { font-family: monospace; font-size: 0.26em; font-weight: 700; color: currentColor; }
+.tema-moldura-eltob-clock .ec-desktop-dragging { opacity: 0.82; }
+.tema-moldura-eltob-clock .ec-accent-blue { color: #eeb572; }
+.tema-moldura-eltob-clock .ec-accent-lavender { color: #dfe5fa; }
+.tema-moldura-eltob-clock .ec-accent-green { color: #a6da95; }
+.tema-moldura-eltob-clock .ec-accent-yellow { color: #eed49f; }
+.tema-moldura-eltob-clock .ec-accent-red { color: #ed8796; }
+.tema-moldura-eltob-clock .ec-accent-peach { color: #f5a97f; }
+.tema-moldura-eltob-clock .ec-accent-pink { color: #f5bde6; }
+.tema-moldura-eltob-clock .ec-accent-mauve { color: #c6a0f6; }
+.tema-moldura-eltob-clock .ec-accent-teal { color: #8bd5ca; }
+.tema-moldura-eltob-clock .ec-accent-sky { color: #a9b8ef; }
+.tema-moldura-eltob-clock .ec-accent-sapphire { color: #7dc4e4; }
+.tema-moldura-eltob-clock .ec-accent-rosewater { color: #f4dbd6; }
+.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-blue { border-color: #eeb572; }
+.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-blue .ec-desktop-mark { background-color: #eeb572; }
+.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-lavender { border-color: #dfe5fa; }
+.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-lavender .ec-desktop-mark { background-color: #dfe5fa; }
+.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-green { border-color: #a6da95; }
+.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-green .ec-desktop-mark { background-color: #a6da95; }
+.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-yellow { border-color: #eed49f; }
+.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-yellow .ec-desktop-mark { background-color: #eed49f; }
+.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-red { border-color: #ed8796; }
+.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-red .ec-desktop-mark { background-color: #ed8796; }
+.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-peach { border-color: #f5a97f; }
+.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-peach .ec-desktop-mark { background-color: #f5a97f; }
+.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-pink { border-color: #f5bde6; }
+.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-pink .ec-desktop-mark { background-color: #f5bde6; }
+.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-mauve { border-color: #c6a0f6; }
+.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-mauve .ec-desktop-mark { background-color: #c6a0f6; }
+.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-teal { border-color: #8bd5ca; }
+.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-teal .ec-desktop-mark { background-color: #8bd5ca; }
+.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-sky { border-color: #a9b8ef; }
+.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-sky .ec-desktop-mark { background-color: #a9b8ef; }
+.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-sapphire { border-color: #7dc4e4; }
+.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-sapphire .ec-desktop-mark { background-color: #7dc4e4; }
+.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-rosewater { border-color: #f4dbd6; }
+.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-rosewater .ec-desktop-mark { background-color: #f4dbd6; }
+.tema-moldura-eltob-clock .calendar-today, .tema-moldura-eltob-clock .calendar-today:selected { background-color: #eeb572; color: #181a28; font-weight: 700; }
+.tema-moldura-eltob-clock .calendar-today:hover, .tema-moldura-eltob-clock .calendar-today:focus { background-color: #eeb572; color: #181a28; }

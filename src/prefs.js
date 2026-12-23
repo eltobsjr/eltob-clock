@@ -11,6 +11,7 @@ import {
 } from './presets.js';
 import { buildLabs } from './labs.js';
 import { buildWidgetsPage } from './widgetsprefs.js';
+import { grupoTema } from './tema-prefs.js';
 
 const REPO_URL = 'https://github.com/eltobsjr/eltob-clock';
 const UPSTREAM_URL = 'https://github.com/nickotmazgin/Linux-Numeric-Date-And-Clock';
@@ -247,8 +248,10 @@ export default class EltobClockPrefs extends ExtensionPreferences {
     window.add(widgets.page);
     window.add(pageAbout);
     // O botão "Sobre" do popup pede a página Sobre.
-    if (settings.get_string('prefs-page') === 'about') {
-      window.set_visible_page(pageAbout);
+    const asked = { about: pageAbout, presets: labs.labPage, widgets: widgets.page }[settings.get_string('prefs-page')];
+    pageSettings.add(grupoTema('eltob-clock'));
+    if (asked) {
+      window.set_visible_page(asked);
       settings.reset('prefs-page');
     }
 
