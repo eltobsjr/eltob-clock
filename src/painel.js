@@ -103,7 +103,7 @@ export function painel(ext, dm, p, ativo) {
   };
   const clima = () => {
     const w = weatherPillData(ext._client);
-    return w ? ['Clima', w.conditions, w.temp] : null;
+    return w ? [ext._client.info?.location?.get_name() || 'Clima', w.conditions, w.temp] : null;
   };
   const faixa = () => {
     const l = p.linha('em-semana'), hoje = new Date();
@@ -133,6 +133,7 @@ export function painel(ext, dm, p, ativo) {
   };
   const cron = inteiro => {
     const n = p.texto('00:00:00', 'em-cron');
+    n.visible = inteiro || st().swElapsed() > 0;
     const s = p.seletor(inteiro ? ['Iniciar', 'Zerar'] : ['Iniciar'], null, id => (id === 'Iniciar' ? st().swToggle() : st().swReset()));
     return [p.coluna('', p.subtitulo('Cronômetro'), n, s), () => {
       const ms = st().swElapsed(), seg = Math.floor(ms / 1000);
@@ -147,7 +148,7 @@ export function painel(ext, dm, p, ativo) {
     cal.add_style_class_name('em-cal');
     if (eventos()) cal.setEventSource(eventos());
     cal.setDate(new Date());
-    msgs.add_style_class_name('em-msgs');
+    msgs.add_style_class_name(tudo ? 'em-msgs em-msgs-largo' : 'em-msgs');
     msgs._placeholder.hide();
     msgs._placeholder.connect('notify::visible', () => msgs._placeholder.hide());
     const vazio = p.texto('Nenhuma notificação', 'em-vazio');
@@ -169,7 +170,18 @@ export function painel(ext, dm, p, ativo) {
         ext.abreClima();
       }));
     }
-    for (const x of [p.subtitulo('Notificações'), vazio, msgs, tempo(tudo ? [5, 10, 15, 25, 30, 60] : [5, 10, 15, 25]), cron(tudo)]) poe(dir, x);
+    for (const x of [p.subtitulo('Notificações'), vazio, msgs]) poe(dir, x);
+    if (tudo) {
+      // a lista fica com a coluna inteira; timer e cronometro dividem a linha de baixo
+      const embaixo = p.linha('em-duas');
+      embaixo.layout_manager.homogeneous = true;
+      poe(embaixo, tempo([5, 10, 15, 25, 60]));
+      poe(embaixo, cron(false));
+      dir.add_child(embaixo);
+    } else {
+      poe(dir, tempo([5, 10, 15, 25]));
+      poe(dir, cron(false));
+    }
     caixa.add_child(p.linha('em-duas', esq, dir));
     const lista = () => msgs._messageView.empty;
     fs.push(() => {
@@ -192,7 +204,8 @@ export function painel(ext, dm, p, ativo) {
   };
 
   return {
-    larguras: [400, 660, 700],
+    larguras: [400, 760, 920],
+    expandido: true,        // o clique ja abre com tudo
     rola: 'semana',
     altura: 121,
     ativo,
