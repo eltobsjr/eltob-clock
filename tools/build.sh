@@ -28,6 +28,9 @@ FILES=(
   vertical.js
   ringclock.js
   sparkline.js
+  tema.js
+  tema-prefs.js
+  painel.js
   stylesheet.css
   icons/eltob-clock-symbolic.svg
   schemas/org.gnome.shell.extensions.eltob-clock.gschema.xml

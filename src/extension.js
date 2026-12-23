@@ -5,6 +5,7 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
+import Shell from 'gi://Shell';
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
@@ -14,6 +15,8 @@ import { ClockState } from './clockstate.js';
 import { PopupLayout } from './popup.js';
 import { BarComposer } from './barcomposer.js';
 import { DesktopWidgets } from './desktopwidgets.js';
+import { Tema } from './tema.js';
+import { painel } from './painel.js';
 
 // Labels fora do DateMenu da barra so sao tomados quando parecem um relogio inteiro
 // ("qua 13:17", "22/10 1:17 PM") ou tem classe/nome "clock". O relogio do GNOME escreve "13‎∶24".
@@ -65,6 +68,7 @@ export default class EltobClockExtension extends Extension {
     this._popup = null;
     this._bar = null;
 
+    this._tema = new Tema('eltob-clock');
     this._attachPopup();
     this._desk = new DesktopWidgets(this._settings, this._state ?? null, this._client ?? null);
     this._applyPosition();
@@ -114,6 +118,8 @@ export default class EltobClockExtension extends Extension {
     this._unhookAll();
     this._labels = null;
     this._restoreDateMenu();
+    this._tema.destroy();
+    this._tema = null;
     this._settings = null;
   }
 
@@ -184,6 +190,9 @@ export default class EltobClockExtension extends Extension {
       openPrefs();
     };
 
+    this._acoes = { copyTime, openPrefs, openAbout };
+    dm.eltobPainel = p => painel(this, dm, p, () => this._tema?.nome !== 'atual');
+
     this._popup = new PopupLayout({
       dateMenu: dm,
       settings: this._settings,
@@ -210,9 +219,24 @@ export default class EltobClockExtension extends Extension {
     this._applyStyle();
   }
 
+  /** Abre as preferencias direto em uma pagina ('presets', 'widgets', 'about'). */
+  abrePagina(nome) {
+    this._settings.set_string('prefs-page', nome);
+    this._acoes?.openPrefs();
+  }
+
+  /** A cidade do clima e escolhida no aplicativo Clima do GNOME; sem ele, nas preferencias. */
+  abreClima() {
+    const app = Shell.AppSystem.get_default().lookup_app('org.gnome.Weather.desktop');
+    if (app) app.activate();
+    else this.abrePagina('settings');
+  }
+
   _detachPopup() {
     const dm = this._dm;
     if (!dm) return;
+    delete dm.eltobPainel;
+    this._acoes = null;
     if (this._menuOpenId) dm.menu.disconnect(this._menuOpenId);
     this._menuOpenId = 0;
     this._bar?.destroy();
@@ -229,7 +253,8 @@ export default class EltobClockExtension extends Extension {
   _syncAutoLocation() {
     if (!this._settings.get_boolean('weather-auto-location')) return;
     try {
-      const ws = new Gio.Settings({ schema_id: 'org.gnome.shell.weather' });
+      // guardado: descartar logo depois de gravar pode travar o Shell (corrida do GJS com o dconf)
+      const ws = (this._weatherSettings ??= new Gio.Settings({ schema_id: 'org.gnome.shell.weather' }));
       if (!ws.get_boolean('automatic-location'))
         ws.set_boolean('automatic-location', true);
     } catch (e) {

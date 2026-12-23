@@ -57,6 +57,7 @@ export class DesktopWidgets {
   _build() {
     this._list = W.parseWidgets(this._settings.get_string('desktop-widgets'));
     this._items = this._list.map(data => this._makeItem(data));
+    if (this._covered) this.setCovered(true);
     this._refreshAll();
   }
 
@@ -257,6 +258,12 @@ export class DesktopWidgets {
     });
     it.data = this._list.find(w => w.id === it.data.id) ?? it.data;
     this._settings.set_string('desktop-widgets', W.serializeWidgets(this._list));
+  }
+
+  /** A Moldura desenha o relogio grande: enquanto isso os widgets daqui ficam escondidos. */
+  setCovered(on) {
+    this._covered = on;
+    for (const it of this._items) it.actor.visible = !on;
   }
 
   destroy() {
