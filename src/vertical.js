@@ -42,19 +42,19 @@ export function bigClockFormats(format) {
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // Linhas pequenas abaixo da hora: segundos/AM-PM primeiro, depois a data ("sex" / "11 dez").
-function smallLines(date, rest) {
+function smallLines(date, rest, dim) {
   const words = date.split(/\s+/).filter(Boolean);
   const lines = words.length === 3 ? [words[0], `${words[1]} ${words[2]}`] : words;
   return [...rest.split(/\s+/).filter(Boolean), ...lines]
-    .map(w => `<span weight="bold" foreground="#a5adcb">${esc(w)}</span>`);
+    .map(w => `<span weight="bold" foreground="${dim}">${esc(w)}</span>`);
 }
 
 /** Marcacao Pango do relogio grande: hora e minuto enormes, o resto pequeno embaixo. */
-export function bigClockMarkup([hour, minute, date = '', rest = ''], accent = '#8aadf4') {
+export function bigClockMarkup([hour, minute, date = '', rest = ''], accent = '#8aadf4', dim = '#a5adcb') {
   return [
     `<span size="230%" weight="800">${esc(hour)}</span>`,
     `<span size="230%" weight="800" foreground="${accent}">${esc(minute)}</span>`,
-    ...smallLines(date, rest),
+    ...smallLines(date, rest, dim),
   ].join('\n');
 }
 

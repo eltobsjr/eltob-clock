@@ -12,6 +12,7 @@ import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 import { WeatherClient } from 'resource:///org/gnome/shell/misc/weather.js';
 import { formatNow, formatShowsSeconds } from './presets.js';
 import { ClockState } from './clockstate.js';
+import { untilNext } from './timerlogic.js';
 import { PopupLayout } from './popup.js';
 import { BarComposer } from './barcomposer.js';
 import { DesktopWidgets } from './desktopwidgets.js';
@@ -215,6 +216,9 @@ export default class EltobClockExtension extends Extension {
       }
     });
 
+    // o relogio do GNOME avisa a virada do minuto mesmo depois de suspender ou de acertar a hora
+    this._wall = dm._clock ?? null;
+    this._wallId = this._wall?.connect('notify::clock', () => this._bar?.update()) ?? 0;
     this._bar = new BarComposer(dm, this._state, this._client, this._settings);
     this._applyStyle();
   }
@@ -236,6 +240,9 @@ export default class EltobClockExtension extends Extension {
     const dm = this._dm;
     if (!dm) return;
     delete dm.eltobPainel;
+    if (this._wallId) this._wall.disconnect(this._wallId);
+    this._wallId = 0;
+    this._wall = null;
     this._acoes = null;
     if (this._menuOpenId) dm.menu.disconnect(this._menuOpenId);
     this._menuOpenId = 0;
@@ -369,8 +376,9 @@ export default class EltobClockExtension extends Extension {
     this._tick();
     // Se algum bloco de hora da barra mostra segundos, o relogio anda a cada segundo.
     const wantsSeconds = this._bar?.showsSeconds(formatShowsSeconds) ?? false;
-    const sec = wantsSeconds ? 1 : Math.max(1, this._settings.get_int('update-interval'));
-    if (this._settings.get_boolean('smooth-second'))
+    // nunca passa de 60 s nem conta a partir do login: senao a hora mostrada atrasa em relacao a real
+    const sec = wantsSeconds ? 1 : Math.min(60, Math.max(1, this._settings.get_int('update-interval')));
+    if (sec > 1 || this._settings.get_boolean('smooth-second'))
       this._scheduleAligned(sec);
     else
       this._timeoutId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, sec, () => {
@@ -382,8 +390,7 @@ export default class EltobClockExtension extends Extension {
   // Dispara logo apos cada virada de segundo. timeout_add_seconds() nao serve aqui: o GLib o desloca
   // por um offset da sessao, e os segundos mostrados atrasariam ate 1 s em relacao aos reais.
   _scheduleAligned(sec) {
-    const ms = Math.floor(GLib.get_real_time() / 1000) % 1000;
-    this._timeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, sec * 1000 - ms + 5, () => {
+    this._timeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, untilNext(sec, Math.floor(GLib.get_real_time() / 1000)), () => {
       this._tick();
       this._scheduleAligned(sec);
       return GLib.SOURCE_REMOVE;

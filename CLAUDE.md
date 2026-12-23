@@ -40,3 +40,11 @@ Para recarregar a extensão no Wayland é preciso **sair e entrar na sessão**.
 1. Ler memória e `ESTADO.md`
 2. Implementar (feature em worktree) e rodar `tools/validate.sh`
 3. Ao fim da sessão, `/devtrack` (atualiza o `ESTADO.md`)
+
+## Tema e base comum (Eltob UI)
+- Id do tema: `eltob-clock`. Instalada por **cópia**. Cadastro em `~/dev/linux/eltob-ui/extensoes.json`.
+- O menu tem dois desenhos, Moldura (padrão) e Clássico, com **os mesmos controles**. Sem escolha gravada, vale a Moldura.
+- `tema.js`, `base.js` e `tema-prefs.js` são cópias: edite em `eltob-ui/ui/` e rode `eltob sincroniza`.
+- Só nomes de cor no `stylesheet.tpl.css`. O bloco entre as marcas de `@tema moldura` gerado por `eltob-ui/scripts/desenho.py` não se edita aqui.
+- Timer e cronômetro ficam em `~/.local/state/eltob-clock/timer.json` e atravessam o bloqueio de tela. O relógio atualiza na virada do minuto.
+- Testar e instalar: `eltob testar eltob-clock`, `eltob instalar eltob-clock` (guarda ponto de volta).

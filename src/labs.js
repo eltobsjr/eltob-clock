@@ -18,17 +18,18 @@ import {
   DEFAULT_CFG, GALLERY, CHOICES, buildFormat, cleanCfg, parseCfg, sameCfg,
   weekdayFmt, dayFmt, monthFmt, yearFmt, coreDateFmt, extrasFmt, timeFmt,
 } from './clockfmt.js';
+import { tinge } from './tema-prefs.js';
 
-// Cores da previa: a mesma paleta (Catppuccin Macchiato) usada na barra de verdade.
+// Cores da previa: escritas em Macchiato e trocadas pelas do tema em uso (tinge).
 const CSS = `
 .ecp-bar { background: #1e2030; border-radius: 18px; padding: 6px 12px; }
 .ecp-text { color: #cad3f5; font-weight: 700; }
 .ecp-pill { border-radius: 100px; padding: 1px 9px; font-size: 0.82em; font-weight: 700; }
-.ecp-neutral { background: rgba(54, 58, 79, 0.9); color: #cad3f5; }
-.ecp-blue { background: rgba(138, 173, 244, 0.18); color: #8aadf4; }
-.ecp-ok { background: rgba(166, 218, 149, 0.18); color: #a6da95; }
-.ecp-warn { background: rgba(238, 212, 159, 0.18); color: #eed49f; }
-.ecp-crit { background: rgba(237, 135, 150, 0.22); color: #ed8796; }
+.ecp-neutral { background: alpha(#363a4f, 0.9); color: #cad3f5; }
+.ecp-blue { background: alpha(#8aadf4, 0.18); color: #8aadf4; }
+.ecp-ok { background: alpha(#a6da95, 0.18); color: #a6da95; }
+.ecp-warn { background: alpha(#eed49f, 0.18); color: #eed49f; }
+.ecp-crit { background: alpha(#ed8796, 0.22); color: #ed8796; }
 .ecp-dim { color: #8087a2; }
 .ecp-card { border-radius: 14px; padding: 8px; border: 2px solid transparent; }
 .ecp-card-on { border-color: #8aadf4; }
@@ -445,7 +446,7 @@ function loadCss() {
   const display = Gdk.Display.get_default();
   if (!display) return;
   const p = new Gtk.CssProvider();
-  p.load_from_string(CSS);
+  p.load_from_string(tinge(CSS));
   Gtk.StyleContext.add_provider_for_display(display, p, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
   cssLoaded = true;
 }

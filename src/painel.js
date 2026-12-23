@@ -57,7 +57,7 @@ export function relogioGrande(p) {
   horas.connect('repaint', () => {
     const cr = horas.get_context(), d = agora();
     for (const { x, y, acesa } of celulas(`${dois(d.getHours())}:${dois(d.getMinutes())}`).out) {
-      cr.setSourceRGBA(...p.rgb(acesa ? p.COR.folha : '#cad3f5'), acesa ? 1 : .08);
+      cr.setSourceRGBA(...p.rgb(acesa ? p.COR.folha : p.COR.texto), acesa ? 1 : .08);
       quadrado(cr, x, y, 13, 13);
     }
     cr.$dispose();
@@ -65,7 +65,7 @@ export function relogioGrande(p) {
   dia.connect('repaint', () => {
     const cr = dia.get_context(), h = agora().getHours(), passo = (L + 3) / 24;
     for (let i = 0; i < 24; i++) {
-      cr.setSourceRGBA(...p.rgb(i === h ? p.COR.ocre : i < h ? p.COR.folha : '#cad3f5'), i === h ? 1 : i < h ? .5 : .15);
+      cr.setSourceRGBA(...p.rgb(i === h ? p.COR.ocre : i < h ? p.COR.folha : p.COR.texto), i === h ? 1 : i < h ? .5 : .15);
       quadrado(cr, i * passo, i === h ? 0 : 5, passo - 4, i === h ? 16 : 6);
     }
     cr.$dispose();

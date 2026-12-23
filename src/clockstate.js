@@ -4,16 +4,20 @@ import GLib from 'gi://GLib';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as L from './timerlogic.js';
+import { gravaJson, leJson } from './base.js';
+
+// O GNOME desliga as extensoes ao bloquear a tela: timer e cronometro ficam em arquivo e voltam no desbloqueio.
+const ARQUIVO = GLib.build_filenamev([GLib.get_user_state_dir(), 'eltob-clock', 'timer.json']);
 
 export const nowMs = () => Math.floor(GLib.get_real_time() / 1000);
 
 export class ClockState {
   constructor(settings) {
     this._settings = settings;
-    this.sw = L.stopwatchNew();
-    this.tm = L.timerNew();
+    Object.assign(this, L.restoreState(leJson(ARQUIVO, null), nowMs()));
     this._listeners = new Set();
     this._src = 0;
+    this._syncLoop();
   }
 
   /** Registra um ouvinte de mudancas; devolve a funcao que o remove. */
@@ -66,6 +70,7 @@ export class ClockState {
 
   // ── Interno ───────────────────────────────────────────────────────
   _changed() {
+    gravaJson(ARQUIVO, { sw: this.sw, tm: this.tm });
     this._syncLoop();
     this._emit();
   }
@@ -101,6 +106,7 @@ export class ClockState {
   _timerFinished() {
     const total = this.tm.durationMs;
     this.tm = L.timerCancel();
+    gravaJson(ARQUIVO, { sw: this.sw, tm: this.tm });
     try {
       Main.notify(_('Eltob Clock'), `${_('Timer finished')}: ${L.formatDuration(total)}`);
     } catch (e) {

@@ -12,6 +12,7 @@ import { cleanBar, parseBlock } from './layoutlogic.js';
 import { weatherPillData } from './weatherview.js';
 import { setShown } from './anim.js';
 import { bigClockFormats, bigClockMarkup, isVerticalPanel, ringClockParts, stackText } from './vertical.js';
+import { cores } from './tema.js';
 import { RingClock } from './ringclock.js';
 
 const PILL_CLASS = {
@@ -116,7 +117,7 @@ class Block {
           if (big) this._ring.setParts(ringClockParts(big.map(f => (f ? formatNow(f) : ''))));
           else this._ring.setText(this._fit(formatNow(format)));
         } else if (big)
-          this.actor.clutter_text.set_markup(bigClockMarkup(big.map(f => (f ? formatNow(f) : ''))));
+          this.actor.clutter_text.set_markup(bigClockMarkup(big.map(f => (f ? formatNow(f) : '')), cores.blue, cores.subtext0));
         else
           this.actor.text = this._fit(formatNow(format));
         break;
