@@ -29,6 +29,7 @@ FILES=(
   ringclock.js
   sparkline.js
   tema.js
+  base.js
   tema-prefs.js
   painel.js
   stylesheet.css

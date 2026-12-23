@@ -78,6 +78,30 @@ export function timerCancel() {
   return timerNew();
 }
 
+/** Estado guardado em arquivo -> {sw, tm} validos. Timer vencido ha mais de 12 h e esquecido. */
+export function restoreState(raw, now) {
+  const num = v => (Number.isFinite(v) && v >= 0 ? v : 0);
+  const { sw, tm } = raw && typeof raw === 'object' ? raw : {};
+  const out = { sw: stopwatchNew(), tm: timerNew() };
+  if (sw && (sw.running === true || num(sw.accumulated) > 0)) {
+    const startedAt = num(sw.startedAt);
+    const running = sw.running === true && startedAt > 0 && startedAt <= now;
+    out.sw = { running, startedAt: running ? startedAt : 0, accumulated: num(sw.accumulated) };
+  }
+  const d = clampDuration(tm?.durationMs);
+  if (d && tm.state === 'running' && num(tm.endsAt) > now - 12 * 3600 * 1000 && tm.endsAt <= now + d)
+    out.tm = { state: 'running', durationMs: d, endsAt: tm.endsAt, remainingMs: Math.min(d, num(tm.remainingMs) || d) };
+  else if (d && tm.state === 'paused' && num(tm.remainingMs) > 0)
+    out.tm = { state: 'paused', durationMs: d, endsAt: 0, remainingMs: Math.min(d, tm.remainingMs) };
+  return out;
+}
+
+/** Milissegundos ate a proxima virada de `sec` segundos (60 = virada do minuto), com 5 ms de folga. */
+export function untilNext(sec, now) {
+  const step = sec * 1000;
+  return step - (now % step) + 5;
+}
+
 /** true quando o timer em andamento chegou ao fim. */
 export function timerIsDone(t, now) {
   return t.state === 'running' && now >= t.endsAt;

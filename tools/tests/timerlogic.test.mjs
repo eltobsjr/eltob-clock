@@ -70,6 +70,25 @@ t('barSuffix', () => {
   assert.equal(L.barSuffix(sw, tm, 30000), '⏳ 01:00  ⏱ 00:30');
 });
 
+t('restoreState: volta do bloqueio de tela', () => {
+  const now = 1e12, tm = L.timerStart(25 * 60000, now);
+  assert.deepEqual(L.restoreState({ tm }, now + 60000).tm, tm);
+  assert.ok(L.timerIsDone(L.restoreState({ tm }, now + 26 * 60000).tm, now + 26 * 60000), 'venceu bloqueado: avisa');
+  assert.equal(L.restoreState({ tm }, now + 13 * 3600000).tm.state, 'idle', 'vencido ha muito tempo');
+  const p = L.timerPause(tm, now + 60000);
+  assert.equal(L.timerRemaining(L.restoreState({ tm: p }, now).tm, now), 24 * 60000);
+  const sw = L.stopwatchStart(L.stopwatchNew(), now);
+  assert.equal(L.stopwatchElapsed(L.restoreState({ sw }, now + 5000).sw, now + 5000), 5000);
+  for (const ruim of [null, 7, 'x', {}, { tm: { state: 'running', durationMs: 'a', endsAt: NaN } }, { tm: { state: 'running', durationMs: 1000, endsAt: now * 9 } }])
+    assert.equal(L.restoreState(ruim, now).tm.state, 'idle');
+});
+
+t('untilNext: sempre na virada', () => {
+  assert.equal(L.untilNext(60, 61000), 59005);
+  assert.equal(L.untilNext(60, 119999), 6);
+  assert.equal(L.untilNext(1, 1250), 755);
+});
+
 t('timerLevel', () => {
   assert.equal(L.timerLevel(1), 'ok');
   assert.equal(L.timerLevel(0.26), 'ok');
