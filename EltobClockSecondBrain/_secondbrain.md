@@ -15,6 +15,7 @@ nomes:
 criado: 2026-11-16
 migrado-de: legado
 quadro: manual
+perfil: essencial
 ---
 
 # EltobClock — Manifesto do vault
