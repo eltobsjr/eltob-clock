@@ -121,7 +121,7 @@ export class DesktopWidgets {
 
     _dizeres(tipo) {
         const d = new Date(), e = this._estado, h24 = this._settings.get_boolean('hora-24');
-        const {h, m} = partes(d, h24), hora = `${h}:${m}`, data = `${DIAS[d.getDay()]}, ${dataLonga(d)}`;
+        const {h, m, s} = partes(d, h24), hora = `${h}:${m}:${s}`, data = `${DIAS[d.getDay()]}, ${dataLonga(d)}`;
         const clima = () => {
             const c = agora(this._clima);
             return c ? [c.temp, c.ceu, c.cidade] : ['--°', 'sem clima', ''];
@@ -158,14 +158,15 @@ export class DesktopWidgets {
         }
     }
 
-    /** Coberto pela barra, nada roda. Sem contagem à vista, basta olhar a hora a cada 5 s. */
+    /** Coberto pela barra, nada roda. Sem hora à vista, basta olhar a cada 5 s. */
     _acerta() {
         if (this._tique)
             GLib.source_remove(this._tique);
         this._tique = 0;
         if (this._coberto || !this._itens.length)
             return;
-        this._tique = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 5, () => {
+        this._tique = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT,
+            this._lista.some(w => ['clock', 'panel'].includes(w.kind)) ? 1 : 5, () => {
             this._atualiza();
             return GLib.SOURCE_CONTINUE;
         });

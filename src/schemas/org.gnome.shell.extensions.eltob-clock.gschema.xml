@@ -35,7 +35,7 @@
       <summary>Ligar a localização automática do clima do GNOME (GeoClue)</summary>
     </key>
     <key name="painel-blocos" type="as">
-      <default>['calendario:0:2', 'notificacoes:2:2', 'timer:2:2', 'clima:0:2', 'cronometro:2:2', 'acoes:0:4']</default>
+      <default>['calendario:0:2', 'hora:2:2', 'notificacoes:2:2', 'timer:2:2', 'clima:0:2', 'cronometro:2:2', 'acoes:0:4']</default>
       <summary>Blocos do painel, na ordem: nome, coluna e largura (laboratório)</summary>
     </key>
     <key name="painel-salvos" type="s">

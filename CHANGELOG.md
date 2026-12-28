@@ -4,11 +4,11 @@
 
 **Painel próprio em blocos, laboratório novo e relógios na área de trabalho.**
 
-- **Painel próprio:** o clique abre um painel feito de blocos (calendário, semana, agenda, notificações, clima, timer, cronômetro e
+- **Painel próprio:** o clique abre um painel feito de blocos (hora com segundos, calendário, semana, agenda, notificações, clima, timer, cronômetro e
   atalhos), no lugar do popup do GNOME em três colunas.
 - **Laboratório:** monte o painel arrastando os blocos, com layouts prontos e os seus. Funciona também pelo teclado.
 - **Configurações refeitas:** páginas Relógio (com prévia ao vivo), Laboratório, Widgets e Timer e clima.
-- **Relógios na área de trabalho:** o relógio grande e widgets de hora, data, timer, cronômetro e clima, que você arrasta.
+- **Relógios na área de trabalho:** o relógio grande, com segundos, e widgets de hora, data, timer, cronômetro e clima, que você arrasta.
 - **Timer e cronômetro** atravessam o bloqueio de tela.
 - A localização automática do clima vem **desligada**; o clima fica na cidade escolhida no GNOME.
 - **Saíram:** os blocos da barra com formato livre (strftime), os presets, a posição do relógio, o popup em colunas e as paletas.

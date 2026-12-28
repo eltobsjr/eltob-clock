@@ -1,43 +1,95 @@
 // SPDX-License-Identifier: MIT
 // O painel do Relógio (contrato em docs/contrato.md, no Eltob UI) e o relógio grande da área de trabalho.
 import Clutter from 'gi://Clutter';
+import GLib from 'gi://GLib';
 import St from 'gi://St';
 import * as Calendar from 'resource:///org/gnome/shell/ui/calendar.js';
 import {G, LARGURA, layout} from './blocos.js';
 import {agora, motivo, proximas} from './clima.js';
-import {DIAS, celulas, dataCurta, dataLonga, diaCurto, falta, horaCurta, partes} from './hora.js';
+import {ALTO, DIAS, LARGO, SEGUNDOS, celulas, dataCurta, dataLonga, diaCurto, falta, horaCurta, partes} from './hora.js';
 import * as p from './pecas.js';
 import {formatDuration} from './timerlogic.js';
 
 const TEMPOS = [5, 10, 15, 25, 60], CENTRO = Clutter.ActorAlign.CENTER;
-const CURTO = ['calendario:0:2', 'notificacoes:2:2', 'timer:2:2'], CURTO_LARGURA = 712;
+const CURTO = ['calendario:0:2', 'hora:2:2', 'notificacoes:2:2', 'timer:2:2'], CURTO_LARGURA = 712;
 
-/** Relógio grande, colado no canto da moldura. Desenha só quando o minuto muda. */
-function relogioGrande(h24) {
-    const L = celulas('00:00').largura, fio = {x_expand: true};
-    const horas = new St.DrawingArea({width: L, height: 112});
-    const dia = new St.DrawingArea({width: L, height: 16, style: 'margin-top: 22px;'});
-    const nome = p.texto('', 'em-rlg-dia', fio), data = p.texto('', 'em-rlg-data');
-    const caixa = p.coluna('em-rlg', horas, dia, p.linha('em-rlg-pe', nome, data));
-    caixa.x_expand = false;
-    const quadrado = (cr, x, y, w, h) => {
-        const r = Math.min(3, w / 2, h / 2);
-        cr.newSubPath();
-        cr.arc(x + w - r, y + r, r, -Math.PI / 2, 0);
-        cr.arc(x + w - r, y + h - r, r, 0, Math.PI / 2);
-        cr.arc(x + r, y + h - r, r, Math.PI / 2, Math.PI);
-        cr.arc(x + r, y + r, r, Math.PI, 1.5 * Math.PI);
-        cr.closePath();
-        cr.fill();
+const quadrado = (cr, x, y, w, h) => {
+    const r = Math.min(3, w / 2, h / 2);
+    cr.newSubPath();
+    cr.arc(x + w - r, y + r, r, -Math.PI / 2, 0);
+    cr.arc(x + w - r, y + h - r, r, 0, Math.PI / 2);
+    cr.arc(x + r, y + h - r, r, Math.PI / 2, Math.PI);
+    cr.arc(x + r, y + r, r, Math.PI, 1.5 * Math.PI);
+    cr.closePath();
+    cr.fill();
+};
+
+/** Chama `fn` na virada de cada segundo, só enquanto `ator` está à vista. */
+function cadaSegundo(ator, fn) {
+    let tique = 0;
+    const para = () => {
+        if (tique)
+            GLib.source_remove(tique);
+        tique = 0;
     };
-    horas.connect('repaint', () => {
-        const cr = horas.get_context(), {h, m} = partes(new Date(), h24);
-        for (const {x, y, acesa} of celulas(`${h.padStart(2, ' ')}:${m}`).out) {
-            cr.setSourceRGBA(...p.rgb(acesa ? p.COR.folha : p.COR.texto), acesa ? 1 : .08);
+    const marca = () => {
+        tique = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1005 - Date.now() % 1000, () => {
+            tique = 0;
+            fn();
+            marca();
+            return GLib.SOURCE_REMOVE;
+        });
+    };
+    const acerta = () => {
+        para();
+        if (ator.mapped) {
+            fn();
+            marca();
+        }
+    };
+    ator.connect('notify::mapped', acerta);
+    ator.connect('destroy', para);
+    acerta();
+}
+
+/** A hora em quadradinhos, com os segundos menores e em ocre. Horas e segundos são desenhos à parte: só o que mudou é refeito. */
+function mostrador(h24, escala = 1) {
+    const area = (x, y, w, h) => new St.DrawingArea({x: x * escala, y: y * escala,
+        width: Math.ceil(w * escala), height: Math.ceil(h * escala)});
+    const horas = area(0, 0, celulas('00:00').largura, ALTO), {x: sx, y: sy, largura, escala: menor} = SEGUNDOS;
+    const segundos = area(sx, sy, largura, ALTO - sy);
+    const pinta = (a, cor, tamanho, texto) => a.connect('repaint', () => {
+        const cr = a.get_context();
+        cr.scale(tamanho, tamanho);
+        for (const {x, y, acesa} of celulas(texto(partes(new Date(), h24))).out) {
+            cr.setSourceRGBA(...p.rgb(acesa ? p.COR[cor] : p.COR.texto), acesa ? 1 : .08);
             quadrado(cr, x, y, 13, 13);
         }
         cr.$dispose();
     });
+    pinta(horas, 'folha', escala, t => `${t.h.padStart(2, ' ')}:${t.m}`);
+    pinta(segundos, 'ocre', escala * menor, t => t.s);
+    const w = new St.Widget({width: Math.ceil(LARGO * escala), height: Math.ceil(ALTO * escala)});
+    w.add_child(horas);
+    w.add_child(segundos);
+    let visto = '';
+    cadaSegundo(w, () => {
+        const d = new Date(), minuto = `${d.getHours()}:${d.getMinutes()}`;
+        if (minuto !== visto)
+            horas.queue_repaint();
+        visto = minuto;
+        segundos.queue_repaint();
+    });
+    return w;
+}
+
+/** Relógio grande, colado no canto da moldura. */
+function relogioGrande(h24) {
+    const L = LARGO, fio = {x_expand: true}, horas = mostrador(h24);
+    const dia = new St.DrawingArea({width: L, height: 16, style: 'margin-top: 25px;'});
+    const nome = p.texto('', 'em-rlg-dia', fio), data = p.texto('', 'em-rlg-data');
+    const caixa = p.coluna('em-rlg', horas, dia, p.linha('em-rlg-pe', nome, data));
+    caixa.x_expand = false;
     // o dia em 24 riscos: os que passaram, a hora de agora e os que faltam
     dia.connect('repaint', () => {
         const cr = dia.get_context(), h = new Date().getHours(), passo = (L + 3) / 24;
@@ -55,7 +107,6 @@ function relogioGrande(h24) {
         visto = chave;
         nome.text = DIAS[d.getDay()];
         data.text = dataLonga(d);
-        horas.queue_repaint();
         dia.queue_repaint();
     };
     caixa.poe();
@@ -104,6 +155,17 @@ export function painel(ext, dm) {
     };
 
     // ---- blocos do laboratório ----
+    const hora = (_b, _l, colunas) => {
+        const nome = p.texto('', 'em-rlg-dia', {x_align: Clutter.ActorAlign.END}), data = p.texto('', 'em-pe',
+            {x_align: Clutter.ActorAlign.END});
+        const lado = p.coluna('', nome, data), l = p.linha('', mostrador(gosto.h24, colunas > 2 ? .8 : .5), lado);
+        lado.set({x_expand: true, y_align: CENTRO});
+        return [l, () => {
+            const d = new Date();
+            nome.text = DIAS[d.getDay()];
+            data.text = dataLonga(d);
+        }];
+    };
     const titulado = (titulo, ...partes_) => {
         const v = partes_.map(x => (Array.isArray(x) ? x : [x]));
         return [p.coluna('', p.subtitulo(titulo), v.map(x => x[0])), () => v.forEach(([, f]) => f?.())];
@@ -180,7 +242,7 @@ export function painel(ext, dm) {
         }]);
     };
     const BLOCO = {
-        calendario, notificacoes, clima, timer, cronometro,
+        hora, calendario, notificacoes, clima, timer, cronometro,
         semana: () => vivo(() => [semana, new Date().getDate()], c => c.add_child(faixa())),
         agenda: () => vivo(() => agenda(4), c => {
             c.add_child(p.subtitulo('Agenda'));
@@ -231,6 +293,9 @@ export function painel(ext, dm) {
         },
         resumo(caixa) {
             ext._client?.update();
+            const hora = p.linha('', mostrador(gosto.h24, .6));
+            hora.style = 'margin: 4px 0 16px;';
+            caixa.add_child(hora);
             const w = () => agora(ext._client);
             const [a, f] = vivo(() => [semana, new Date().getDate(), agenda(2), w()], c => {
                 c.add_child(faixa());

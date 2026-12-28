@@ -25,12 +25,12 @@ No Wayland, saia e entre na sessão depois de instalar ou atualizar. Ela **subst
 
 ## Usar
 
-O clique no relógio abre o painel, feito de blocos: calendário, semana, agenda, notificações, clima, timer, cronômetro e atalhos.
+O clique no relógio abre o painel, feito de blocos: hora com segundos, calendário, semana, agenda, notificações, clima, timer, cronômetro e atalhos.
 
 - **Timer**: 5, 10, 15, 25 e 60 minutos, ou o seu tempo. Pausa, continua e cancela; no fim, avisa com notificação e som.
 - **Timer e cronômetro atravessam o bloqueio de tela** e a volta da extensão.
 - **Clima**: o do próprio GNOME (libgweather). Desligado, não há acesso à rede.
-- **Área de trabalho**: o relógio grande e widgets de hora, data, timer, cronômetro e clima. Arraste para mover.
+- **Área de trabalho**: o relógio grande, com segundos, e widgets de hora, data, timer, cronômetro e clima. Arraste para mover.
 
 ## Configurar
 

@@ -5,10 +5,11 @@ export const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho'
     'dezembro'];
 export const dois = n => String(n).padStart(2, '0');
 
-/** Horas e minutos de um instante, em 24 ou em 12 horas. */
+/** Horas, minutos e segundos de um instante, em 24 ou em 12 horas. */
 export function partes(d, h24 = true) {
     const h = d.getHours();
-    return {h: h24 ? dois(h) : String(h % 12 || 12), m: dois(d.getMinutes()), lado: h24 ? '' : h < 12 ? 'AM' : 'PM'};
+    return {h: h24 ? dois(h) : String(h % 12 || 12), m: dois(d.getMinutes()), s: dois(d.getSeconds()),
+        lado: h24 ? '' : h < 12 ? 'AM' : 'PM'};
 }
 export const horaCurta = (d, h24) => {
     const {h, m, lado} = partes(d, h24);
@@ -53,3 +54,8 @@ export function celulas(texto) {
     }
     return {out, largura: x - PASSO - 3};
 }
+
+/** Os segundos do mostrador: metade do tamanho, à direita, apoiados na mesma linha de baixo. `x` e `y` são o canto deles. */
+export const ALTO = 6 * PASSO + 13;
+export const SEGUNDOS = {x: celulas('00:00').largura + 20, y: ALTO - 6.5 - 6 * PASSO / 2, escala: .5, largura: celulas('00').largura / 2};
+export const LARGO = SEGUNDOS.x + SEGUNDOS.largura;     // o mostrador inteiro, "04:15" e os segundos

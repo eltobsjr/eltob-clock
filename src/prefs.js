@@ -8,7 +8,7 @@ import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/ex
 
 import * as A from './ajustes.js';
 import * as lab from './blocos.js';
-import {DIAS, celulas, dataCurta, dataLonga, diaCurto, partes} from './hora.js';
+import {DIAS, LARGO, SEGUNDOS, celulas, dataCurta, dataLonga, diaCurto, partes} from './hora.js';
 import {laboratorio} from './laboratorio.js';
 import {coresDe} from './tema-prefs.js';
 import * as W from './widgetlogic.js';
@@ -34,16 +34,24 @@ function previa(s) {
     const h = rotulo('ej-hora'), m = rotulo('ej-hora ej-minuto'), dia = rotulo(), data = rotulo();
     const ilha = A.coluna(0, 'ej-ilha', h, m, dia, data);
     ilha.set({valign: Gtk.Align.CENTER, halign: Gtk.Align.CENTER, width_request: 76});
-    const {largura} = celulas('00:00'), escala = .84, quadro = new Gtk.DrawingArea({content_width: Math.ceil(largura * escala),
+    const largura = LARGO, escala = .7, quadro = new Gtk.DrawingArea({content_width: Math.ceil(largura * escala),
         content_height: Math.ceil(150 * escala)});
     quadro.set_draw_func((_a, cr) => {
         const cor = coresDe('eltob-clock'), d = new Date(), t = partes(d, on('hora-24')), agora = d.getHours(), passo = (largura + 3) / 24;
         cr.scale(escala, escala);
-        for (const {x, y, acesa} of celulas(`${t.h.padStart(2, ' ')}:${t.m}`).out) {
-            tinta(cr, acesa ? cor.green : cor.text, acesa ? 1 : .08);
-            cr.rectangle(x, y, 13, 13);
-            cr.fill();
-        }
+        const matriz = (texto, acende) => {
+            for (const {x, y, acesa} of celulas(texto).out) {
+                tinta(cr, acesa ? acende : cor.text, acesa ? 1 : .08);
+                cr.rectangle(x, y, 13, 13);
+                cr.fill();
+            }
+        };
+        matriz(`${t.h.padStart(2, ' ')}:${t.m}`, cor.green);
+        cr.save();
+        cr.translate(SEGUNDOS.x, SEGUNDOS.y);
+        cr.scale(SEGUNDOS.escala, SEGUNDOS.escala);
+        matriz(t.s, cor.accent);
+        cr.restore();
         for (let i = 0; i < 24; i++) {
             tinta(cr, i === agora ? cor.accent : i < agora ? cor.green : cor.text, i === agora ? 1 : i < agora ? .5 : .15);
             cr.rectangle(i * passo, i === agora ? 134 : 139, passo - 4, i === agora ? 16 : 6);

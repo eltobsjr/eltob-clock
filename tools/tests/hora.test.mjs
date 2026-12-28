@@ -26,3 +26,10 @@ test('relógio grande: a largura não muda com a hora, e o espaço da hora de um
     }
     assert(H.celulas(' 1:05').out.filter(c => c.x < 5 * H.PASSO).every(c => !c.acesa));
 });
+test('segundos: dois algarismos, apoiados na linha de baixo e dentro da largura', () => {
+    assert.equal(H.partes(new Date(2026, 11, 28, 13, 5, 7)).s, '07');
+    const {x, y, escala, largura} = H.SEGUNDOS;
+    assert(x > H.celulas('00:00').largura);
+    assert.equal(y + (6 * H.PASSO + 13) * escala, H.ALTO);
+    assert.equal(x + largura, H.LARGO);
+});
