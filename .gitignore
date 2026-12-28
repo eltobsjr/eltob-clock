@@ -58,3 +58,7 @@ secrets*
 *.cer
 *.der
 allowed_signers
+
+# Vault pessoal: só no computador do dono
+EltobClockSecondBrain/
+.worktrees/
