@@ -2,23 +2,17 @@
 
 ## v1.2.0 — não lançada
 
-**Laboratório do relógio, widgets da área de trabalho e popup em blocos de vidro.**
+**Painel próprio em blocos, laboratório novo e relógios na área de trabalho.**
 
-- **Widgets na área de trabalho** (atrás das janelas): **Hora, data e clima** (um painel ASCII só, padrão), relógio, data, timer, cronômetro e clima. Você adiciona, remove e arrasta para mover; cada um tem estilo (**ASCII**, Minimalista, Vidro, Editorial, Contorno, Destaque), cor de destaque (12 da paleta Catppuccin), tamanho e posição, na página **Widgets** das preferências. O relógio e a data em ASCII desenham os dígitos em blocos com fundo pontilhado, no clima de um fundo de tela em dither. Timer e cronômetro são os mesmos do popup (clique inicia/pausa; botão do meio cancela/zera). O clima usa só o cliente do GNOME, sem rede nova. Os estilos Minimalista, Vidro, Editorial, Contorno e Destaque vêm do desenho feito antes pelo Codex; o contorno e a barra do Editorial foram corrigidos (o St não entende `currentColor`). Nova opção no GSettings: `desktop-widgets` (JSON).
-
-- **Painel do relógio na Moldura** (2026-12-23): o clique abre direto com tudo. As notificações têm a coluna inteira, com o dobro da largura; timer e cronômetro ficam lado a lado embaixo. O clima mostra o nome da cidade escolhida.
-
-- **Popup em blocos de vidro:** os cartões ganham fundo translúcido, contorno fino e raio 16. A hora vira um bloco azul em gradiente com a hora grande (e a data embaixo, quando o formato não a mostra). O clima ganha uma **curva de temperatura** alinhada às horas e um fundo em gradiente. O cartão "Eltob Clock" passa a ser compacto por padrão (só ícones; quem já escolheu outro tamanho não é afetado). O dia de hoje no calendário usa o azul da paleta. O calendário, a mídia e as notificações continuam sendo do GNOME. Novo `sparkline.js` (regras puras) e testes em node (5).
-- **Painel lateral (Dash to Panel na vertical):** a barra empilha o conteúdo em vez de cortar. A hora e os minutos ficam grandes e a data e os segundos embaixo; blocos de timer, cronômetro e clima também quebram linha. Se o formato tem hora e minuto, o relógio vira um **anel de segundos**: hora e minuto dentro, o anel completa a volta a cada minuto e a data fica embaixo, sem contorno nem fundo próprio. Em outros formatos volta ao texto empilhado. Novo `ringclock.js`; testes de `vertical` (7) em node e uma captura do anel no smoke test (`EC_SHOT_DIR`).
-
-- **Relógio digital no painel lateral** (2026-12-12, opção "A" escolhida pelo dono numa prévia lado a lado): sai o anel de segundos; hora em cima e minuto no destaque embaixo, grandes, em JetBrains Mono com algarismos de largura fixa, e a data embaixo. O anel não dizia o que media (os segundos do minuto). O chip de clima da barra vertical perde o fundo e o contorno.
-- **Página Laboratório** nas preferências: galeria com 16 formatos (cada cartão mostra a hora de agora) e opções para montar o seu: data (dia da semana, dia, mês, ano, ordem, separador, semana ISO, dia do ano), hora (24 h ou 12 h, segundos, separador, números ou palavras), composição e estilo. Cada opção mostra o resultado ao vivo, e a prévia da barra muda na hora.
-- **Hora e dia por extenso:** "dezessete horas e dois minutos", "treze de novembro", "1º". Entram no `format-string` como marcadores `{hora:extenso}`, `{hora12:extenso}`, `{dia:extenso}` e `{dia:ordinal}` (com `+s` para incluir segundos); funcionam em qualquer bloco de hora e no cartão do popup.
-- **Posição do relógio:** centro (padrão), esquerda ao lado de Atividades ou direita antes dos ícones (`clock-position`). Desativar a extensão devolve o relógio à caixa de onde ele saiu. Em "centro" a extensão não move nada, então a posição definida por outra extensão (como a Just Perfection) continua valendo.
-- A localização automática do clima (`weather-auto-location`) agora vem **desligada**; o clima fica na cidade escolhida em Configurações do GNOME.
-- A escolha de pílula do laboratório vale para o primeiro bloco de hora da barra. O laboratório avisa quando o formato foi editado à mão em outra página.
-- Novas opções no GSettings: `clock-position` e `lab-config`.
-- Testes: `clockfmt` (10) em node, 10 verificações novas das preferências e 7 no smoke test (marcadores e posição); `widgetlogic` (7) em node e 8 verificações dos widgets no smoke test.
+- **Painel próprio:** o clique abre um painel feito de blocos (calendário, semana, agenda, notificações, clima, timer, cronômetro e
+  atalhos), no lugar do popup do GNOME em três colunas.
+- **Laboratório:** monte o painel arrastando os blocos, com layouts prontos e os seus. Funciona também pelo teclado.
+- **Configurações refeitas:** páginas Relógio (com prévia ao vivo), Laboratório, Widgets e Timer e clima.
+- **Relógios na área de trabalho:** o relógio grande e widgets de hora, data, timer, cronômetro e clima, que você arrasta.
+- **Timer e cronômetro** atravessam o bloqueio de tela.
+- A localização automática do clima vem **desligada**; o clima fica na cidade escolhida no GNOME.
+- **Saíram:** os blocos da barra com formato livre (strftime), os presets, a posição do relógio, o popup em colunas e as paletas.
+- Funciona do GNOME 48 em diante.
 
 ## v1.1.0 — 2026-11-13
 

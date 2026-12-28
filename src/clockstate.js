@@ -2,7 +2,6 @@
 // Estado vivo do cronometro e do timer (usa timerlogic.js; so adiciona relogio, laco de 0,5 s e aviso).
 import GLib from 'gi://GLib';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
-import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as L from './timerlogic.js';
 import { gravaJson, leJson } from './base.js';
 
@@ -30,10 +29,6 @@ export class ClockState {
     return this.sw.running || this.tm.state === 'running';
   }
 
-  get anything() {
-    return this.active || this.tm.state === 'paused' || this.sw.accumulated > 0;
-  }
-
   // ── Cronometro ────────────────────────────────────────────────────
   swElapsed() { return L.stopwatchElapsed(this.sw, nowMs()); }
   swToggle() {
@@ -49,10 +44,6 @@ export class ClockState {
   /** Tempo restante para mostrar: arredonda para cima, para comecar em 05:00 e nao em 04:59. */
   tmRemainingShown() {
     return this.tm.state === 'idle' ? 0 : L.timerRemaining(this.tm, nowMs()) + 999;
-  }
-  tmFraction() {
-    if (this.tm.state === 'idle' || this.tm.durationMs <= 0) return 0;
-    return Math.min(1, L.timerRemaining(this.tm, nowMs()) / this.tm.durationMs);
   }
   tmStart(minutes) {
     this.tm = L.timerStart(minutes * 60 * 1000, nowMs());
@@ -108,13 +99,13 @@ export class ClockState {
     this.tm = L.timerCancel();
     gravaJson(ARQUIVO, { sw: this.sw, tm: this.tm });
     try {
-      Main.notify(_('Eltob Clock'), `${_('Timer terminado')}: ${L.formatDuration(total)}`);
+      Main.notify('Relógio', `Timer terminado: ${L.formatDuration(total)}`);
     } catch (e) {
       console.error(`[Eltob Clock] notify: ${e.message}`);
     }
     if (this._settings.get_boolean('timer-sound')) {
       try {
-        global.display.get_sound_player().play_from_theme('complete', _('Timer terminado'), null);
+        global.display.get_sound_player().play_from_theme('complete', 'Timer terminado', null);
       } catch (e) {
         console.warn(`[Eltob Clock] sound: ${e.message}`);
       }

@@ -1,199 +1,140 @@
-/* @id eltob-clock */
-/* Eltob Clock — visual da familia "Eltob Indicator Design v1".
-   Paleta Catppuccin Macchiato, acento azul. Tokens:
-   mantle {{mantle}} · base {{base}} · surface0 {{surface0}} · surface1 {{surface1}} · text {{text}}
-   subtext0 {{subtext0}} · overlay1 {{overlay1}} · blue {{blue}} · lavender {{lavender}}
-   green {{green}} · yellow {{yellow}} · red {{red}}
-   Raios: controles 8 · cartoes 12 · pilulas 100. Estado usa verde/amarelo/vermelho, nunca o acento. */
+/* Relógio. Aqui só os widgets da área de trabalho; o estilo das peças é gerado: a origem é ui/pecas.tpl.css, no Eltob UI. */
+.ec-widget { background-color: transparent; spacing: 6px; padding: 1px; font-family: "JetBrains Mono", monospace; }
+.ec-hora { font-size: 0.24em; text-shadow: 0 0 10px rgba({{crust.rgb}}, 0.8); }
+.ec-pe { font-size: 0.26em; font-weight: 700; text-shadow: 0 0 10px rgba({{crust.rgb}}, 0.8); }
+.ec-cor-accent { color: {{accent}}; }
+.ec-cor-green { color: {{green}}; }
+.ec-cor-yellow { color: {{yellow}}; }
+.ec-cor-red { color: {{red}}; }
+.ec-cor-sky { color: {{sky}}; }
+.ec-cor-text { color: {{text}}; }
 
-/* ---- Terceira coluna e cartoes ---- */
-.ec-col { min-width: 290px; padding: 6px 6px 6px 14px; spacing: 8px; border-left: 1px solid rgba({{surface1.rgb}}, 0.8); margin-left: 8px; color: {{text}}; }
-.ec-row { spacing: 8px; }
-.ec-col-gap { spacing: 6px; }
-/* Blocos de vidro: fundo translucido, contorno fino e raio 16 */
-.ec-card { background-color: rgba({{surface0.rgb}}, 0.5); border: 1px solid rgba({{text.rgb}}, 0.10); border-radius: 16px; padding: 12px; spacing: 8px; }
-.ec-time-tile { background-color: {{blue}}; border-radius: 16px; padding: 12px; spacing: 4px; color: {{crust}}; }
-.ec-time-tile .ec-clock { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; color: {{crust}}; }
-.ec-time-date { font-size: 13px; font-weight: 700; color: rgba({{crust.rgb}}, 0.78); }
-.ec-title { font-size: 11px; font-weight: 700; letter-spacing: 0.66px; color: {{subtext0}}; }
-.ec-dim { color: {{subtext0}}; }
-.ec-small { font-size: 12px; }
-.ec-head { padding: 2px 2px 0 2px; }
-.ec-clock { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; font-feature-settings: "tnum"; }
-
-/* ---- Botoes e chips ---- */
-.ec-btn { background-color: {{surface0}}; color: {{text}}; border-radius: 12px; height: 36px; padding: 0 12px; font-size: 13px; font-weight: 700; text-align: center; }
-.ec-btn:hover, .ec-btn:focus { background-color: rgba({{blue.rgb}}, 0.16); }
-.ec-btn-primary { background-color: {{blue}}; color: {{crust}}; }
-.ec-btn-primary:hover, .ec-btn-primary:focus { background-color: {{blue}}; }
-.ec-chip-row { spacing: 4px; }
-.ec-chip { background-color: {{surface0}}; color: {{text}}; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 700; }
-.ec-chip:hover, .ec-chip:focus { background-color: rgba({{blue.rgb}}, 0.16); }
-.ec-chip:checked { background-color: {{blue}}; color: {{crust}}; }
-
-/* ---- Timer e cronometro ---- */
-.ec-timer-body { spacing: 12px; }
-.ec-ring-ok { color: {{green}}; }
-.ec-ring-warn { color: {{yellow}}; }
-.ec-ring-crit { color: {{red}}; }
-.ec-ring-idle { color: {{subtext0}}; }
-.ec-ring-text { font-size: 13px; font-weight: 800; font-feature-settings: "tnum"; }
-.ec-sw-time { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; font-feature-settings: "tnum"; padding: 2px 0 4px 0; }
-
-/* ---- Acoes ---- */
-.ec-act { background-color: {{surface0}}; color: {{text}}; border-radius: 12px; height: 36px; padding: 0 12px; font-size: 12px; font-weight: 700; }
-.ec-act:hover, .ec-act:focus { background-color: rgba({{blue.rgb}}, 0.16); }
-.ec-act-box { spacing: 8px; }
-.ec-act-ic { color: {{blue}}; }
-.ec-act-chev { color: {{overlay1}}; }
-.ec-sub { padding: 4px; background-color: rgba({{base.rgb}}, 0.7); border-radius: 12px; }
-.ec-sub-scroll { max-height: 190px; margin-top: 4px; }
-.ec-sub-item { border-radius: 8px; padding: 5px 8px; font-size: 12px; color: {{text}}; }
-.ec-sub-item:hover, .ec-sub-item:focus { background-color: rgba({{blue.rgb}}, 0.16); }
-.ec-sub-item:checked { background-color: rgba({{blue.rgb}}, 0.22); color: {{blue}}; }
-
-/* ---- Clima ---- */
-.ec-weather { padding: 12px; spacing: 8px; background-color: rgba({{surface0.rgb}}, 0.5); }
-.ec-curve { margin-top: 4px; color: {{accent}}; }
-.ec-weather-now { spacing: 12px; }
-.ec-weather-temp { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; font-feature-settings: "tnum"; }
-.ec-weather-icon { color: {{text}}; }
-.ec-weather-minmax { spacing: 2px; }
-.ec-hours { spacing: 4px; padding-top: 2px; }
-.ec-hour { spacing: 2px; }
-.ec-hour-temp { font-size: 12px; font-weight: 700; font-feature-settings: "tnum"; }
-.ec-chips { spacing: 6px; }
-.ec-chip-box { background-color: rgba({{crust.rgb}}, 0.55); border-radius: 12px; padding: 6px 8px; }
-.ec-chip-value { font-size: 13px; font-weight: 700; }
-
-/* ---- Pilulas na barra ---- */
-.ec-bar { spacing: 6px; }
-.ec-bar-plain { font-weight: bold; }
-.ec-compact-time { font-size: 15px; font-weight: 800; font-feature-settings: "tnum"; min-width: 70px; }
-.ec-head-compact .ec-clock { font-size: 15px; }
-.ec-weather-body { spacing: 8px; }
-.ec-pill { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 8px; margin: 0 2px; font-feature-settings: "tnum"; }
-.ec-pill-wx { spacing: 4px; }
-.ec-pill-ok { background-color: rgba({{green.rgb}}, 0.16); color: {{green}}; }
-.ec-pill-warn { background-color: rgba({{yellow.rgb}}, 0.16); color: {{yellow}}; }
-.ec-pill-crit { background-color: rgba({{red.rgb}}, 0.16); color: {{red}}; }
-.ec-pill-blue { background-color: rgba({{blue.rgb}}, 0.16); color: {{blue}}; }
-.ec-pill-neutral { background-color: {{surface0}}; color: {{text}}; }
-
-/* Painel lateral (padrao Eltob da barra): blocos empilhados, centrados, um item por linha. O seletor longo vence o
-   `padding: 0` que o Dash to Panel aplica a tudo dentro do relogio vertical. */
-.ec-bar.ec-vertical { spacing: 4px; text-align: center; }
-.panel-button.clock-display .ec-bar.ec-vertical .ec-pill { padding: 0; margin: 0; border-radius: 12px; }
-.panel-button.clock-display .ec-bar.ec-vertical .ec-pill-wx { spacing: 4px; background-color: transparent !important; border: 0 !important; box-shadow: none !important; }
-.panel-button.clock-display .ec-ring-clock { spacing: 0; }
-.panel-button.clock-display .ec-v-hour, .panel-button.clock-display .ec-v-min { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; font-feature-settings: "tnum"; color: {{text}}; padding: 0; margin: 0; }
-.panel-button.clock-display .ec-v-min { color: {{blue}}; }
-.panel-button.clock-display .ec-v-cap { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.4px; color: {{subtext0}}; padding: 0; margin: 0; }
-.panel-button.clock-display .ec-v-val { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; font-feature-settings: "tnum"; color: {{text}}; padding: 0; margin: 0; }
-.panel-button.clock-display .ec-v-icon { icon-size: 18px; color: {{text}}; padding: 0; margin: 0; }
-.panel-button.clock-display .ec-v-sep { width: 32px; height: 1px; background-color: rgba({{text.rgb}}, 0.12); margin: 4px 0; padding: 0; }
-
-/* ---- Estilo: Claro (so os nossos cartoes) ---- */
-.ec-style-light { color: #2e3436; border-left-color: rgba(0, 0, 0, 0.12); }
-.ec-style-light .ec-card { background-color: rgba(0, 0, 0, 0.06); border-color: rgba(0, 0, 0, 0.08); }
-.ec-style-light .ec-title { color: #4c4f69; }
-.ec-style-light .ec-dim { color: #5c5f77; }
-.ec-style-light .ec-btn, .ec-style-light .ec-chip, .ec-style-light .ec-act { background-color: rgba(0, 0, 0, 0.09); color: #2e3436; }
-.ec-style-light .ec-btn:hover, .ec-style-light .ec-chip:hover, .ec-style-light .ec-act:hover { background-color: rgba(0, 0, 0, 0.16); }
-.ec-style-light .ec-btn-primary, .ec-style-light .ec-chip:checked { background-color: #1e66f5; color: #ffffff; }
-.ec-style-light .ec-chip-box, .ec-style-light .ec-sub { background-color: rgba(0, 0, 0, 0.05); }
-.ec-style-light .ec-weather-icon, .ec-style-light .ec-act-ic { color: #1e66f5; }
-
-/* ---- Estilo: Escuro (neutro) ---- */
-.ec-style-dark { color: #ffffff; border-left-color: rgba(255, 255, 255, 0.1); }
-.ec-style-dark .ec-card { background-color: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.08); }
-.ec-style-dark .ec-title { color: #c0bfbc; }
-.ec-style-dark .ec-dim { color: #b8b8b8; }
-.ec-style-dark .ec-btn, .ec-style-dark .ec-chip, .ec-style-dark .ec-act { background-color: rgba(255, 255, 255, 0.1); color: #ffffff; }
-.ec-style-dark .ec-btn:hover, .ec-style-dark .ec-chip:hover, .ec-style-dark .ec-act:hover { background-color: rgba(255, 255, 255, 0.18); }
-.ec-style-dark .ec-chip-box, .ec-style-dark .ec-sub { background-color: rgba(0, 0, 0, 0.25); }
-
-/* ---- Widgets da area de trabalho (estilos do desenho do Codex + ASCII) ---- */
-.ec-desktop-widget { background-color: rgba(0, 0, 0, 0.01); color: {{text}}; spacing: 2px; padding: 1px; }
-.ec-desktop-time { color: currentColor; font-size: 1em; font-weight: 800; font-feature-settings: "tnum"; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); }
-.ec-desktop-date { color: {{text}}; font-size: 0.34em; font-weight: 500; }
-.ec-desktop-glass { background-color: rgba({{mantle.rgb}}, 0.82); border: 1px solid {{surface1}}; border-radius: 16px; padding: 12px 16px; }
-.ec-desktop-glass .ec-desktop-date { margin-top: 3px; }
-.ec-desktop-editorial { spacing: 12px; }
-.ec-desktop-mark { width: 4px; height: 1.35em; margin-top: 2px; border-radius: 8px; }
-.ec-desktop-editorial .ec-desktop-date { margin-top: 2px; }
-.ec-desktop-sketch { border: 3px solid {{blue}}; border-radius: 999px; padding: 7px 17px; }
-.ec-desktop-sketch .ec-desktop-date { margin-top: 1px; }
-.ec-desktop-stack .ec-desktop-time { font-size: 1.12em; }
-.ec-desktop-stack .ec-desktop-date { font-size: 0.4em; }
-.ec-desktop-ascii { spacing: 6px; }
-.ec-desktop-ascii .ec-desktop-time { font-family: monospace; font-size: 0.24em; font-weight: 400; text-shadow: 0 0 10px rgba(0, 0, 0, 0.6); }
-.ec-desktop-ascii .ec-desktop-date { font-family: monospace; font-size: 0.26em; font-weight: 700; color: currentColor; }
-.ec-desktop-dragging { opacity: 0.82; }
-
-.ec-accent-blue { color: {{blue}}; }
-.ec-accent-lavender { color: {{lavender}}; }
-.ec-accent-green { color: {{green}}; }
-.ec-accent-yellow { color: {{yellow}}; }
-.ec-accent-red { color: {{red}}; }
-.ec-accent-peach { color: {{peach}}; }
-.ec-accent-pink { color: {{pink}}; }
-.ec-accent-mauve { color: {{mauve}}; }
-.ec-accent-teal { color: {{teal}}; }
-.ec-accent-sky { color: {{sky}}; }
-.ec-accent-sapphire { color: {{sapphire}}; }
-.ec-accent-rosewater { color: {{rosewater}}; }
-
-/* St nao entende currentColor em borda/fundo: a cor do contorno e da barra sai de cada destaque. */
-.ec-desktop-sketch.ec-accent-blue { border-color: {{blue}}; }
-.ec-desktop-editorial.ec-accent-blue .ec-desktop-mark { background-color: {{blue}}; }
-.ec-desktop-sketch.ec-accent-lavender { border-color: {{lavender}}; }
-.ec-desktop-editorial.ec-accent-lavender .ec-desktop-mark { background-color: {{lavender}}; }
-.ec-desktop-sketch.ec-accent-green { border-color: {{green}}; }
-.ec-desktop-editorial.ec-accent-green .ec-desktop-mark { background-color: {{green}}; }
-.ec-desktop-sketch.ec-accent-yellow { border-color: {{yellow}}; }
-.ec-desktop-editorial.ec-accent-yellow .ec-desktop-mark { background-color: {{yellow}}; }
-.ec-desktop-sketch.ec-accent-red { border-color: {{red}}; }
-.ec-desktop-editorial.ec-accent-red .ec-desktop-mark { background-color: {{red}}; }
-.ec-desktop-sketch.ec-accent-peach { border-color: {{peach}}; }
-.ec-desktop-editorial.ec-accent-peach .ec-desktop-mark { background-color: {{peach}}; }
-.ec-desktop-sketch.ec-accent-pink { border-color: {{pink}}; }
-.ec-desktop-editorial.ec-accent-pink .ec-desktop-mark { background-color: {{pink}}; }
-.ec-desktop-sketch.ec-accent-mauve { border-color: {{mauve}}; }
-.ec-desktop-editorial.ec-accent-mauve .ec-desktop-mark { background-color: {{mauve}}; }
-.ec-desktop-sketch.ec-accent-teal { border-color: {{teal}}; }
-.ec-desktop-editorial.ec-accent-teal .ec-desktop-mark { background-color: {{teal}}; }
-.ec-desktop-sketch.ec-accent-sky { border-color: {{sky}}; }
-.ec-desktop-editorial.ec-accent-sky .ec-desktop-mark { background-color: {{sky}}; }
-.ec-desktop-sketch.ec-accent-sapphire { border-color: {{sapphire}}; }
-.ec-desktop-editorial.ec-accent-sapphire .ec-desktop-mark { background-color: {{sapphire}}; }
-.ec-desktop-sketch.ec-accent-rosewater { border-color: {{rosewater}}; }
-.ec-desktop-editorial.ec-accent-rosewater .ec-desktop-mark { background-color: {{rosewater}}; }
-
-/* Calendario nativo do popup: o dia de hoje usa o azul da paleta, nao o azul padrao do tema */
-.calendar-today, .calendar-today:selected { background-color: {{blue}}; color: {{crust}}; font-weight: 700; }
-.calendar-today:hover, .calendar-today:focus { background-color: {{blue}}; color: {{crust}}; }
-
-/* @tema moldura */
-/* Só aparência, com as mesmas peças do Clássico. Gerado por eltob-ui/scripts/desenho.py: mude lá. */
-.ec-title { font-size: {{letra.nota}}px; letter-spacing: 0; }
-.ec-card { background-color: rgba({{veu.rgb}}, {{veu.cartao}}); border: 1px solid transparent; border-radius: {{canto.cartao}}px; }
-.ec-sub, .ec-chip-box { background-color: rgba({{veu.rgb}}, {{veu.cartao}}); border-radius: {{canto.botao}}px; }
-.ec-chip:checked { background-color: {{accent}}; color: {{accent_ink}}; border-color: transparent; }
-.ec-chip:checked:focus { background-color: {{accent}}; box-shadow: inset 0 0 0 2px {{accent_ink}}; }
-.ec-btn, .ec-act { background-color: rgba({{veu.rgb}}, {{veu.botao}}); border-radius: {{canto.botao}}px; }
-.ec-btn:hover, .ec-act:hover { background-color: rgba({{veu.rgb}}, {{veu.forte}}); }
-.ec-btn:focus, .ec-act:focus { box-shadow: inset 0 0 0 2px {{accent}}; }
-.ec-btn-primary { background-color: {{accent}}; color: {{accent_ink}}; }
-.ec-btn-primary:hover { background-color: {{accent_press}}; }
-.ec-btn-primary:focus { background-color: {{accent_press}}; box-shadow: inset 0 0 0 2px {{accent_ink}}; }
-.ec-sub-item { border-radius: {{canto.botao}}px; }
-.ec-sub-item:hover { background-color: rgba({{veu.rgb}}, {{veu.passa}}); }
-.ec-sub-item:focus { background-color: rgba({{veu.rgb}}, {{veu.passa}}); box-shadow: inset 0 0 0 2px {{accent}}; }
-.ec-chip { background-color: rgba({{veu.rgb}}, {{veu.botao}}); }
-.ec-chip:hover, .ec-chip:focus { background-color: rgba({{veu.rgb}}, {{veu.forte}}); }
-.ec-chip:checked:hover, .ec-chip:checked:focus { background-color: {{accent_press}}; }
-.ec-time-tile { border-radius: {{canto.cartao}}px; background-color: {{accent}}; color: {{accent_ink}}; }
-.ec-sub-item:checked { background-color: rgba({{accent.rgb}}, 0.18); color: {{accent}}; }
-.ec-act-ic { color: {{accent}}; }
+/* @pecas */
+.em-de-eltob-clock.em-ilha-junta, .em-de-eltob-clock .em-ilha-junta { spacing: 0; }
+.em-de-eltob-clock .em-num { font-family: "JetBrains Mono", monospace; font-size: {{letra.apoio}}px; font-weight: 700; color: {{text}}; }
+.em-de-eltob-clock .em-rotulo { font-family: "JetBrains Mono", monospace; font-size: 12px; color: {{subtext0}}; }
+.em-de-eltob-clock .em-hora { font-family: "JetBrains Mono", monospace; font-size: 25px; font-weight: 700; color: {{text}}; }
+.em-de-eltob-clock.em-ilha-miolo .em-ocre, .em-de-eltob-clock .em-ilha-miolo .em-ocre { color: {{accent}}; }
+.em-de-eltob-clock .em-fio { width: 32px; height: 1px; background-color: rgba({{veu.rgb}}, 0.18); margin: 2px 0; }
+.em-de-eltob-clock .em-parar { border-radius: {{canto.botao}}px; background-color: {{red}}; color: {{crust}}; font-size: 16px; font-weight: 700; padding: 10px; margin-bottom: 12px; }
+.em-de-eltob-clock .em-parar:hover, .em-de-eltob-clock .em-parar:focus { background-color: {{peach}}; }
+.em-de-eltob-clock .em-ponto-ilha { width: 7px; height: 7px; border-radius: 4px; }
+.em-de-eltob-clock.em-painel, .em-de-eltob-clock .em-painel { background-color: {{mantle}}; color: {{text}}; font-family: Cantarell, sans-serif; font-size: 17px; }
+.em-de-eltob-clock .em-borda { border: 1px solid {{surface2}}; }
+.em-de-eltob-clock .em-corpo { padding: 18px 24px 24px 24px; }
+.em-de-eltob-clock .em-topo { spacing: 8px; margin-bottom: 12px; min-height: 26px; }
+.em-de-eltob-clock .em-titulo { font-size: {{letra.titulo}}px; font-weight: 700; }
+.em-de-eltob-clock .em-dica { font-size: {{letra.apoio}}px; color: {{subtext0}}; }
+.em-de-eltob-clock .em-tudo { border: 1px solid {{surface2}}; border-radius: {{canto.dentro}}px; padding: 4px 16px; min-height: 28px; font-size: 16px; color: {{text}}; }
+.em-de-eltob-clock .em-tudo:hover, .em-de-eltob-clock .em-tudo:active { background-color: rgba({{veu.rgb}}, 0.10); }
+.em-de-eltob-clock .em-subtitulo { font-size: 16px; color: {{subtext0}}; margin: 18px 0 8px 0; }
+.em-de-eltob-clock .em-nota { font-size: 16px; color: {{subtext0}}; margin-top: 12px; }
+.em-de-eltob-clock .em-vazio { font-size: 16px; color: {{subtext0}}; }
+.em-de-eltob-clock .em-erro { font-size: {{letra.apoio}}px; color: {{crit}}; margin-bottom: 12px; }
+.em-de-eltob-clock .em-forte { font-weight: 700; }
+.em-de-eltob-clock .em-duas { spacing: 32px; }
+.em-de-eltob-clock .em-medida { spacing: 0; }
+.em-de-eltob-clock .em-medida-nome { font-size: {{letra.apoio}}px; color: {{subtext0}}; }
+.em-de-eltob-clock .em-medida-valor { font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700; padding: 2px 0; }
+.em-de-eltob-clock .em-trilho { height: 5px; border-radius: 3px; background-color: rgba({{veu.rgb}}, 0.14); margin-top: 4px; }
+.em-de-eltob-clock .em-cheio { height: 5px; border-radius: 3px; background-color: {{green}}; }
+.em-de-eltob-clock .em-cheio.em-ouro { background-color: {{yellow}}; }
+.em-de-eltob-clock .em-cheio.em-ocre { background-color: {{accent}}; }
+.em-de-eltob-clock .em-cheio.em-brasa { background-color: {{red}}; }
+.em-de-eltob-clock .em-grafico { margin-bottom: 0; }
+.em-de-eltob-clock .em-bloco { padding: 12px 14px; border-radius: {{canto.cartao}}px; background-color: rgba({{veu.rgb}}, {{veu.cartao}}); }
+.em-de-eltob-clock .em-bloco .em-subtitulo { margin: 0 0 8px 0; }
+.em-de-eltob-clock .em-bloco .em-nota { margin-top: 0; }
+.em-de-eltob-clock .em-bloco .em-seg, .em-de-eltob-clock .em-bloco .em-alt, .em-de-eltob-clock .em-bloco .em-avisos, .em-de-eltob-clock .em-bloco .em-deslize { margin-top: 0; }
+.em-de-eltob-clock .em-pe { font-size: {{letra.apoio}}px; color: {{subtext0}}; margin-top: 6px; }
+.em-de-eltob-clock .em-legenda { spacing: 16px; margin-top: 8px; }
+.em-de-eltob-clock .em-seg { spacing: 4px; padding: 4px; border-radius: {{canto.botao}}px; background-color: rgba({{veu.rgb}}, {{veu.cartao}}); margin-top: 16px; }
+.em-de-eltob-clock .em-sem-margem { margin-top: 0; }
+.em-de-eltob-clock .em-seg-botao { border-radius: {{canto.dentro}}px; padding: 8px 3px; font-size: 16px; color: {{text}}; }
+.em-de-eltob-clock .em-seg-botao:hover { background-color: rgba({{veu.rgb}}, 0.10); }
+.em-de-eltob-clock .em-seg-botao:active { background-color: rgba({{veu.rgb}}, 0.18); }
+.em-de-eltob-clock .em-seg-botao:checked { background-color: {{accent}}; color: {{accent_ink}}; font-weight: 700; }
+.em-de-eltob-clock .em-solo { background-color: rgba({{veu.rgb}}, 0.10); padding: 8px 18px; margin-top: 12px; }
+.em-de-eltob-clock .em-alt { border-radius: {{canto.botao}}px; background-color: rgba({{veu.rgb}}, {{veu.botao}}); padding: 11px 14px; color: {{text}}; }
+.em-de-eltob-clock .em-alt:hover { background-color: rgba({{veu.rgb}}, 0.15); }
+.em-de-eltob-clock .em-alt-corpo { spacing: 12px; }
+.em-de-eltob-clock .em-alt-nome { font-size: 17px; font-weight: 700; }
+.em-de-eltob-clock .em-alt-sub { font-size: {{letra.apoio}}px; color: {{subtext0}}; }
+.em-de-eltob-clock .em-alt:checked { background-color: {{accent}}; color: {{accent_ink}}; }
+.em-de-eltob-clock .em-alt:checked .em-alt-sub { color: {{accent_ink}}; }
+.em-de-eltob-clock .em-alt-seta { border-radius: 10px; padding: 6px 8px; min-height: 24px; min-width: 20px; }
+.em-de-eltob-clock .em-alt-seta:hover, .em-de-eltob-clock .em-alt-seta:focus { background-color: rgba(0, 0, 0, 0.16); }
+.em-de-eltob-clock .em-escolha { border-radius: 12px; padding: 8px 10px; color: {{text}}; }
+.em-de-eltob-clock .em-escolha:hover { background-color: rgba({{veu.rgb}}, 0.10); }
+.em-de-eltob-clock .em-escolha-corpo { spacing: 12px; }
+.em-de-eltob-clock .em-escolha-nome { font-size: 16px; font-weight: 700; }
+.em-de-eltob-clock .em-bola { width: 10px; height: 10px; border-radius: 7px; border: 2px solid {{contorno}}; }
+.em-de-eltob-clock .em-bola-on { background-color: {{green}}; border-color: {{green}}; }
+.em-de-eltob-clock .em-acoes { spacing: 8px; margin-bottom: 4px; }
+.em-de-eltob-clock .em-acao { border-radius: {{canto.botao}}px; background-color: rgba({{veu.rgb}}, {{veu.botao}}); padding: 10px 4px; font-size: {{letra.apoio}}px; color: {{text}}; }
+.em-de-eltob-clock .em-acao:hover { background-color: rgba({{veu.rgb}}, {{veu.forte}}); }
+.em-de-eltob-clock .em-acao:checked { background-color: rgba({{veu.rgb}}, 0.24); }
+.em-de-eltob-clock .em-acao-corpo { spacing: 5px; }
+.em-de-eltob-clock .em-tudo:focus, .em-de-eltob-clock .em-seg-botao:focus, .em-de-eltob-clock .em-alt:focus, .em-de-eltob-clock .em-acao:focus, .em-de-eltob-clock .em-escolha:focus { box-shadow: inset 0 0 0 2px {{text}}; }
+.em-de-eltob-clock .em-tudo:focus, .em-de-eltob-clock .em-seg-botao:focus, .em-de-eltob-clock .em-escolha:focus { background-color: rgba({{veu.rgb}}, 0.26); }
+.em-de-eltob-clock .em-seg-botao:checked:focus { background-color: {{accent}}; }
+.em-de-eltob-clock .em-deslize { spacing: 14px; margin-top: 14px; }
+.em-de-eltob-clock .em-deslize .slider { height: 24px; min-width: 120px; -barlevel-height: 10px; -barlevel-background-color: rgba({{veu.rgb}}, 0.15); -barlevel-border-width: 0; -barlevel-active-background-color: {{accent}}; -barlevel-active-border-width: 0; -barlevel-overdrive-color: {{red}}; -barlevel-overdrive-border-width: 0; -slider-handle-radius: 9px; -slider-handle-border-width: 0; color: {{accent}}; }
+.em-de-eltob-clock .em-deslize.em-deslize-larga { spacing: 8px; margin-top: 8px; }
+.em-de-eltob-clock .em-deslize.em-deslize-larga.em-sem-margem { margin-top: 0; }
+.em-de-eltob-clock .em-deslize-botao { width: 36px; height: 36px; border-radius: 12px; }
+.em-de-eltob-clock .em-deslize-botao:hover, .em-de-eltob-clock .em-deslize-botao:active { background-color: rgba({{veu.rgb}}, 0.15); }
+.em-de-eltob-clock .em-deslize-botao:focus { background-color: rgba({{veu.rgb}}, 0.26); box-shadow: inset 0 0 0 2px {{text}}; }
+.em-de-eltob-clock .em-opcoes { spacing: 2px; margin-top: 10px; }
+.em-de-eltob-clock .em-ajuste { margin-top: 12px; }
+.em-de-eltob-clock .em-avisos { margin-top: 14px; }
+.em-de-eltob-clock .em-aviso { spacing: 12px; padding: 4px 0; }
+.em-de-eltob-clock .em-ponto { width: 9px; height: 9px; border-radius: 5px; }
+.em-de-eltob-clock .em-lista-linha { spacing: 14px; padding: 7px 0; }
+.em-de-eltob-clock .em-lista-meio { color: {{subtext0}}; }
+.em-de-eltob-clock .em-lista-canto { font-size: {{letra.apoio}}px; color: {{subtext0}}; }
+.em-de-eltob-clock .em-campo { border-radius: 12px; background-color: {{crust}} !important; padding: 10px 14px; color: {{text}}; border-width: 0; }
+.em-de-eltob-clock .em-campo:focus { box-shadow: inset 0 0 0 2px {{text}} !important; }
+.em-de-eltob-clock .em-contatos { spacing: 10px; }
+.em-de-eltob-clock .em-semana { margin-bottom: 12px; }
+.em-de-eltob-clock .em-dia { border-radius: 12px; padding: 7px 0; }
+.em-de-eltob-clock .em-dia-on { background-color: {{accent}}; color: {{accent_ink}}; }
+.em-de-eltob-clock .em-dia-nome { font-family: "JetBrains Mono", monospace; font-size: 14px; }
+.em-de-eltob-clock .em-dia-num { font-family: "JetBrains Mono", monospace; font-size: {{letra.titulo}}px; font-weight: 500; }
+.em-de-eltob-clock .em-cron { font-family: "JetBrains Mono", monospace; font-size: 24px; font-weight: 700; }
+.em-de-eltob-clock .em-cal.calendar { margin: 0; padding: 0; border: none !important; background-color: transparent !important; box-shadow: none; }
+.em-de-eltob-clock .em-cal.calendar .calendar-month-header .calendar-month-label { font-family: Cantarell, sans-serif; font-size: 16px; font-weight: 700; width: 9em; padding: 4px 0; color: {{text}} !important; }
+.em-de-eltob-clock .em-cal.calendar .calendar-month-header .pager-button { height: 36px; width: 36px; border-radius: {{canto.dentro}}px; background-color: transparent; }
+.em-de-eltob-clock .em-cal.calendar .calendar-month-header .pager-button:hover { background-color: rgba({{veu.rgb}}, 0.10); }
+.em-de-eltob-clock .em-cal.calendar .calendar-day { width: 42px; height: 38px; margin: 1px; padding: 0; border-radius: 12px; font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 400; }
+.em-de-eltob-clock .em-cal.calendar .calendar-day:hover { background-color: rgba({{veu.rgb}}, {{veu.passa}}); }
+.em-de-eltob-clock .em-cal.calendar .calendar-day-heading { width: 42px; margin: 1px; padding: 3px 0; font-family: "JetBrains Mono", monospace; font-size: 14px; font-weight: 400; letter-spacing: 0; color: {{subtext0}} !important; }
+.em-de-eltob-clock .em-cal.calendar .calendar-day.calendar-today, .em-de-eltob-clock .em-cal.calendar .calendar-day.calendar-today:hover, .em-de-eltob-clock .em-cal.calendar .calendar-day.calendar-today:selected { background-color: {{accent}} !important; color: {{accent_ink}} !important; font-weight: 700; }
+.em-de-eltob-clock .em-msgs { width: 360px; margin: 0; padding: 0; border-width: 0; max-height: 440px; }
+.em-de-eltob-clock .em-msgs.em-msgs-largo { width: 520px; }
+.em-de-eltob-clock .em-msgs.message-list .message, .em-de-eltob-clock .em-msgs.message-list .message:insensitive { background-color: {{surface0}} !important; border: 1px solid {{surface1}}; border-radius: 16px; box-shadow: none; }
+.em-de-eltob-clock .em-msgs.message-list .message:hover, .em-de-eltob-clock .em-msgs.message-list .message:focus { background-color: {{surface1}} !important; }
+.em-de-eltob-clock .em-rlg { background-color: {{mantle}}; border-radius: 0 0 25px 0; padding: 26px 30px 22px 28px; font-family: Cantarell, sans-serif; font-size: 20px; }
+.em-de-eltob-clock .em-rlg-pe { margin-top: 14px; }
+.em-de-eltob-clock .em-rlg-dia { font-weight: 700; color: {{text}}; }
+.em-de-eltob-clock .em-rlg-data { color: {{subtext0}}; }
+.em-de-eltob-clock .em-seg-botao.em-principal { background-color: {{accent}}; color: {{accent_ink}}; font-weight: 700; }
+.em-de-eltob-clock .em-seg-botao.em-principal:hover { background-color: {{accent_press}}; }
+.em-de-eltob-clock .em-seg-botao.em-perigo { background-color: rgba({{red.rgb}}, 0.24); }
+.em-de-eltob-clock .em-seg-botao.em-perigo:hover { background-color: rgba({{red.rgb}}, 0.38); }
+.em-de-eltob-clock .em-seg-botao:insensitive { color: {{apagado}}; }
+.em-de-eltob-clock .em-seg-botao.em-principal:focus, .em-de-eltob-clock .em-seg-botao.em-perigo:focus { box-shadow: inset 0 0 0 2px {{text}}; }
+.em-de-eltob-clock.em-janela.popup-menu-content, .em-de-eltob-clock .em-janela.popup-menu-content { padding: 0 !important; margin: 0; background-color: {{mantle}} !important; border: 1px solid {{surface2}}; border-radius: {{canto.janela}}px; color: {{text}}; font-family: Cantarell, sans-serif; font-size: 17px; }
+.em-de-eltob-clock.em-janela-corpo, .em-de-eltob-clock .em-janela-corpo { border-radius: {{canto.janela}}px; }
+.em-de-eltob-clock .em-item { border-radius: 12px; padding: 7px 10px; min-height: 30px; color: {{text}}; }
+.em-de-eltob-clock .em-item:hover { background-color: rgba({{veu.rgb}}, 0.10); }
+.em-de-eltob-clock .em-item:focus { background-color: rgba({{veu.rgb}}, 0.26); box-shadow: inset 0 0 0 2px {{text}}; }
+.em-de-eltob-clock .em-item-corpo { spacing: 12px; }
+.em-de-eltob-clock .em-item-nome { font-size: 16px; font-weight: 700; }
+.em-de-eltob-clock .em-item-fixo { background-color: rgba({{accent.rgb}}, 0.16); }
+.em-de-eltob-clock .em-item-fixo:hover { background-color: rgba({{accent.rgb}}, 0.24); }
+.em-de-eltob-clock StScrollBar { min-width: 5px; min-height: 5px; }
+.em-de-eltob-clock StScrollBar StBin#trough { background-color: transparent; }
+.em-de-eltob-clock StScrollBar .vhandle, .em-de-eltob-clock StScrollBar .hhandle { background-color: rgba({{veu.rgb}}, 0.24); border: 0; border-radius: 3px; margin: 0; }
+.em-de-eltob-clock StScrollBar .vhandle:hover, .em-de-eltob-clock StScrollBar .vhandle:active { background-color: rgba({{veu.rgb}}, 0.42); }
 /* @fim */

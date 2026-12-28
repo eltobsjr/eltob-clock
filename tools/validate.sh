@@ -35,12 +35,10 @@ zip="dist/eltob-clock@eltobsjr.gmail.com.v${version}.shell-extension.zip"
 say "Checking $zip"
 [[ -f "$zip" ]] || { say "ERROR: $zip not found (run ./tools/build.sh)"; exit 1; }
 
-for f in metadata.json extension.js prefs.js presets.js timerlogic.js clockstate.js popup.js weatherview.js barcomposer.js layoutlogic.js clockfmt.js labs.js widgetlogic.js desktopwidgets.js widgetsprefs.js anim.js vertical.js ringclock.js sparkline.js tema.js tema-prefs.js painel.js stylesheet.css \
-         icons/eltob-clock-symbolic.svg \
-         schemas/org.gnome.shell.extensions.eltob-clock.gschema.xml; do
+while read -r f; do
   check_zip_has "$zip" "$f"
-done
-for f in schemas/gschemas.compiled tools/build.sh .env; do
+done < <(cd src && find . -type f ! -name '*.tpl.css' ! -name gschemas.compiled -printf '%P\n')
+for f in schemas/gschemas.compiled stylesheet.tpl.css tools/build.sh .env; do
   check_zip_lacks "$zip" "$f"
 done
 
@@ -49,11 +47,11 @@ for key in uuid version version-name shell-version; do
   if [[ "$z" == "$s" ]]; then say "OK: $key=$z"; else say "ERROR: $key=$z, src has $s"; fail=1; fi
 done
 
-# shell-version must be a contiguous run of majors starting at 45 (ESM only).
+# shell-version: versões seguidas, sem buraco.
 python3 - "$zip" <<'PY' || fail=1
 import json, sys, zipfile
 sv = [int(v) for v in json.loads(zipfile.ZipFile(sys.argv[1]).read("metadata.json"))["shell-version"]]
-ok = sv and sv[0] == 45 and sv == list(range(45, sv[-1] + 1))
+ok = sv and sv == list(range(sv[0], sv[-1] + 1))
 print(f"[validate] {'OK' if ok else 'ERROR'}: shell-version {sv[0]}–{sv[-1]}")
 sys.exit(0 if ok else 1)
 PY

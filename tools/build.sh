@@ -2,40 +2,13 @@
 set -euo pipefail
 
 # Build the GNOME Shell extension ZIP (ESM, GNOME 45+) from src/.
-# The file list is explicit so local and CI builds ship exactly the same zip.
 
 ROOT_DIR=$(cd "$(dirname "$0")/.." && pwd)
 DIST_DIR="$ROOT_DIR/dist"
 SRC_DIR="$ROOT_DIR/src"
 
-FILES=(
-  metadata.json
-  extension.js
-  prefs.js
-  presets.js
-  timerlogic.js
-  clockstate.js
-  popup.js
-  weatherview.js
-  barcomposer.js
-  layoutlogic.js
-  clockfmt.js
-  labs.js
-  widgetlogic.js
-  desktopwidgets.js
-  widgetsprefs.js
-  anim.js
-  vertical.js
-  ringclock.js
-  sparkline.js
-  tema.js
-  base.js
-  tema-prefs.js
-  painel.js
-  stylesheet.css
-  icons/eltob-clock-symbolic.svg
-  schemas/org.gnome.shell.extensions.eltob-clock.gschema.xml
-)
+# tudo o que está em src/, menos o modelo do estilo e o que é compilado na instalação
+mapfile -t FILES < <(cd "$SRC_DIR" && find . -type f ! -name '*.tpl.css' ! -name gschemas.compiled -printf '%P\n' | sort)
 
 have() { command -v "$1" >/dev/null 2>&1; }
 for cmd in zip python3 glib-compile-schemas; do
@@ -46,10 +19,6 @@ meta() { python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); print(m[sy
 
 uuid=$(meta uuid)
 version=$(meta version)
-
-for f in "${FILES[@]}"; do
-  [[ -f "$SRC_DIR/$f" ]] || { echo "Missing source file: src/$f" >&2; exit 1; }
-done
 
 # Fail early on a broken schema (the compiled file is never shipped).
 glib-compile-schemas --strict --dry-run "$SRC_DIR/schemas"

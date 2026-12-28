@@ -3,7 +3,6 @@
 // Todos os tempos sao em milissegundos; `now` vem de quem chama (relogio de parede),
 // assim os testes controlam o tempo e o timer continua certo apos suspender o PC.
 
-export const TIMER_PRESET_MINUTES = [5, 10, 15, 25, 30, 60];
 export const MAX_TIMER_MS = 99 * 3600 * 1000 + 59 * 60 * 1000 + 59 * 1000;
 
 /** 65000 -> "01:05"; 3725000 -> "1:02:05". Negativos viram 00:00. */
@@ -96,30 +95,7 @@ export function restoreState(raw, now) {
   return out;
 }
 
-/** Milissegundos ate a proxima virada de `sec` segundos (60 = virada do minuto), com 5 ms de folga. */
-export function untilNext(sec, now) {
-  const step = sec * 1000;
-  return step - (now % step) + 5;
-}
-
 /** true quando o timer em andamento chegou ao fim. */
 export function timerIsDone(t, now) {
   return t.state === 'running' && now >= t.endsAt;
-}
-
-/** Texto curto para a barra, ou '' quando nao ha nada ativo. */
-export function barSuffix(sw, t, now) {
-  const parts = [];
-  if (t.state === 'running' || t.state === 'paused')
-    parts.push(`⏳ ${formatDuration(timerRemaining(t, now))}${t.state === 'paused' ? ' ⏸' : ''}`);
-  if (sw.running || sw.accumulated > 0)
-    parts.push(`⏱ ${formatDuration(stopwatchElapsed(sw, now))}${sw.running ? '' : ' ⏸'}`);
-  return parts.join('  ');
-}
-
-/** Nivel de alerta pela fracao restante: ok, warn (<=25%) ou crit (<=10%). */
-export function timerLevel(fraction) {
-  if (fraction <= 0.1) return 'crit';
-  if (fraction <= 0.25) return 'warn';
-  return 'ok';
 }

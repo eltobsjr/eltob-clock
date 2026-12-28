@@ -58,18 +58,6 @@ t('timer cancel volta a idle', () => {
   assert.deepEqual(L.timerCancel(), L.timerNew());
 });
 
-t('barSuffix', () => {
-  const sw0 = L.stopwatchNew();
-  const t0 = L.timerNew();
-  assert.equal(L.barSuffix(sw0, t0, 0), '');
-  const tm = L.timerStart(90000, 0);
-  assert.equal(L.barSuffix(sw0, tm, 30000), '⏳ 01:00');
-  const sw = L.stopwatchStart(sw0, 0);
-  assert.equal(L.barSuffix(sw, t0, 5000), '⏱ 00:05');
-  assert.equal(L.barSuffix(L.stopwatchPause(sw, 5000), t0, 9000), '⏱ 00:05 ⏸');
-  assert.equal(L.barSuffix(sw, tm, 30000), '⏳ 01:00  ⏱ 00:30');
-});
-
 t('restoreState: volta do bloqueio de tela', () => {
   const now = 1e12, tm = L.timerStart(25 * 60000, now);
   assert.deepEqual(L.restoreState({ tm }, now + 60000).tm, tm);
@@ -81,21 +69,6 @@ t('restoreState: volta do bloqueio de tela', () => {
   assert.equal(L.stopwatchElapsed(L.restoreState({ sw }, now + 5000).sw, now + 5000), 5000);
   for (const ruim of [null, 7, 'x', {}, { tm: { state: 'running', durationMs: 'a', endsAt: NaN } }, { tm: { state: 'running', durationMs: 1000, endsAt: now * 9 } }])
     assert.equal(L.restoreState(ruim, now).tm.state, 'idle');
-});
-
-t('untilNext: sempre na virada', () => {
-  assert.equal(L.untilNext(60, 61000), 59005);
-  assert.equal(L.untilNext(60, 119999), 6);
-  assert.equal(L.untilNext(1, 1250), 755);
-});
-
-t('timerLevel', () => {
-  assert.equal(L.timerLevel(1), 'ok');
-  assert.equal(L.timerLevel(0.26), 'ok');
-  assert.equal(L.timerLevel(0.25), 'warn');
-  assert.equal(L.timerLevel(0.11), 'warn');
-  assert.equal(L.timerLevel(0.1), 'crit');
-  assert.equal(L.timerLevel(0), 'crit');
 });
 
 console.log(`TIMERLOGIC TEST PASSED (${n})`);

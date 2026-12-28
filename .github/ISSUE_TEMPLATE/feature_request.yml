@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an idea for Numeric Clock
+description: Suggest an idea for Eltob Clock
 labels: [enhancement]
 body:
   - type: textarea

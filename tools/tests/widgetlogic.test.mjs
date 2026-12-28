@@ -1,70 +1,35 @@
-// Testes das regras dos widgets da area de trabalho. Uso: node tools/tests/widgetlogic.test.mjs
+// Regras dos widgets da área de trabalho. Uso: node tools/tests/widgetlogic.test.mjs
+import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as W from '../../src/widgetlogic.js';
 
-let n = 0;
-function t(name, fn) { fn(); n++; console.log(`PASS ${name}`); }
-
-t('parseWidgets: JSON quebrado ou nao-lista vira o padrao (painel ASCII)', () => {
-  for (const bad of ['', 'xx', '{}', 'null']) {
-    const l = W.parseWidgets(bad);
-    assert.equal(l.length, 1);
-    assert.equal(l[0].kind, 'panel');
-    assert.equal(l[0].style, 'ascii');
-  }
+test('JSON estragado vira o padrão; lista vazia fica vazia', () => {
+    for (const ruim of ['', 'xx', '{}', 'null'])
+        assert.deepEqual(W.le(ruim), W.PADRAO);
+    assert.deepEqual(W.le('[]'), []);
 });
-
-t('parseWidgets: lista vazia fica vazia e tipo invalido e descartado', () => {
-  assert.deepEqual(W.parseWidgets('[]'), []);
-  assert.equal(W.parseWidgets('[{"kind":"foo"},{"kind":"date"}]').length, 1);
+test('uma lista gravada por versão antiga continua valendo', () => {
+    const velha = '[{"id":"w1","kind":"panel","style":"ascii","accent":"green","size":48,"x":97,"y":8,"format":"%H:%M","showDate":true}]';
+    assert.deepEqual(W.le(velha), [{kind: 'panel', accent: 'green', size: 48, x: 97, y: 8}]);
 });
-
-t('cleanWidget normaliza estilo, cor, tamanho e posicao', () => {
-  const w = W.cleanWidget({ kind: 'clock', style: 'x', accent: 'y', size: 9999, x: -5, y: 500, format: 'semporcento' }, 'a');
-  assert.equal(w.style, 'minimal');
-  assert.equal(w.accent, 'blue');
-  assert.equal(w.size, W.SIZE_MAX);
-  assert.equal(w.x, 0);
-  assert.equal(w.y, 100);
-  assert.equal(w.format, W.DEFAULT_CLOCK_FORMAT);
+test('valores fora da faixa são acertados e tipos desconhecidos saem', () => {
+    assert.deepEqual(W.le('[{"kind":"clock","accent":"mauve","size":9999,"x":-5,"y":500},{"kind":"nada"},{"kind":"toString"}]'),
+        [{kind: 'clock', accent: 'accent', size: W.TAMANHO.max, x: 0, y: 100}]);
 });
-
-t('ids duplicados ganham id novo; maximo de widgets', () => {
-  const l = W.parseWidgets(JSON.stringify([{ kind: 'date', id: 'a' }, { kind: 'timer', id: 'a' }]));
-  assert.notEqual(l[0].id, l[1].id);
-  const many = Array.from({ length: 20 }, () => ({ kind: 'date' }));
-  assert.equal(W.parseWidgets(JSON.stringify(many)).length, W.MAX_WIDGETS);
+test('um de cada tipo: pôr, mudar e tirar', () => {
+    let l = W.poe(W.poe(W.poe([], 'clock'), 'timer'), 'clock');
+    assert.deepEqual(l.map(w => w.kind), ['clock', 'timer']);
+    const antes = W.chave(l);
+    l = W.muda(l, 'timer', {x: 3, y: 4});
+    assert.equal(W.chave(l), antes);
+    assert.notEqual(W.chave(W.muda(l, 'timer', {accent: 'red'})), antes);
+    assert.deepEqual(W.le(W.escreve(l)), l);
+    assert.deepEqual(W.tira(l, 'clock').map(w => w.kind), ['timer']);
 });
-
-t('add, update e remove', () => {
-  let l = W.parseWidgets('[]');
-  l = W.addWidget(l, 'weather');
-  l = W.addWidget(l, 'weather');
-  assert.equal(l.length, 2);
-  assert.notEqual(l[0].id, l[1].id);
-  assert.notEqual(`${l[0].x}${l[0].y}`, `${l[1].x}${l[1].y}`, 'posicoes escalonadas');
-  assert.equal(W.addWidget(l, 'nada').length, 2);
-  l = W.updateWidget(l, l[0].id, { style: 'glass', size: 10 });
-  assert.equal(l[0].style, 'glass');
-  assert.equal(l[0].size, W.SIZE_MIN);
-  l = W.removeWidget(l, l[0].id);
-  assert.equal(l.length, 1);
+test('algarismos em blocos: 5 linhas da mesma largura', () => {
+    for (const t of ['00:00', '12/03', '-5°', 'a']) {
+        const l = W.linhas(t);
+        assert.equal(l.length, 5);
+        assert.equal(new Set(l.map(x => x.length)).size, 1, t);
+    }
 });
-
-t('layoutKey ignora so x e y', () => {
-  const a = W.parseWidgets(W.serializeWidgets(W.DEFAULT_WIDGETS));
-  const b = W.updateWidget(a, a[0].id, { x: 10, y: 90 });
-  assert.equal(W.layoutKey(a), W.layoutKey(b));
-  assert.notEqual(W.layoutKey(a), W.layoutKey(W.updateWidget(a, a[0].id, { style: 'glass' })));
-});
-
-t('asciiRows desenha 5 linhas de largura igual', () => {
-  const rows = W.asciiRows('12:34');
-  assert.equal(rows.length, 5);
-  assert.equal(new Set(rows.map(r => r.length)).size, 1);
-  assert.equal(W.asciiRows('0')[0], '###');
-  assert.equal(W.asciiRows('0')[2], '#.#');
-  assert.deepEqual(W.asciiRows('q'), W.asciiRows(' '), 'glifo desconhecido vira espaco');
-});
-
-console.log(`\n${n} testes ok`);

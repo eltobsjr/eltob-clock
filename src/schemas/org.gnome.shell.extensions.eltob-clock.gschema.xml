@@ -1,92 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schemalist>
+<schemalist gettext-domain="eltob-clock">
   <schema id="org.gnome.shell.extensions.eltob-clock" path="/org/gnome/shell/extensions/eltob-clock/">
-    <key name="format-string" type="s">
-      <default>'%d/%m/%Y %H:%M:%S'</default>
-      <summary>Clock format</summary>
-      <description>strftime format string for the top bar clock. Uses your system locale and timezone.</description>
-    </key>
-    <key name="update-interval" type="i">
-      <default>1</default>
-      <summary>Update interval (seconds)</summary>
-      <description>How often to refresh the label.</description>
-      <range min="1" max="300"/>
-    </key>
-    <key name="only-topbar" type="b">
+    <key name="hora-24" type="b">
       <default>true</default>
-      <summary>Only override top bar DateMenu</summary>
-      <description>If true, only modify the GNOME top bar DateMenu label, leaving other panels/taskbars untouched.</description>
+      <summary>Hora em 24 horas; desligado, em 12 com AM e PM</summary>
     </key>
-    <key name="smooth-second" type="b">
+    <key name="mostra-dia" type="b">
       <default>true</default>
-      <summary>Smooth tick alignment</summary>
-      <description>Align the first update to the next second boundary when the interval is 1s.</description>
+      <summary>Dia da semana na barra</summary>
     </key>
-    <key name="menu-style" type="s">
-      <choices>
-        <choice value="system"/>
-        <choice value="light"/>
-        <choice value="dark"/>
-      </choices>
-      <default>'system'</default>
-      <summary>Menu style</summary>
-      <description>Quick menu and tooltip appearance: follow the shell theme (system), or always light or dark.</description>
+    <key name="mostra-data" type="b">
+      <default>true</default>
+      <summary>Data na barra</summary>
     </key>
-    <key name="bar-layout" type="as">
-      <default>['time|plain|', 'stopwatch|pill-blue|', 'timer|auto|', 'weather|pill-neutral|temp']</default>
-      <summary>Top bar blocks, in order</summary>
-      <description>Each entry is "kind|style|payload". Kinds: time (payload = strftime format; empty uses the global format), timer, stopwatch, weather (payload: temp, full or icon), text (payload = the text). Styles: plain, pill-neutral, pill-blue, pill-green, pill-yellow, pill-red, and auto (timer only).</description>
-    </key>
-    <key name="popup-col2" type="as">
-      <default>['weather|normal']</default>
-      <summary>Popup cards under the calendar</summary>
-      <description>Each entry is "id|size". Ids: clock, timer, stopwatch, weather, actions. Sizes: normal, compact. A card that is in no column is hidden.</description>
-    </key>
-    <key name="popup-col3" type="as">
-      <default>['clock|normal', 'timer|normal', 'stopwatch|normal', 'actions|compact']</default>
-      <summary>Popup cards in the right column</summary>
-      <description>Same format as popup-col2.</description>
-    </key>
-    <key name="clock-position" type="s">
-      <choices>
-        <choice value="center"/>
-        <choice value="left"/>
-        <choice value="right"/>
-      </choices>
-      <default>'center'</default>
-      <summary>Clock position in the top bar</summary>
-      <description>Where the clock sits in the top bar: center (default), next to Activities on the left, or on the right before the system icons.</description>
+    <key name="relogio-grande" type="b">
+      <default>true</default>
+      <summary>Relógio grande no canto da tela, desenhado com a Barra lateral Eltob</summary>
     </key>
     <key name="desktop-widgets" type="s">
-      <default>'[{"id":"w1","kind":"panel","style":"ascii","accent":"green","size":48,"x":3,"y":6,"format":"%H:%M","showDate":true}]'</default>
-      <summary>Desktop widgets</summary>
-      <description>JSON list of the widgets drawn on the desktop background (kind, style, accent, size, position, format). Edited on the Widgets page; an empty list shows none.</description>
+      <default>'[{"kind":"panel","accent":"green","size":48,"x":3,"y":6}]'</default>
+      <summary>Widgets da área de trabalho, em JSON: tipo, cor, tamanho e lugar</summary>
     </key>
-    <key name="lab-config" type="s">
-      <default>''</default>
-      <summary>Clock lab choices</summary>
-      <description>JSON with the options chosen on the Laboratório page. The lab turns them into format-string; this key only remembers the choices.</description>
+    <key name="timer-meu" type="i">
+      <default>0</default>
+      <range min="0" max="180"/>
+      <summary>Um tempo a mais nos botões do timer, em minutos (0 = nenhum)</summary>
     </key>
     <key name="timer-sound" type="b">
       <default>true</default>
-      <summary>Timer sound</summary>
-      <description>Play the system "complete" sound when a timer ends, besides the notification.</description>
+      <summary>Som quando o timer termina, além do aviso</summary>
     </key>
     <key name="weather-auto-location" type="b">
       <default>false</default>
-      <summary>Automatic location</summary>
-      <description>Turn on GNOME's automatic weather location (GeoClue) when the extension starts. Needs Location Services enabled in Settings, Privacy.</description>
+      <summary>Ligar a localização automática do clima do GNOME (GeoClue)</summary>
     </key>
-    <key name="prefs-page" type="s">
-      <choices>
-        <choice value="settings"/>
-        <choice value="about"/>
-        <choice value="presets"/>
-        <choice value="widgets"/>
-      </choices>
-      <default>'settings'</default>
-      <summary>Preferences page to open</summary>
-      <description>Set to 'about' by the popup's About button; Preferences opens that page and sets it back to 'settings'.</description>
+    <key name="painel-blocos" type="as">
+      <default>['calendario:0:2', 'notificacoes:2:2', 'timer:2:2', 'clima:0:2', 'cronometro:2:2', 'acoes:0:4']</default>
+      <summary>Blocos do painel, na ordem: nome, coluna e largura (laboratório)</summary>
+    </key>
+    <key name="painel-salvos" type="s">
+      <default>'[]'</default>
+      <summary>Layouts do painel salvos com nome, em JSON</summary>
+    </key>
+    <key name="painel-vao" type="i">
+      <default>10</default>
+      <range min="0" max="24"/>
+      <summary>Espaço entre os blocos do painel, em px</summary>
+    </key>
+    <key name="ajustes-pagina" type="s">
+      <default>''</default>
+      <summary>Página em que as configurações devem abrir (usada uma vez)</summary>
     </key>
   </schema>
 </schemalist>

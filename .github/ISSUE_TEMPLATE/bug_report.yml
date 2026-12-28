@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a problem with Numeric Clock
+description: Report a problem with Eltob Clock
 labels: [bug]
 body:
   - type: textarea
@@ -31,7 +31,7 @@ body:
     attributes:
       label: Build
       options:
-        - 45–51 (ESM)
+        - 48 a 51
     validations:
       required: true
   - type: textarea
@@ -46,5 +46,5 @@ body:
     id: logs
     attributes:
       label: Logs
-      description: Output of `journalctl --user -b 0 -o cat | grep -i numeric-clock`
+      description: Output of `journalctl --user -b 0 -o cat | grep -i eltob-clock`
       render: shell

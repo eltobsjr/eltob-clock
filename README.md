@@ -1,44 +1,17 @@
 # Eltob Clock
 
-Relógio da barra do GNOME **configurável**: você escolhe o formato e a composição do que fica na barra e o layout do popup, com **timer**, **cronômetro** e **clima**. Visual da família Eltob Indicator (Catppuccin Macchiato, acento azul).
+Relógio da barra do **GNOME Shell** com painel próprio: calendário, notificações, agenda, **timer**, **cronômetro** e **clima**, montado
+do jeito que você quiser, e relógios na área de trabalho.
 
-Fork do [Numeric Clock](https://github.com/nickotmazgin/Linux-Numeric-Date-And-Clock) de Nick Otmazgin (MIT). O núcleo que troca o texto do relógio vem dele; o popup, o timer, o cronômetro, o clima, o layout editável e o visual são novos.
+Fork do [Numeric Clock](https://github.com/nickotmazgin/Linux-Numeric-Date-And-Clock), de Nick Otmazgin (MIT).
 
-![Popup do Eltob Clock](docs/popup.png)
+![Painel do Relógio](docs/painel.png)
 
-*As capturas usam dados de exemplo no clima (gerados num GNOME 50 isolado).*
-
-## O que faz
-
-- **Widgets na área de trabalho:** relógio, data, timer, cronômetro e clima, em 6 estilos (inclusive ASCII, de dígitos em blocos), com cor, tamanho e posição à sua escolha; adicione, remova e arraste.
-- **Laboratório de formatos:** galeria de 16 formatos e opções de data e hora (inclusive por extenso, como "dezessete horas e dois minutos") com resultado ao vivo em cada escolha, mais a posição do relógio na barra (centro, esquerda ou direita).
-- **Barra por blocos:** hora ou data (cada uma com formato strftime próprio), timer, cronômetro, clima e texto livre, na ordem que você quiser, cada bloco como texto ou pílula colorida. Se algum bloco mostra segundos, o relógio anda a cada segundo.
-- **Popup em 3 colunas:** notificações, calendário e clima, e uma coluna nova com hora formatada, timer, cronômetro e ações. Os eventos e relógios mundiais nativos ficam escondidos (voltam ao desativar a extensão).
-- **Layout do popup editável:** cada cartão (hora, timer, cronômetro, clima, ações) pode ficar abaixo do calendário, na coluna da direita ou escondido, em tamanho normal ou compacto, na ordem que você escolher.
-- **Transições suaves:** pílulas, listas que abrem, timer e clima aparecem e crescem com animação, e o popup acompanha. Respeita a opção de animações do GNOME.
-- **Timer:** 5, 10, 15, 25, 30 e 60 min, com anel de progresso (verde, amarelo abaixo de 25 %, vermelho abaixo de 10 %), pausar, retomar e cancelar. Ao terminar: notificação e som do sistema.
-- **Cronômetro:** iniciar, pausar, continuar e zerar.
-- **Clima:** temperatura, condição, máx/mín, previsão por hora, sensação, vento e umidade, pelo serviço de clima do próprio GNOME (libgweather) e localização automática (GeoClue).
-- **Formato livre (strftime)** com prévia ao vivo e 8 presets; tique exato na virada do segundo.
-
-### Editor nas preferências
-
-![Página Laboratório](docs/prefs-laboratorio.png)
-
-| Barra | Popup |
-|---|---|
-| ![Página Barra](docs/prefs-barra.png) | ![Página Popup](docs/prefs-popup.png) |
-
-Layout personalizado (barra com blocos próprios e cartões compactos):
-
-![Layout personalizado](docs/popup-personalizado.png)
-
-## Requisitos
-
-- GNOME Shell 45 a 51 (testado no 50.6, Fedora 44, Wayland).
-- Para o clima: GNOME Weather instalado e Serviços de localização ativos em Configurações, Privacidade. Ao iniciar, a extensão liga a opção "localização automática" do clima do GNOME (dá para desligar nas preferências).
+<sub>As capturas usam dados de exemplo, feitas num GNOME separado.</sub>
 
 ## Instalar
+
+Funciona no GNOME Shell 48 a 51 (testado no 50.6, Fedora 44, Wayland). Para o clima, instale o Clima do GNOME.
 
 ```bash
 git clone https://github.com/eltobsjr/eltob-clock.git
@@ -48,27 +21,47 @@ gnome-extensions install --force dist/eltob-clock@eltobsjr.gmail.com.v*.shell-ex
 gnome-extensions enable eltob-clock@eltobsjr.gmail.com
 ```
 
-No Wayland, saia e entre na sessão para o GNOME carregar a extensão. Ela **substitui** o Numeric Clock: não deixe os dois ativos.
+No Wayland, saia e entre na sessão depois de instalar ou atualizar. Ela **substitui** o Numeric Clock: não deixe os dois ligados.
 
-## Desenvolvimento
+## Usar
+
+O clique no relógio abre o painel, feito de blocos: calendário, semana, agenda, notificações, clima, timer, cronômetro e atalhos.
+
+- **Timer**: 5, 10, 15, 25 e 60 minutos, ou o seu tempo. Pausa, continua e cancela; no fim, avisa com notificação e som.
+- **Timer e cronômetro atravessam o bloqueio de tela** e a volta da extensão.
+- **Clima**: o do próprio GNOME (libgweather). Desligado, não há acesso à rede.
+- **Área de trabalho**: o relógio grande e widgets de hora, data, timer, cronômetro e clima. Arraste para mover.
+
+## Configurar
+
+`gnome-extensions prefs eltob-clock@eltobsjr.gmail.com`, ou Ajustes no painel.
+
+![Configurações do Relógio](docs/configuracoes.png)
+
+| Página | O que tem |
+|---|---|
+| Relógio | 24 ou 12 horas, dia e data na barra, relógio grande e tema, com prévia ao vivo |
+| Laboratório | monte o painel arrastando os blocos, com layouts prontos e os seus |
+| Widgets | adicione e ajuste os widgets da área de trabalho |
+| Timer e clima | o seu tempo, o som e a localização do clima |
+
+![Laboratório do Relógio](docs/laboratorio.png)
+
+## Desenvolver
 
 | Comando | O que faz |
 |---|---|
+| `for t in tools/tests/*.test.mjs; do node $t; done` | testes de hora, timer, widgets e blocos |
 | `./tools/build.sh` | gera o zip em `dist/` |
 | `./tools/validate.sh` | confere o zip e o `metadata.json` |
-| `node tools/tests/timerlogic.test.mjs` | testa a lógica do timer e do cronômetro |
-| `node tools/tests/clockfmt.test.mjs` | testa o laboratório (montagem do formato, palavras e marcadores) |
-| `node tools/tests/layoutlogic.test.mjs` | testa as regras do layout (blocos da barra e cartões do popup) |
-| `EC_SHOT_DIR=/pasta ./tools/prefs-shots.sh` | salva capturas das páginas Barra e Popup das preferências |
-| `./tools/prefs-test.sh` | testa a janela de preferências (gjs) |
-| `./tools/nested-smoke-test.sh` | carrega a extensão num GNOME Shell isolado (`--headless`) e roda os testes de interface; com `EC_SHOT_DIR=/pasta` também salva capturas de tela |
 
-Estrutura: `src/extension.js` (texto da barra e injeção no popup), `popup.js` (cartões e montagem das colunas), `barcomposer.js` (blocos da barra), `layoutlogic.js` (regras do layout), `labs.js` (editor nas preferências), `anim.js` (transições), `weatherview.js` (clima), `clockstate.js` e `timerlogic.js` (timer e cronômetro), `prefs.js` e `presets.js`.
+Em `src/`: `extension.js` (liga tudo), `painel.js` (o painel), `blocos.js` (o que o laboratório oferece), `hora.js` (textos da hora),
+`clima.js`, `clockstate.js` e `timerlogic.js` (timer e cronômetro), `desktopwidgets.js` e `widgetlogic.js` (área de trabalho). As cores e
+medidas não ficam no código: `stylesheet.tpl.css` usa nomes, e o `stylesheet.css` é gerado dele. `ajustes.js`, `base.js`, `grade.js`,
+`icones.js`, `janela.js`, `laboratorio.js`, `pecas.js`, `tema.js` e `tema-prefs.js` são comuns às extensões Eltob.
 
-## Privacidade
+Privacidade: tudo é local. Veja [PRIVACY.md](PRIVACY.md).
 
-Tudo é local. Veja [PRIVACY.md](PRIVACY.md).
-
-## Créditos e licença
+## Licença
 
 MIT. Copyright (c) 2025 Nick Otmazgin (Numeric Clock, a base deste fork) e (c) 2026 Eltob. Veja [LICENSE](LICENSE).

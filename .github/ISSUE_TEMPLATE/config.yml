@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Questions and ideas
-    url: https://github.com/nickotmazgin/Linux-Numeric-Date-And-Clock/discussions
+    url: https://github.com/eltobsjr/eltob-clock/issues
     about: Ask how to get a format, share a preset, or suggest something before filing an issue.
   - name: Security report
-    url: https://github.com/nickotmazgin/Linux-Numeric-Date-And-Clock/security/policy
+    url: https://github.com/eltobsjr/eltob-clock/security/policy
     about: Please report vulnerabilities privately, not as a public issue.

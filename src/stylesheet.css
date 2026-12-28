@@ -1,342 +1,142 @@
-/* Eltob Clock — gerado pelo instalador (eltob-setup.py).
-   Paleta: Catppuccin Macchiato · destaque: blue.
-   Não edite as cores aqui: rode ./install.sh --reconfigure. */
+/* Eltob Clock: gerado de stylesheet.tpl.css. Mude lá, não aqui. */
 
-/* Eltob Clock — visual da familia "Eltob Indicator Design v1".
-   Paleta Catppuccin Macchiato, acento azul. Tokens:
-   mantle #1e2030 · base #24273a · surface0 #363a4f · surface1 #494d64 · text #cad3f5
-   subtext0 #a5adcb · overlay1 #8087a2 · blue #8aadf4 · lavender #b7bdf8
-   green #a6da95 · yellow #eed49f · red #ed8796
-   Raios: controles 8 · cartoes 12 · pilulas 100. Estado usa verde/amarelo/vermelho, nunca o acento. */
+/* Relógio. Aqui só os widgets da área de trabalho; o estilo das peças é gerado: a origem é ui/pecas.tpl.css, no Eltob UI. */
+.ec-widget { background-color: transparent; spacing: 6px; padding: 1px; font-family: "JetBrains Mono", monospace; }
+.ec-hora { font-size: 0.24em; text-shadow: 0 0 10px rgba(24, 26, 40, 0.8); }
+.ec-pe { font-size: 0.26em; font-weight: 700; text-shadow: 0 0 10px rgba(24, 26, 40, 0.8); }
+.ec-cor-accent { color: #eeb572; }
+.ec-cor-green { color: #a6da95; }
+.ec-cor-yellow { color: #eed49f; }
+.ec-cor-red { color: #ed8796; }
+.ec-cor-sky { color: #a9b8ef; }
+.ec-cor-text { color: #dfe5fa; }
 
-/* ---- Terceira coluna e cartoes ---- */
-.ec-col { min-width: 290px; padding: 6px 6px 6px 14px; spacing: 8px; border-left: 1px solid rgba(73, 77, 100, 0.8); margin-left: 8px; color: #cad3f5; }
-.ec-row { spacing: 8px; }
-.ec-col-gap { spacing: 6px; }
-/* Blocos de vidro: fundo translucido, contorno fino e raio 16 */
-.ec-card { background-color: rgba(54, 58, 79, 0.5); border: 1px solid rgba(202, 211, 245, 0.10); border-radius: 16px; padding: 12px; spacing: 8px; }
-.ec-time-tile { background-color: #8aadf4; border-radius: 16px; padding: 12px; spacing: 4px; color: #181926; }
-.ec-time-tile .ec-clock { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; color: #181926; }
-.ec-time-date { font-size: 13px; font-weight: 700; color: rgba(24, 25, 38, 0.78); }
-.ec-title { font-size: 11px; font-weight: 700; letter-spacing: 0.66px; color: #a5adcb; }
-.ec-dim { color: #a5adcb; }
-.ec-small { font-size: 12px; }
-.ec-head { padding: 2px 2px 0 2px; }
-.ec-clock { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; font-feature-settings: "tnum"; }
-
-/* ---- Botoes e chips ---- */
-.ec-btn { background-color: #363a4f; color: #cad3f5; border-radius: 12px; height: 36px; padding: 0 12px; font-size: 13px; font-weight: 700; text-align: center; }
-.ec-btn:hover, .ec-btn:focus { background-color: rgba(138, 173, 244, 0.16); }
-.ec-btn-primary { background-color: #8aadf4; color: #181926; }
-.ec-btn-primary:hover, .ec-btn-primary:focus { background-color: #8aadf4; }
-.ec-chip-row { spacing: 4px; }
-.ec-chip { background-color: #363a4f; color: #cad3f5; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 700; }
-.ec-chip:hover, .ec-chip:focus { background-color: rgba(138, 173, 244, 0.16); }
-.ec-chip:checked { background-color: #8aadf4; color: #181926; }
-
-/* ---- Timer e cronometro ---- */
-.ec-timer-body { spacing: 12px; }
-.ec-ring-ok { color: #a6da95; }
-.ec-ring-warn { color: #eed49f; }
-.ec-ring-crit { color: #ed8796; }
-.ec-ring-idle { color: #a5adcb; }
-.ec-ring-text { font-size: 13px; font-weight: 800; font-feature-settings: "tnum"; }
-.ec-sw-time { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; font-feature-settings: "tnum"; padding: 2px 0 4px 0; }
-
-/* ---- Acoes ---- */
-.ec-act { background-color: #363a4f; color: #cad3f5; border-radius: 12px; height: 36px; padding: 0 12px; font-size: 12px; font-weight: 700; }
-.ec-act:hover, .ec-act:focus { background-color: rgba(138, 173, 244, 0.16); }
-.ec-act-box { spacing: 8px; }
-.ec-act-ic { color: #8aadf4; }
-.ec-act-chev { color: #8087a2; }
-.ec-sub { padding: 4px; background-color: rgba(36, 39, 58, 0.7); border-radius: 12px; }
-.ec-sub-scroll { max-height: 190px; margin-top: 4px; }
-.ec-sub-item { border-radius: 8px; padding: 5px 8px; font-size: 12px; color: #cad3f5; }
-.ec-sub-item:hover, .ec-sub-item:focus { background-color: rgba(138, 173, 244, 0.16); }
-.ec-sub-item:checked { background-color: rgba(138, 173, 244, 0.22); color: #8aadf4; }
-
-/* ---- Clima ---- */
-.ec-weather { padding: 12px; spacing: 8px; background-color: rgba(54, 58, 79, 0.5); }
-.ec-curve { margin-top: 4px; color: #8aadf4; }
-.ec-weather-now { spacing: 12px; }
-.ec-weather-temp { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; font-feature-settings: "tnum"; }
-.ec-weather-icon { color: #cad3f5; }
-.ec-weather-minmax { spacing: 2px; }
-.ec-hours { spacing: 4px; padding-top: 2px; }
-.ec-hour { spacing: 2px; }
-.ec-hour-temp { font-size: 12px; font-weight: 700; font-feature-settings: "tnum"; }
-.ec-chips { spacing: 6px; }
-.ec-chip-box { background-color: rgba(24, 25, 38, 0.55); border-radius: 12px; padding: 6px 8px; }
-.ec-chip-value { font-size: 13px; font-weight: 700; }
-
-/* ---- Pilulas na barra ---- */
-.ec-bar { spacing: 6px; }
-.ec-bar-plain { font-weight: bold; }
-.ec-compact-time { font-size: 15px; font-weight: 800; font-feature-settings: "tnum"; min-width: 70px; }
-.ec-head-compact .ec-clock { font-size: 15px; }
-.ec-weather-body { spacing: 8px; }
-.ec-pill { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 8px; margin: 0 2px; font-feature-settings: "tnum"; }
-.ec-pill-wx { spacing: 4px; }
-.ec-pill-ok { background-color: rgba(166, 218, 149, 0.16); color: #a6da95; }
-.ec-pill-warn { background-color: rgba(238, 212, 159, 0.16); color: #eed49f; }
-.ec-pill-crit { background-color: rgba(237, 135, 150, 0.16); color: #ed8796; }
-.ec-pill-blue { background-color: rgba(138, 173, 244, 0.16); color: #8aadf4; }
-.ec-pill-neutral { background-color: #363a4f; color: #cad3f5; }
-
-/* Painel lateral (padrao Eltob da barra): blocos empilhados, centrados, um item por linha. O seletor longo vence o
-   `padding: 0` que o Dash to Panel aplica a tudo dentro do relogio vertical. */
-.ec-bar.ec-vertical { spacing: 4px; text-align: center; }
-.panel-button.clock-display .ec-bar.ec-vertical .ec-pill { padding: 0; margin: 0; border-radius: 12px; }
-.panel-button.clock-display .ec-bar.ec-vertical .ec-pill-wx { spacing: 4px; background-color: transparent !important; border: 0 !important; box-shadow: none !important; }
-.panel-button.clock-display .ec-ring-clock { spacing: 0; }
-.panel-button.clock-display .ec-v-hour, .panel-button.clock-display .ec-v-min { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; font-feature-settings: "tnum"; color: #cad3f5; padding: 0; margin: 0; }
-.panel-button.clock-display .ec-v-min { color: #8aadf4; }
-.panel-button.clock-display .ec-v-cap { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.4px; color: #a5adcb; padding: 0; margin: 0; }
-.panel-button.clock-display .ec-v-val { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; font-feature-settings: "tnum"; color: #cad3f5; padding: 0; margin: 0; }
-.panel-button.clock-display .ec-v-icon { icon-size: 18px; color: #cad3f5; padding: 0; margin: 0; }
-.panel-button.clock-display .ec-v-sep { width: 32px; height: 1px; background-color: rgba(202, 211, 245, 0.12); margin: 4px 0; padding: 0; }
-
-/* ---- Estilo: Claro (so os nossos cartoes) ---- */
-.ec-style-light { color: #2e3436; border-left-color: rgba(0, 0, 0, 0.12); }
-.ec-style-light .ec-card { background-color: rgba(0, 0, 0, 0.06); border-color: rgba(0, 0, 0, 0.08); }
-.ec-style-light .ec-title { color: #4c4f69; }
-.ec-style-light .ec-dim { color: #5c5f77; }
-.ec-style-light .ec-btn, .ec-style-light .ec-chip, .ec-style-light .ec-act { background-color: rgba(0, 0, 0, 0.09); color: #2e3436; }
-.ec-style-light .ec-btn:hover, .ec-style-light .ec-chip:hover, .ec-style-light .ec-act:hover { background-color: rgba(0, 0, 0, 0.16); }
-.ec-style-light .ec-btn-primary, .ec-style-light .ec-chip:checked { background-color: #1e66f5; color: #ffffff; }
-.ec-style-light .ec-chip-box, .ec-style-light .ec-sub { background-color: rgba(0, 0, 0, 0.05); }
-.ec-style-light .ec-weather-icon, .ec-style-light .ec-act-ic { color: #1e66f5; }
-
-/* ---- Estilo: Escuro (neutro) ---- */
-.ec-style-dark { color: #ffffff; border-left-color: rgba(255, 255, 255, 0.1); }
-.ec-style-dark .ec-card { background-color: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.08); }
-.ec-style-dark .ec-title { color: #c0bfbc; }
-.ec-style-dark .ec-dim { color: #b8b8b8; }
-.ec-style-dark .ec-btn, .ec-style-dark .ec-chip, .ec-style-dark .ec-act { background-color: rgba(255, 255, 255, 0.1); color: #ffffff; }
-.ec-style-dark .ec-btn:hover, .ec-style-dark .ec-chip:hover, .ec-style-dark .ec-act:hover { background-color: rgba(255, 255, 255, 0.18); }
-.ec-style-dark .ec-chip-box, .ec-style-dark .ec-sub { background-color: rgba(0, 0, 0, 0.25); }
-
-/* ---- Widgets da area de trabalho (estilos do desenho do Codex + ASCII) ---- */
-.ec-desktop-widget { background-color: rgba(0, 0, 0, 0.01); color: #cad3f5; spacing: 2px; padding: 1px; }
-.ec-desktop-time { color: currentColor; font-size: 1em; font-weight: 800; font-feature-settings: "tnum"; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); }
-.ec-desktop-date { color: #cad3f5; font-size: 0.34em; font-weight: 500; }
-.ec-desktop-glass { background-color: rgba(30, 32, 48, 0.82); border: 1px solid #494d64; border-radius: 16px; padding: 12px 16px; }
-.ec-desktop-glass .ec-desktop-date { margin-top: 3px; }
-.ec-desktop-editorial { spacing: 12px; }
-.ec-desktop-mark { width: 4px; height: 1.35em; margin-top: 2px; border-radius: 8px; }
-.ec-desktop-editorial .ec-desktop-date { margin-top: 2px; }
-.ec-desktop-sketch { border: 3px solid #8aadf4; border-radius: 999px; padding: 7px 17px; }
-.ec-desktop-sketch .ec-desktop-date { margin-top: 1px; }
-.ec-desktop-stack .ec-desktop-time { font-size: 1.12em; }
-.ec-desktop-stack .ec-desktop-date { font-size: 0.4em; }
-.ec-desktop-ascii { spacing: 6px; }
-.ec-desktop-ascii .ec-desktop-time { font-family: monospace; font-size: 0.24em; font-weight: 400; text-shadow: 0 0 10px rgba(0, 0, 0, 0.6); }
-.ec-desktop-ascii .ec-desktop-date { font-family: monospace; font-size: 0.26em; font-weight: 700; color: currentColor; }
-.ec-desktop-dragging { opacity: 0.82; }
-
-.ec-accent-blue { color: #8aadf4; }
-.ec-accent-lavender { color: #b7bdf8; }
-.ec-accent-green { color: #a6da95; }
-.ec-accent-yellow { color: #eed49f; }
-.ec-accent-red { color: #ed8796; }
-.ec-accent-peach { color: #f5a97f; }
-.ec-accent-pink { color: #f5bde6; }
-.ec-accent-mauve { color: #c6a0f6; }
-.ec-accent-teal { color: #8bd5ca; }
-.ec-accent-sky { color: #91d7e3; }
-.ec-accent-sapphire { color: #7dc4e4; }
-.ec-accent-rosewater { color: #f4dbd6; }
-
-/* St nao entende currentColor em borda/fundo: a cor do contorno e da barra sai de cada destaque. */
-.ec-desktop-sketch.ec-accent-blue { border-color: #8aadf4; }
-.ec-desktop-editorial.ec-accent-blue .ec-desktop-mark { background-color: #8aadf4; }
-.ec-desktop-sketch.ec-accent-lavender { border-color: #b7bdf8; }
-.ec-desktop-editorial.ec-accent-lavender .ec-desktop-mark { background-color: #b7bdf8; }
-.ec-desktop-sketch.ec-accent-green { border-color: #a6da95; }
-.ec-desktop-editorial.ec-accent-green .ec-desktop-mark { background-color: #a6da95; }
-.ec-desktop-sketch.ec-accent-yellow { border-color: #eed49f; }
-.ec-desktop-editorial.ec-accent-yellow .ec-desktop-mark { background-color: #eed49f; }
-.ec-desktop-sketch.ec-accent-red { border-color: #ed8796; }
-.ec-desktop-editorial.ec-accent-red .ec-desktop-mark { background-color: #ed8796; }
-.ec-desktop-sketch.ec-accent-peach { border-color: #f5a97f; }
-.ec-desktop-editorial.ec-accent-peach .ec-desktop-mark { background-color: #f5a97f; }
-.ec-desktop-sketch.ec-accent-pink { border-color: #f5bde6; }
-.ec-desktop-editorial.ec-accent-pink .ec-desktop-mark { background-color: #f5bde6; }
-.ec-desktop-sketch.ec-accent-mauve { border-color: #c6a0f6; }
-.ec-desktop-editorial.ec-accent-mauve .ec-desktop-mark { background-color: #c6a0f6; }
-.ec-desktop-sketch.ec-accent-teal { border-color: #8bd5ca; }
-.ec-desktop-editorial.ec-accent-teal .ec-desktop-mark { background-color: #8bd5ca; }
-.ec-desktop-sketch.ec-accent-sky { border-color: #91d7e3; }
-.ec-desktop-editorial.ec-accent-sky .ec-desktop-mark { background-color: #91d7e3; }
-.ec-desktop-sketch.ec-accent-sapphire { border-color: #7dc4e4; }
-.ec-desktop-editorial.ec-accent-sapphire .ec-desktop-mark { background-color: #7dc4e4; }
-.ec-desktop-sketch.ec-accent-rosewater { border-color: #f4dbd6; }
-.ec-desktop-editorial.ec-accent-rosewater .ec-desktop-mark { background-color: #f4dbd6; }
-
-/* Calendario nativo do popup: o dia de hoje usa o azul da paleta, nao o azul padrao do tema */
-.calendar-today, .calendar-today:selected { background-color: #8aadf4; color: #181926; font-weight: 700; }
-.calendar-today:hover, .calendar-today:focus { background-color: #8aadf4; color: #181926; }
-
-
-/* ==== tema Moldura ==== */
-.tema-moldura-eltob-clock .ec-col { min-width: 290px; padding: 6px 6px 6px 14px; spacing: 8px; border-left: 1px solid rgba(58, 64, 96, 0.8); margin-left: 8px; color: #dfe5fa; }
-.tema-moldura-eltob-clock .ec-row { spacing: 8px; }
-.tema-moldura-eltob-clock .ec-col-gap { spacing: 6px; }
-.tema-moldura-eltob-clock .ec-card { background-color: rgba(43, 47, 71, 0.5); border: 1px solid rgba(223, 229, 250, 0.10); border-radius: 16px; padding: 12px; spacing: 8px; }
-.tema-moldura-eltob-clock .ec-time-tile { background-color: #eeb572; border-radius: 16px; padding: 12px; spacing: 4px; color: #181a28; }
-.tema-moldura-eltob-clock .ec-time-tile .ec-clock { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; color: #181a28; }
-.tema-moldura-eltob-clock .ec-time-date { font-size: 13px; font-weight: 700; color: rgba(24, 26, 40, 0.78); }
-.tema-moldura-eltob-clock .ec-title { font-size: 11px; font-weight: 700; letter-spacing: 0.66px; color: #aeb7d6; }
-.tema-moldura-eltob-clock .ec-dim { color: #aeb7d6; }
-.tema-moldura-eltob-clock .ec-small { font-size: 12px; }
-.tema-moldura-eltob-clock .ec-head { padding: 2px 2px 0 2px; }
-.tema-moldura-eltob-clock .ec-clock { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; font-feature-settings: "tnum"; }
-.tema-moldura-eltob-clock .ec-btn { background-color: #2b2f47; color: #dfe5fa; border-radius: 12px; height: 36px; padding: 0 12px; font-size: 13px; font-weight: 700; text-align: center; }
-.tema-moldura-eltob-clock .ec-btn:hover, .tema-moldura-eltob-clock .ec-btn:focus { background-color: rgba(238, 181, 114, 0.16); }
-.tema-moldura-eltob-clock .ec-btn-primary { background-color: #eeb572; color: #181a28; }
-.tema-moldura-eltob-clock .ec-btn-primary:hover, .tema-moldura-eltob-clock .ec-btn-primary:focus { background-color: #eeb572; }
-.tema-moldura-eltob-clock .ec-chip-row { spacing: 4px; }
-.tema-moldura-eltob-clock .ec-chip { background-color: #2b2f47; color: #dfe5fa; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 700; }
-.tema-moldura-eltob-clock .ec-chip:hover, .tema-moldura-eltob-clock .ec-chip:focus { background-color: rgba(238, 181, 114, 0.16); }
-.tema-moldura-eltob-clock .ec-chip:checked { background-color: #eeb572; color: #181a28; }
-.tema-moldura-eltob-clock .ec-timer-body { spacing: 12px; }
-.tema-moldura-eltob-clock .ec-ring-ok { color: #a6da95; }
-.tema-moldura-eltob-clock .ec-ring-warn { color: #eed49f; }
-.tema-moldura-eltob-clock .ec-ring-crit { color: #ed8796; }
-.tema-moldura-eltob-clock .ec-ring-idle { color: #aeb7d6; }
-.tema-moldura-eltob-clock .ec-ring-text { font-size: 13px; font-weight: 800; font-feature-settings: "tnum"; }
-.tema-moldura-eltob-clock .ec-sw-time { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; font-feature-settings: "tnum"; padding: 2px 0 4px 0; }
-.tema-moldura-eltob-clock .ec-act { background-color: #2b2f47; color: #dfe5fa; border-radius: 12px; height: 36px; padding: 0 12px; font-size: 12px; font-weight: 700; }
-.tema-moldura-eltob-clock .ec-act:hover, .tema-moldura-eltob-clock .ec-act:focus { background-color: rgba(238, 181, 114, 0.16); }
-.tema-moldura-eltob-clock .ec-act-box { spacing: 8px; }
-.tema-moldura-eltob-clock .ec-act-ic { color: #eeb572; }
-.tema-moldura-eltob-clock .ec-act-chev { color: #8b94b8; }
-.tema-moldura-eltob-clock .ec-sub { padding: 4px; background-color: rgba(30, 32, 48, 0.7); border-radius: 12px; }
-.tema-moldura-eltob-clock .ec-sub-scroll { max-height: 190px; margin-top: 4px; }
-.tema-moldura-eltob-clock .ec-sub-item { border-radius: 8px; padding: 5px 8px; font-size: 12px; color: #dfe5fa; }
-.tema-moldura-eltob-clock .ec-sub-item:hover, .tema-moldura-eltob-clock .ec-sub-item:focus { background-color: rgba(238, 181, 114, 0.16); }
-.tema-moldura-eltob-clock .ec-sub-item:checked { background-color: rgba(238, 181, 114, 0.22); color: #eeb572; }
-.tema-moldura-eltob-clock .ec-weather { padding: 12px; spacing: 8px; background-color: rgba(43, 47, 71, 0.5); }
-.tema-moldura-eltob-clock .ec-curve { margin-top: 4px; color: #eeb572; }
-.tema-moldura-eltob-clock .ec-weather-now { spacing: 12px; }
-.tema-moldura-eltob-clock .ec-weather-temp { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; font-feature-settings: "tnum"; }
-.tema-moldura-eltob-clock .ec-weather-icon { color: #dfe5fa; }
-.tema-moldura-eltob-clock .ec-weather-minmax { spacing: 2px; }
-.tema-moldura-eltob-clock .ec-hours { spacing: 4px; padding-top: 2px; }
-.tema-moldura-eltob-clock .ec-hour { spacing: 2px; }
-.tema-moldura-eltob-clock .ec-hour-temp { font-size: 12px; font-weight: 700; font-feature-settings: "tnum"; }
-.tema-moldura-eltob-clock .ec-chips { spacing: 6px; }
-.tema-moldura-eltob-clock .ec-chip-box { background-color: rgba(24, 26, 40, 0.55); border-radius: 12px; padding: 6px 8px; }
-.tema-moldura-eltob-clock .ec-chip-value { font-size: 13px; font-weight: 700; }
-.tema-moldura-eltob-clock .ec-bar { spacing: 6px; }
-.tema-moldura-eltob-clock .ec-bar-plain { font-weight: bold; }
-.tema-moldura-eltob-clock .ec-compact-time { font-size: 15px; font-weight: 800; font-feature-settings: "tnum"; min-width: 70px; }
-.tema-moldura-eltob-clock .ec-head-compact .ec-clock { font-size: 15px; }
-.tema-moldura-eltob-clock .ec-weather-body { spacing: 8px; }
-.tema-moldura-eltob-clock .ec-pill { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 8px; margin: 0 2px; font-feature-settings: "tnum"; }
-.tema-moldura-eltob-clock .ec-pill-wx { spacing: 4px; }
-.tema-moldura-eltob-clock .ec-pill-ok { background-color: rgba(166, 218, 149, 0.16); color: #a6da95; }
-.tema-moldura-eltob-clock .ec-pill-warn { background-color: rgba(238, 212, 159, 0.16); color: #eed49f; }
-.tema-moldura-eltob-clock .ec-pill-crit { background-color: rgba(237, 135, 150, 0.16); color: #ed8796; }
-.tema-moldura-eltob-clock .ec-pill-blue { background-color: rgba(238, 181, 114, 0.16); color: #eeb572; }
-.tema-moldura-eltob-clock .ec-pill-neutral { background-color: #2b2f47; color: #dfe5fa; }
-.tema-moldura-eltob-clock .ec-bar.ec-vertical { spacing: 4px; text-align: center; }
-.tema-moldura-eltob-clock .panel-button.clock-display .ec-bar.ec-vertical .ec-pill { padding: 0; margin: 0; border-radius: 12px; }
-.tema-moldura-eltob-clock .panel-button.clock-display .ec-bar.ec-vertical .ec-pill-wx { spacing: 4px; background-color: transparent !important; border: 0 !important; box-shadow: none !important; }
-.tema-moldura-eltob-clock .panel-button.clock-display .ec-ring-clock { spacing: 0; }
-.tema-moldura-eltob-clock .panel-button.clock-display .ec-v-hour, .tema-moldura-eltob-clock .panel-button.clock-display .ec-v-min { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; font-feature-settings: "tnum"; color: #dfe5fa; padding: 0; margin: 0; }
-.tema-moldura-eltob-clock .panel-button.clock-display .ec-v-min { color: #eeb572; }
-.tema-moldura-eltob-clock .panel-button.clock-display .ec-v-cap { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.4px; color: #aeb7d6; padding: 0; margin: 0; }
-.tema-moldura-eltob-clock .panel-button.clock-display .ec-v-val { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; font-feature-settings: "tnum"; color: #dfe5fa; padding: 0; margin: 0; }
-.tema-moldura-eltob-clock .panel-button.clock-display .ec-v-icon { icon-size: 18px; color: #dfe5fa; padding: 0; margin: 0; }
-.tema-moldura-eltob-clock .panel-button.clock-display .ec-v-sep { width: 32px; height: 1px; background-color: rgba(223, 229, 250, 0.12); margin: 4px 0; padding: 0; }
-.tema-moldura-eltob-clock .ec-style-light { color: #2e3436; border-left-color: rgba(0, 0, 0, 0.12); }
-.tema-moldura-eltob-clock .ec-style-light .ec-card { background-color: rgba(0, 0, 0, 0.06); border-color: rgba(0, 0, 0, 0.08); }
-.tema-moldura-eltob-clock .ec-style-light .ec-title { color: #4c4f69; }
-.tema-moldura-eltob-clock .ec-style-light .ec-dim { color: #5c5f77; }
-.tema-moldura-eltob-clock .ec-style-light .ec-btn, .tema-moldura-eltob-clock .ec-style-light .ec-chip, .tema-moldura-eltob-clock .ec-style-light .ec-act { background-color: rgba(0, 0, 0, 0.09); color: #2e3436; }
-.tema-moldura-eltob-clock .ec-style-light .ec-btn:hover, .tema-moldura-eltob-clock .ec-style-light .ec-chip:hover, .tema-moldura-eltob-clock .ec-style-light .ec-act:hover { background-color: rgba(0, 0, 0, 0.16); }
-.tema-moldura-eltob-clock .ec-style-light .ec-btn-primary, .tema-moldura-eltob-clock .ec-style-light .ec-chip:checked { background-color: #1e66f5; color: #ffffff; }
-.tema-moldura-eltob-clock .ec-style-light .ec-chip-box, .tema-moldura-eltob-clock .ec-style-light .ec-sub { background-color: rgba(0, 0, 0, 0.05); }
-.tema-moldura-eltob-clock .ec-style-light .ec-weather-icon, .tema-moldura-eltob-clock .ec-style-light .ec-act-ic { color: #1e66f5; }
-.tema-moldura-eltob-clock .ec-style-dark { color: #ffffff; border-left-color: rgba(255, 255, 255, 0.1); }
-.tema-moldura-eltob-clock .ec-style-dark .ec-card { background-color: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.08); }
-.tema-moldura-eltob-clock .ec-style-dark .ec-title { color: #c0bfbc; }
-.tema-moldura-eltob-clock .ec-style-dark .ec-dim { color: #b8b8b8; }
-.tema-moldura-eltob-clock .ec-style-dark .ec-btn, .tema-moldura-eltob-clock .ec-style-dark .ec-chip, .tema-moldura-eltob-clock .ec-style-dark .ec-act { background-color: rgba(255, 255, 255, 0.1); color: #ffffff; }
-.tema-moldura-eltob-clock .ec-style-dark .ec-btn:hover, .tema-moldura-eltob-clock .ec-style-dark .ec-chip:hover, .tema-moldura-eltob-clock .ec-style-dark .ec-act:hover { background-color: rgba(255, 255, 255, 0.18); }
-.tema-moldura-eltob-clock .ec-style-dark .ec-chip-box, .tema-moldura-eltob-clock .ec-style-dark .ec-sub { background-color: rgba(0, 0, 0, 0.25); }
-.tema-moldura-eltob-clock .ec-desktop-widget { background-color: rgba(0, 0, 0, 0.01); color: #dfe5fa; spacing: 2px; padding: 1px; }
-.tema-moldura-eltob-clock .ec-desktop-time { color: currentColor; font-size: 1em; font-weight: 800; font-feature-settings: "tnum"; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); }
-.tema-moldura-eltob-clock .ec-desktop-date { color: #dfe5fa; font-size: 0.34em; font-weight: 500; }
-.tema-moldura-eltob-clock .ec-desktop-glass { background-color: rgba(30, 32, 48, 0.82); border: 1px solid #3a4060; border-radius: 16px; padding: 12px 16px; }
-.tema-moldura-eltob-clock .ec-desktop-glass .ec-desktop-date { margin-top: 3px; }
-.tema-moldura-eltob-clock .ec-desktop-editorial { spacing: 12px; }
-.tema-moldura-eltob-clock .ec-desktop-mark { width: 4px; height: 1.35em; margin-top: 2px; border-radius: 8px; }
-.tema-moldura-eltob-clock .ec-desktop-editorial .ec-desktop-date { margin-top: 2px; }
-.tema-moldura-eltob-clock .ec-desktop-sketch { border: 3px solid #eeb572; border-radius: 999px; padding: 7px 17px; }
-.tema-moldura-eltob-clock .ec-desktop-sketch .ec-desktop-date { margin-top: 1px; }
-.tema-moldura-eltob-clock .ec-desktop-stack .ec-desktop-time { font-size: 1.12em; }
-.tema-moldura-eltob-clock .ec-desktop-stack .ec-desktop-date { font-size: 0.4em; }
-.tema-moldura-eltob-clock .ec-desktop-ascii { spacing: 6px; }
-.tema-moldura-eltob-clock .ec-desktop-ascii .ec-desktop-time { font-family: monospace; font-size: 0.24em; font-weight: 400; text-shadow: 0 0 10px rgba(0, 0, 0, 0.6); }
-.tema-moldura-eltob-clock .ec-desktop-ascii .ec-desktop-date { font-family: monospace; font-size: 0.26em; font-weight: 700; color: currentColor; }
-.tema-moldura-eltob-clock .ec-desktop-dragging { opacity: 0.82; }
-.tema-moldura-eltob-clock .ec-accent-blue { color: #eeb572; }
-.tema-moldura-eltob-clock .ec-accent-lavender { color: #dfe5fa; }
-.tema-moldura-eltob-clock .ec-accent-green { color: #a6da95; }
-.tema-moldura-eltob-clock .ec-accent-yellow { color: #eed49f; }
-.tema-moldura-eltob-clock .ec-accent-red { color: #ed8796; }
-.tema-moldura-eltob-clock .ec-accent-peach { color: #f5a97f; }
-.tema-moldura-eltob-clock .ec-accent-pink { color: #f5bde6; }
-.tema-moldura-eltob-clock .ec-accent-mauve { color: #c6a0f6; }
-.tema-moldura-eltob-clock .ec-accent-teal { color: #8bd5ca; }
-.tema-moldura-eltob-clock .ec-accent-sky { color: #a9b8ef; }
-.tema-moldura-eltob-clock .ec-accent-sapphire { color: #7dc4e4; }
-.tema-moldura-eltob-clock .ec-accent-rosewater { color: #f4dbd6; }
-.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-blue { border-color: #eeb572; }
-.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-blue .ec-desktop-mark { background-color: #eeb572; }
-.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-lavender { border-color: #dfe5fa; }
-.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-lavender .ec-desktop-mark { background-color: #dfe5fa; }
-.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-green { border-color: #a6da95; }
-.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-green .ec-desktop-mark { background-color: #a6da95; }
-.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-yellow { border-color: #eed49f; }
-.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-yellow .ec-desktop-mark { background-color: #eed49f; }
-.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-red { border-color: #ed8796; }
-.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-red .ec-desktop-mark { background-color: #ed8796; }
-.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-peach { border-color: #f5a97f; }
-.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-peach .ec-desktop-mark { background-color: #f5a97f; }
-.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-pink { border-color: #f5bde6; }
-.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-pink .ec-desktop-mark { background-color: #f5bde6; }
-.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-mauve { border-color: #c6a0f6; }
-.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-mauve .ec-desktop-mark { background-color: #c6a0f6; }
-.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-teal { border-color: #8bd5ca; }
-.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-teal .ec-desktop-mark { background-color: #8bd5ca; }
-.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-sky { border-color: #a9b8ef; }
-.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-sky .ec-desktop-mark { background-color: #a9b8ef; }
-.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-sapphire { border-color: #7dc4e4; }
-.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-sapphire .ec-desktop-mark { background-color: #7dc4e4; }
-.tema-moldura-eltob-clock .ec-desktop-sketch.ec-accent-rosewater { border-color: #f4dbd6; }
-.tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-rosewater .ec-desktop-mark { background-color: #f4dbd6; }
-.tema-moldura-eltob-clock .calendar-today, .tema-moldura-eltob-clock .calendar-today:selected { background-color: #eeb572; color: #181a28; font-weight: 700; }
-.tema-moldura-eltob-clock .calendar-today:hover, .tema-moldura-eltob-clock .calendar-today:focus { background-color: #eeb572; color: #181a28; }
-.tema-moldura-eltob-clock .ec-title { font-size: 13px; letter-spacing: 0; }
-.tema-moldura-eltob-clock .ec-card { background-color: rgba(202, 211, 245, 0.07); border: 1px solid transparent; border-radius: 18px; }
-.tema-moldura-eltob-clock .ec-sub, .tema-moldura-eltob-clock .ec-chip-box { background-color: rgba(202, 211, 245, 0.07); border-radius: 14px; }
-.tema-moldura-eltob-clock .ec-chip:checked { background-color: #eeb572; color: #1d1406; border-color: transparent; }
-.tema-moldura-eltob-clock .ec-chip:checked:focus { background-color: #eeb572; box-shadow: inset 0 0 0 2px #1d1406; }
-.tema-moldura-eltob-clock .ec-btn, .tema-moldura-eltob-clock .ec-act { background-color: rgba(202, 211, 245, 0.09); border-radius: 14px; }
-.tema-moldura-eltob-clock .ec-btn:hover, .tema-moldura-eltob-clock .ec-act:hover { background-color: rgba(202, 211, 245, 0.17); }
-.tema-moldura-eltob-clock .ec-btn:focus, .tema-moldura-eltob-clock .ec-act:focus { box-shadow: inset 0 0 0 2px #eeb572; }
-.tema-moldura-eltob-clock .ec-btn-primary { background-color: #eeb572; color: #1d1406; }
-.tema-moldura-eltob-clock .ec-btn-primary:hover { background-color: #c99a66; }
-.tema-moldura-eltob-clock .ec-btn-primary:focus { background-color: #c99a66; box-shadow: inset 0 0 0 2px #1d1406; }
-.tema-moldura-eltob-clock .ec-sub-item { border-radius: 14px; }
-.tema-moldura-eltob-clock .ec-sub-item:hover { background-color: rgba(202, 211, 245, 0.12); }
-.tema-moldura-eltob-clock .ec-sub-item:focus { background-color: rgba(202, 211, 245, 0.12); box-shadow: inset 0 0 0 2px #eeb572; }
-.tema-moldura-eltob-clock .ec-chip { background-color: rgba(202, 211, 245, 0.09); }
-.tema-moldura-eltob-clock .ec-chip:hover, .tema-moldura-eltob-clock .ec-chip:focus { background-color: rgba(202, 211, 245, 0.17); }
-.tema-moldura-eltob-clock .ec-chip:checked:hover, .tema-moldura-eltob-clock .ec-chip:checked:focus { background-color: #c99a66; }
-.tema-moldura-eltob-clock .ec-time-tile { border-radius: 18px; background-color: #eeb572; color: #1d1406; }
-.tema-moldura-eltob-clock .ec-sub-item:checked { background-color: rgba(238, 181, 114, 0.18); color: #eeb572; }
-.tema-moldura-eltob-clock .ec-act-ic { color: #eeb572; }
+/* @pecas */
+.em-de-eltob-clock.em-ilha-junta, .em-de-eltob-clock .em-ilha-junta { spacing: 0; }
+.em-de-eltob-clock .em-num { font-family: "JetBrains Mono", monospace; font-size: 15px; font-weight: 700; color: #dfe5fa; }
+.em-de-eltob-clock .em-rotulo { font-family: "JetBrains Mono", monospace; font-size: 12px; color: #aeb7d6; }
+.em-de-eltob-clock .em-hora { font-family: "JetBrains Mono", monospace; font-size: 25px; font-weight: 700; color: #dfe5fa; }
+.em-de-eltob-clock.em-ilha-miolo .em-ocre, .em-de-eltob-clock .em-ilha-miolo .em-ocre { color: #eeb572; }
+.em-de-eltob-clock .em-fio { width: 32px; height: 1px; background-color: rgba(202, 211, 245, 0.18); margin: 2px 0; }
+.em-de-eltob-clock .em-parar { border-radius: 14px; background-color: #ed8796; color: #181a28; font-size: 16px; font-weight: 700; padding: 10px; margin-bottom: 12px; }
+.em-de-eltob-clock .em-parar:hover, .em-de-eltob-clock .em-parar:focus { background-color: #f5a97f; }
+.em-de-eltob-clock .em-ponto-ilha { width: 7px; height: 7px; border-radius: 4px; }
+.em-de-eltob-clock.em-painel, .em-de-eltob-clock .em-painel { background-color: #1e2030; color: #dfe5fa; font-family: Cantarell, sans-serif; font-size: 17px; }
+.em-de-eltob-clock .em-borda { border: 1px solid #4a5173; }
+.em-de-eltob-clock .em-corpo { padding: 18px 24px 24px 24px; }
+.em-de-eltob-clock .em-topo { spacing: 8px; margin-bottom: 12px; min-height: 26px; }
+.em-de-eltob-clock .em-titulo { font-size: 18px; font-weight: 700; }
+.em-de-eltob-clock .em-dica { font-size: 15px; color: #aeb7d6; }
+.em-de-eltob-clock .em-tudo { border: 1px solid #4a5173; border-radius: 11px; padding: 4px 16px; min-height: 28px; font-size: 16px; color: #dfe5fa; }
+.em-de-eltob-clock .em-tudo:hover, .em-de-eltob-clock .em-tudo:active { background-color: rgba(202, 211, 245, 0.10); }
+.em-de-eltob-clock .em-subtitulo { font-size: 16px; color: #aeb7d6; margin: 18px 0 8px 0; }
+.em-de-eltob-clock .em-nota { font-size: 16px; color: #aeb7d6; margin-top: 12px; }
+.em-de-eltob-clock .em-vazio { font-size: 16px; color: #aeb7d6; }
+.em-de-eltob-clock .em-erro { font-size: 15px; color: #ed8796; margin-bottom: 12px; }
+.em-de-eltob-clock .em-forte { font-weight: 700; }
+.em-de-eltob-clock .em-duas { spacing: 32px; }
+.em-de-eltob-clock .em-medida { spacing: 0; }
+.em-de-eltob-clock .em-medida-nome { font-size: 15px; color: #aeb7d6; }
+.em-de-eltob-clock .em-medida-valor { font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700; padding: 2px 0; }
+.em-de-eltob-clock .em-trilho { height: 5px; border-radius: 3px; background-color: rgba(202, 211, 245, 0.14); margin-top: 4px; }
+.em-de-eltob-clock .em-cheio { height: 5px; border-radius: 3px; background-color: #a6da95; }
+.em-de-eltob-clock .em-cheio.em-ouro { background-color: #eed49f; }
+.em-de-eltob-clock .em-cheio.em-ocre { background-color: #eeb572; }
+.em-de-eltob-clock .em-cheio.em-brasa { background-color: #ed8796; }
+.em-de-eltob-clock .em-grafico { margin-bottom: 0; }
+.em-de-eltob-clock .em-bloco { padding: 12px 14px; border-radius: 18px; background-color: rgba(202, 211, 245, 0.07); }
+.em-de-eltob-clock .em-bloco .em-subtitulo { margin: 0 0 8px 0; }
+.em-de-eltob-clock .em-bloco .em-nota { margin-top: 0; }
+.em-de-eltob-clock .em-bloco .em-seg, .em-de-eltob-clock .em-bloco .em-alt, .em-de-eltob-clock .em-bloco .em-avisos, .em-de-eltob-clock .em-bloco .em-deslize { margin-top: 0; }
+.em-de-eltob-clock .em-pe { font-size: 15px; color: #aeb7d6; margin-top: 6px; }
+.em-de-eltob-clock .em-legenda { spacing: 16px; margin-top: 8px; }
+.em-de-eltob-clock .em-seg { spacing: 4px; padding: 4px; border-radius: 14px; background-color: rgba(202, 211, 245, 0.07); margin-top: 16px; }
+.em-de-eltob-clock .em-sem-margem { margin-top: 0; }
+.em-de-eltob-clock .em-seg-botao { border-radius: 11px; padding: 8px 3px; font-size: 16px; color: #dfe5fa; }
+.em-de-eltob-clock .em-seg-botao:hover { background-color: rgba(202, 211, 245, 0.10); }
+.em-de-eltob-clock .em-seg-botao:active { background-color: rgba(202, 211, 245, 0.18); }
+.em-de-eltob-clock .em-seg-botao:checked { background-color: #eeb572; color: #1d1406; font-weight: 700; }
+.em-de-eltob-clock .em-solo { background-color: rgba(202, 211, 245, 0.10); padding: 8px 18px; margin-top: 12px; }
+.em-de-eltob-clock .em-alt { border-radius: 14px; background-color: rgba(202, 211, 245, 0.09); padding: 11px 14px; color: #dfe5fa; }
+.em-de-eltob-clock .em-alt:hover { background-color: rgba(202, 211, 245, 0.15); }
+.em-de-eltob-clock .em-alt-corpo { spacing: 12px; }
+.em-de-eltob-clock .em-alt-nome { font-size: 17px; font-weight: 700; }
+.em-de-eltob-clock .em-alt-sub { font-size: 15px; color: #aeb7d6; }
+.em-de-eltob-clock .em-alt:checked { background-color: #eeb572; color: #1d1406; }
+.em-de-eltob-clock .em-alt:checked .em-alt-sub { color: #1d1406; }
+.em-de-eltob-clock .em-alt-seta { border-radius: 10px; padding: 6px 8px; min-height: 24px; min-width: 20px; }
+.em-de-eltob-clock .em-alt-seta:hover, .em-de-eltob-clock .em-alt-seta:focus { background-color: rgba(0, 0, 0, 0.16); }
+.em-de-eltob-clock .em-escolha { border-radius: 12px; padding: 8px 10px; color: #dfe5fa; }
+.em-de-eltob-clock .em-escolha:hover { background-color: rgba(202, 211, 245, 0.10); }
+.em-de-eltob-clock .em-escolha-corpo { spacing: 12px; }
+.em-de-eltob-clock .em-escolha-nome { font-size: 16px; font-weight: 700; }
+.em-de-eltob-clock .em-bola { width: 10px; height: 10px; border-radius: 7px; border: 2px solid #7d86ab; }
+.em-de-eltob-clock .em-bola-on { background-color: #a6da95; border-color: #a6da95; }
+.em-de-eltob-clock .em-acoes { spacing: 8px; margin-bottom: 4px; }
+.em-de-eltob-clock .em-acao { border-radius: 14px; background-color: rgba(202, 211, 245, 0.09); padding: 10px 4px; font-size: 15px; color: #dfe5fa; }
+.em-de-eltob-clock .em-acao:hover { background-color: rgba(202, 211, 245, 0.17); }
+.em-de-eltob-clock .em-acao:checked { background-color: rgba(202, 211, 245, 0.24); }
+.em-de-eltob-clock .em-acao-corpo { spacing: 5px; }
+.em-de-eltob-clock .em-tudo:focus, .em-de-eltob-clock .em-seg-botao:focus, .em-de-eltob-clock .em-alt:focus, .em-de-eltob-clock .em-acao:focus, .em-de-eltob-clock .em-escolha:focus { box-shadow: inset 0 0 0 2px #dfe5fa; }
+.em-de-eltob-clock .em-tudo:focus, .em-de-eltob-clock .em-seg-botao:focus, .em-de-eltob-clock .em-escolha:focus { background-color: rgba(202, 211, 245, 0.26); }
+.em-de-eltob-clock .em-seg-botao:checked:focus { background-color: #eeb572; }
+.em-de-eltob-clock .em-deslize { spacing: 14px; margin-top: 14px; }
+.em-de-eltob-clock .em-deslize .slider { height: 24px; min-width: 120px; -barlevel-height: 10px; -barlevel-background-color: rgba(202, 211, 245, 0.15); -barlevel-border-width: 0; -barlevel-active-background-color: #eeb572; -barlevel-active-border-width: 0; -barlevel-overdrive-color: #ed8796; -barlevel-overdrive-border-width: 0; -slider-handle-radius: 9px; -slider-handle-border-width: 0; color: #eeb572; }
+.em-de-eltob-clock .em-deslize.em-deslize-larga { spacing: 8px; margin-top: 8px; }
+.em-de-eltob-clock .em-deslize.em-deslize-larga.em-sem-margem { margin-top: 0; }
+.em-de-eltob-clock .em-deslize-botao { width: 36px; height: 36px; border-radius: 12px; }
+.em-de-eltob-clock .em-deslize-botao:hover, .em-de-eltob-clock .em-deslize-botao:active { background-color: rgba(202, 211, 245, 0.15); }
+.em-de-eltob-clock .em-deslize-botao:focus { background-color: rgba(202, 211, 245, 0.26); box-shadow: inset 0 0 0 2px #dfe5fa; }
+.em-de-eltob-clock .em-opcoes { spacing: 2px; margin-top: 10px; }
+.em-de-eltob-clock .em-ajuste { margin-top: 12px; }
+.em-de-eltob-clock .em-avisos { margin-top: 14px; }
+.em-de-eltob-clock .em-aviso { spacing: 12px; padding: 4px 0; }
+.em-de-eltob-clock .em-ponto { width: 9px; height: 9px; border-radius: 5px; }
+.em-de-eltob-clock .em-lista-linha { spacing: 14px; padding: 7px 0; }
+.em-de-eltob-clock .em-lista-meio { color: #aeb7d6; }
+.em-de-eltob-clock .em-lista-canto { font-size: 15px; color: #aeb7d6; }
+.em-de-eltob-clock .em-campo { border-radius: 12px; background-color: #181a28 !important; padding: 10px 14px; color: #dfe5fa; border-width: 0; }
+.em-de-eltob-clock .em-campo:focus { box-shadow: inset 0 0 0 2px #dfe5fa !important; }
+.em-de-eltob-clock .em-contatos { spacing: 10px; }
+.em-de-eltob-clock .em-semana { margin-bottom: 12px; }
+.em-de-eltob-clock .em-dia { border-radius: 12px; padding: 7px 0; }
+.em-de-eltob-clock .em-dia-on { background-color: #eeb572; color: #1d1406; }
+.em-de-eltob-clock .em-dia-nome { font-family: "JetBrains Mono", monospace; font-size: 14px; }
+.em-de-eltob-clock .em-dia-num { font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 500; }
+.em-de-eltob-clock .em-cron { font-family: "JetBrains Mono", monospace; font-size: 24px; font-weight: 700; }
+.em-de-eltob-clock .em-cal.calendar { margin: 0; padding: 0; border: none !important; background-color: transparent !important; box-shadow: none; }
+.em-de-eltob-clock .em-cal.calendar .calendar-month-header .calendar-month-label { font-family: Cantarell, sans-serif; font-size: 16px; font-weight: 700; width: 9em; padding: 4px 0; color: #dfe5fa !important; }
+.em-de-eltob-clock .em-cal.calendar .calendar-month-header .pager-button { height: 36px; width: 36px; border-radius: 11px; background-color: transparent; }
+.em-de-eltob-clock .em-cal.calendar .calendar-month-header .pager-button:hover { background-color: rgba(202, 211, 245, 0.10); }
+.em-de-eltob-clock .em-cal.calendar .calendar-day { width: 42px; height: 38px; margin: 1px; padding: 0; border-radius: 12px; font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 400; }
+.em-de-eltob-clock .em-cal.calendar .calendar-day:hover { background-color: rgba(202, 211, 245, 0.12); }
+.em-de-eltob-clock .em-cal.calendar .calendar-day-heading { width: 42px; margin: 1px; padding: 3px 0; font-family: "JetBrains Mono", monospace; font-size: 14px; font-weight: 400; letter-spacing: 0; color: #aeb7d6 !important; }
+.em-de-eltob-clock .em-cal.calendar .calendar-day.calendar-today, .em-de-eltob-clock .em-cal.calendar .calendar-day.calendar-today:hover, .em-de-eltob-clock .em-cal.calendar .calendar-day.calendar-today:selected { background-color: #eeb572 !important; color: #1d1406 !important; font-weight: 700; }
+.em-de-eltob-clock .em-msgs { width: 360px; margin: 0; padding: 0; border-width: 0; max-height: 440px; }
+.em-de-eltob-clock .em-msgs.em-msgs-largo { width: 520px; }
+.em-de-eltob-clock .em-msgs.message-list .message, .em-de-eltob-clock .em-msgs.message-list .message:insensitive { background-color: #2b2f47 !important; border: 1px solid #3a4060; border-radius: 16px; box-shadow: none; }
+.em-de-eltob-clock .em-msgs.message-list .message:hover, .em-de-eltob-clock .em-msgs.message-list .message:focus { background-color: #3a4060 !important; }
+.em-de-eltob-clock .em-rlg { background-color: #1e2030; border-radius: 0 0 25px 0; padding: 26px 30px 22px 28px; font-family: Cantarell, sans-serif; font-size: 20px; }
+.em-de-eltob-clock .em-rlg-pe { margin-top: 14px; }
+.em-de-eltob-clock .em-rlg-dia { font-weight: 700; color: #dfe5fa; }
+.em-de-eltob-clock .em-rlg-data { color: #aeb7d6; }
+.em-de-eltob-clock .em-seg-botao.em-principal { background-color: #eeb572; color: #1d1406; font-weight: 700; }
+.em-de-eltob-clock .em-seg-botao.em-principal:hover { background-color: #c99a66; }
+.em-de-eltob-clock .em-seg-botao.em-perigo { background-color: rgba(237, 135, 150, 0.24); }
+.em-de-eltob-clock .em-seg-botao.em-perigo:hover { background-color: rgba(237, 135, 150, 0.38); }
+.em-de-eltob-clock .em-seg-botao:insensitive { color: #6e7699; }
+.em-de-eltob-clock .em-seg-botao.em-principal:focus, .em-de-eltob-clock .em-seg-botao.em-perigo:focus { box-shadow: inset 0 0 0 2px #dfe5fa; }
+.em-de-eltob-clock.em-janela.popup-menu-content, .em-de-eltob-clock .em-janela.popup-menu-content { padding: 0 !important; margin: 0; background-color: #1e2030 !important; border: 1px solid #4a5173; border-radius: 26px; color: #dfe5fa; font-family: Cantarell, sans-serif; font-size: 17px; }
+.em-de-eltob-clock.em-janela-corpo, .em-de-eltob-clock .em-janela-corpo { border-radius: 26px; }
+.em-de-eltob-clock .em-item { border-radius: 12px; padding: 7px 10px; min-height: 30px; color: #dfe5fa; }
+.em-de-eltob-clock .em-item:hover { background-color: rgba(202, 211, 245, 0.10); }
+.em-de-eltob-clock .em-item:focus { background-color: rgba(202, 211, 245, 0.26); box-shadow: inset 0 0 0 2px #dfe5fa; }
+.em-de-eltob-clock .em-item-corpo { spacing: 12px; }
+.em-de-eltob-clock .em-item-nome { font-size: 16px; font-weight: 700; }
+.em-de-eltob-clock .em-item-fixo { background-color: rgba(238, 181, 114, 0.16); }
+.em-de-eltob-clock .em-item-fixo:hover { background-color: rgba(238, 181, 114, 0.24); }
+.em-de-eltob-clock StScrollBar { min-width: 5px; min-height: 5px; }
+.em-de-eltob-clock StScrollBar StBin#trough { background-color: transparent; }
+.em-de-eltob-clock StScrollBar .vhandle, .em-de-eltob-clock StScrollBar .hhandle { background-color: rgba(202, 211, 245, 0.24); border: 0; border-radius: 3px; margin: 0; }
+.em-de-eltob-clock StScrollBar .vhandle:hover, .em-de-eltob-clock StScrollBar .vhandle:active { background-color: rgba(202, 211, 245, 0.42); }
+/* @fim */
