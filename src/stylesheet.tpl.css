@@ -18,7 +18,6 @@
 .ec-title { font-size: 11px; font-weight: 700; letter-spacing: 0.66px; color: {{subtext0}}; }
 .ec-dim { color: {{subtext0}}; }
 .ec-small { font-size: 12px; }
-.ec-tiny { font-size: 11px; }
 .ec-head { padding: 2px 2px 0 2px; }
 .ec-clock { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; font-feature-settings: "tnum"; }
 
@@ -34,6 +33,10 @@
 
 /* ---- Timer e cronometro ---- */
 .ec-timer-body { spacing: 12px; }
+.ec-ring-ok { color: {{green}}; }
+.ec-ring-warn { color: {{yellow}}; }
+.ec-ring-crit { color: {{red}}; }
+.ec-ring-idle { color: {{subtext0}}; }
 .ec-ring-text { font-size: 13px; font-weight: 800; font-feature-settings: "tnum"; }
 .ec-sw-time { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; font-feature-settings: "tnum"; padding: 2px 0 4px 0; }
 
@@ -51,7 +54,7 @@
 
 /* ---- Clima ---- */
 .ec-weather { padding: 12px; spacing: 8px; background-color: rgba({{surface0.rgb}}, 0.5); }
-.ec-curve { margin-top: 4px; }
+.ec-curve { margin-top: 4px; color: {{accent}}; }
 .ec-weather-now { spacing: 12px; }
 .ec-weather-temp { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; font-feature-settings: "tnum"; }
 .ec-weather-icon { color: {{text}}; }
@@ -173,22 +176,24 @@
 
 /* @tema moldura */
 /* Só aparência, com as mesmas peças do Clássico. Gerado por eltob-ui/scripts/desenho.py: mude lá. */
-.ec-title { font-size: 13px; letter-spacing: 0; }
-.ec-card { background-color: rgba({{veu.rgb}}, 0.07); border: 1px solid transparent; border-radius: 18px; }
-.ec-sub, .ec-chip-box { background-color: rgba({{veu.rgb}}, 0.07); border-radius: 14px; }
+.ec-title { font-size: {{letra.nota}}px; letter-spacing: 0; }
+.ec-card { background-color: rgba({{veu.rgb}}, {{veu.cartao}}); border: 1px solid transparent; border-radius: {{canto.cartao}}px; }
+.ec-sub, .ec-chip-box { background-color: rgba({{veu.rgb}}, {{veu.cartao}}); border-radius: {{canto.botao}}px; }
 .ec-chip:checked { background-color: {{accent}}; color: {{accent_ink}}; border-color: transparent; }
-.ec-btn, .ec-act { background-color: rgba({{veu.rgb}}, 0.09); border-radius: 14px; }
-.ec-btn:hover, .ec-act:hover { background-color: rgba({{veu.rgb}}, 0.17); }
+.ec-chip:checked:focus { background-color: {{accent}}; box-shadow: inset 0 0 0 2px {{accent_ink}}; }
+.ec-btn, .ec-act { background-color: rgba({{veu.rgb}}, {{veu.botao}}); border-radius: {{canto.botao}}px; }
+.ec-btn:hover, .ec-act:hover { background-color: rgba({{veu.rgb}}, {{veu.forte}}); }
 .ec-btn:focus, .ec-act:focus { box-shadow: inset 0 0 0 2px {{accent}}; }
 .ec-btn-primary { background-color: {{accent}}; color: {{accent_ink}}; }
 .ec-btn-primary:hover { background-color: {{accent_press}}; }
-.ec-btn-primary:focus { background-color: {{accent_press}}; }
-.ec-sub-item { border-radius: 14px; }
-.ec-sub-item:hover { background-color: rgba({{veu.rgb}}, 0.12); }
-.ec-chip { background-color: rgba({{veu.rgb}}, 0.09); }
-.ec-chip:hover, .ec-chip:focus { background-color: rgba({{veu.rgb}}, 0.17); }
+.ec-btn-primary:focus { background-color: {{accent_press}}; box-shadow: inset 0 0 0 2px {{accent_ink}}; }
+.ec-sub-item { border-radius: {{canto.botao}}px; }
+.ec-sub-item:hover { background-color: rgba({{veu.rgb}}, {{veu.passa}}); }
+.ec-sub-item:focus { background-color: rgba({{veu.rgb}}, {{veu.passa}}); box-shadow: inset 0 0 0 2px {{accent}}; }
+.ec-chip { background-color: rgba({{veu.rgb}}, {{veu.botao}}); }
+.ec-chip:hover, .ec-chip:focus { background-color: rgba({{veu.rgb}}, {{veu.forte}}); }
 .ec-chip:checked:hover, .ec-chip:checked:focus { background-color: {{accent_press}}; }
-.ec-time-tile { border-radius: 18px; background-color: {{accent}}; color: {{accent_ink}}; }
+.ec-time-tile { border-radius: {{canto.cartao}}px; background-color: {{accent}}; color: {{accent_ink}}; }
 .ec-sub-item:checked { background-color: rgba({{accent.rgb}}, 0.18); color: {{accent}}; }
 .ec-act-ic { color: {{accent}}; }
 /* @fim */

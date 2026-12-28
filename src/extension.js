@@ -119,7 +119,7 @@ export default class EltobClockExtension extends Extension {
     this._unhookAll();
     this._labels = null;
     this._restoreDateMenu();
-    this._tema.destroy();
+    this._tema?.destroy();
     this._tema = null;
     this._settings = null;
   }

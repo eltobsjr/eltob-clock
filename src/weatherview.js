@@ -43,7 +43,6 @@ function tempValue(info) {
 }
 
 const CURVE_H = 48;
-const CURVE_COLOR = [183, 189, 248];
 
 function locationName(loc) {
   const name = loc.get_name();
@@ -228,7 +227,8 @@ export class WeatherCard {
       const x = Number.isNaN(cx) || Number.isNaN(ax) || cw === 0 ? (i + 0.5) / values.length * w : cx - ax + cw / 2;
       return [x, ys[i]];
     });
-    const [R, G, B] = CURVE_COLOR.map(c => c / 255);
+    const color = area.get_theme_node().get_foreground_color();     // .ec-curve
+    const [R, G, B] = [color.red / 255, color.green / 255, color.blue / 255];
     const cr = area.get_context();
     const trace = () => {
       cr.moveTo(...points[0]);

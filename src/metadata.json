@@ -3,9 +3,6 @@
   "description": "Relógio da barra do GNOME configurável: você escolhe os blocos da barra e o layout do popup.\n\n* Barra por blocos: hora ou data com formato strftime próprio, timer, cronômetro, clima e texto livre, em texto ou pílula\n* Popup com timer, cronômetro e clima; cartões que você mostra, esconde, ordena e deixa compactos\n* Transições suaves quando o popup ou os cartões mudam de tamanho\n* Clima do próprio GNOME (libgweather + GeoClue), sem rede nem localização guardadas pela extensão\n* Visual da família Eltob Indicator (Catppuccin Macchiato)\n\nFork do Numeric Clock (MIT, Nick Otmazgin). Wayland e X11.",
   "uuid": "eltob-clock@eltobsjr.gmail.com",
   "shell-version": [
-    "45",
-    "46",
-    "47",
     "48",
     "49",
     "50",

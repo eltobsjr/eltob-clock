@@ -34,10 +34,20 @@ export class DesktopWidgets {
     try { this._clientId = client?.connect('changed', () => this._refreshAll()) ?? 0; } catch { /* sem clima */ }
 
     this._build();
-    this._tickId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 1, () => {
-      this._refreshAll();
-      return GLib.SOURCE_CONTINUE;
-    });
+    this._syncTick();
+  }
+
+  /** Coberto pela Moldura, o laço de 1 s para: ninguém vê o que ele desenha. */
+  _syncTick() {
+    if (this._covered || !this._items.length) {
+      if (this._tickId) GLib.source_remove(this._tickId);
+      this._tickId = 0;
+    } else if (!this._tickId) {
+      this._tickId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 1, () => {
+        this._refreshAll();
+        return GLib.SOURCE_CONTINUE;
+      });
+    }
   }
 
   // ── Construcao ────────────────────────────────────────────────────
@@ -52,6 +62,7 @@ export class DesktopWidgets {
     }
     this._clear();
     this._build();
+    this._syncTick();
   }
 
   _build() {
@@ -264,6 +275,8 @@ export class DesktopWidgets {
   setCovered(on) {
     this._covered = on;
     for (const it of this._items) it.actor.visible = !on;
+    this._syncTick();
+    if (!on) this._refreshAll();
   }
 
   destroy() {

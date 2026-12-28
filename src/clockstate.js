@@ -108,13 +108,13 @@ export class ClockState {
     this.tm = L.timerCancel();
     gravaJson(ARQUIVO, { sw: this.sw, tm: this.tm });
     try {
-      Main.notify(_('Eltob Clock'), `${_('Timer finished')}: ${L.formatDuration(total)}`);
+      Main.notify(_('Eltob Clock'), `${_('Timer terminado')}: ${L.formatDuration(total)}`);
     } catch (e) {
       console.error(`[Eltob Clock] notify: ${e.message}`);
     }
     if (this._settings.get_boolean('timer-sound')) {
       try {
-        global.display.get_sound_player().play_from_theme('complete', _('Timer finished'), null);
+        global.display.get_sound_player().play_from_theme('complete', _('Timer terminado'), null);
       } catch (e) {
         console.warn(`[Eltob Clock] sound: ${e.message}`);
       }

@@ -21,7 +21,6 @@
 .ec-title { font-size: 11px; font-weight: 700; letter-spacing: 0.66px; color: #a5adcb; }
 .ec-dim { color: #a5adcb; }
 .ec-small { font-size: 12px; }
-.ec-tiny { font-size: 11px; }
 .ec-head { padding: 2px 2px 0 2px; }
 .ec-clock { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; font-feature-settings: "tnum"; }
 
@@ -37,6 +36,10 @@
 
 /* ---- Timer e cronometro ---- */
 .ec-timer-body { spacing: 12px; }
+.ec-ring-ok { color: #a6da95; }
+.ec-ring-warn { color: #eed49f; }
+.ec-ring-crit { color: #ed8796; }
+.ec-ring-idle { color: #a5adcb; }
 .ec-ring-text { font-size: 13px; font-weight: 800; font-feature-settings: "tnum"; }
 .ec-sw-time { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; font-feature-settings: "tnum"; padding: 2px 0 4px 0; }
 
@@ -54,7 +57,7 @@
 
 /* ---- Clima ---- */
 .ec-weather { padding: 12px; spacing: 8px; background-color: rgba(54, 58, 79, 0.5); }
-.ec-curve { margin-top: 4px; }
+.ec-curve { margin-top: 4px; color: #8aadf4; }
 .ec-weather-now { spacing: 12px; }
 .ec-weather-temp { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; font-feature-settings: "tnum"; }
 .ec-weather-icon { color: #cad3f5; }
@@ -174,6 +177,7 @@
 .calendar-today, .calendar-today:selected { background-color: #8aadf4; color: #181926; font-weight: 700; }
 .calendar-today:hover, .calendar-today:focus { background-color: #8aadf4; color: #181926; }
 
+
 /* ==== tema Moldura ==== */
 .tema-moldura-eltob-clock .ec-col { min-width: 290px; padding: 6px 6px 6px 14px; spacing: 8px; border-left: 1px solid rgba(58, 64, 96, 0.8); margin-left: 8px; color: #dfe5fa; }
 .tema-moldura-eltob-clock .ec-row { spacing: 8px; }
@@ -185,7 +189,6 @@
 .tema-moldura-eltob-clock .ec-title { font-size: 11px; font-weight: 700; letter-spacing: 0.66px; color: #aeb7d6; }
 .tema-moldura-eltob-clock .ec-dim { color: #aeb7d6; }
 .tema-moldura-eltob-clock .ec-small { font-size: 12px; }
-.tema-moldura-eltob-clock .ec-tiny { font-size: 11px; }
 .tema-moldura-eltob-clock .ec-head { padding: 2px 2px 0 2px; }
 .tema-moldura-eltob-clock .ec-clock { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; font-feature-settings: "tnum"; }
 .tema-moldura-eltob-clock .ec-btn { background-color: #2b2f47; color: #dfe5fa; border-radius: 12px; height: 36px; padding: 0 12px; font-size: 13px; font-weight: 700; text-align: center; }
@@ -197,6 +200,10 @@
 .tema-moldura-eltob-clock .ec-chip:hover, .tema-moldura-eltob-clock .ec-chip:focus { background-color: rgba(238, 181, 114, 0.16); }
 .tema-moldura-eltob-clock .ec-chip:checked { background-color: #eeb572; color: #181a28; }
 .tema-moldura-eltob-clock .ec-timer-body { spacing: 12px; }
+.tema-moldura-eltob-clock .ec-ring-ok { color: #a6da95; }
+.tema-moldura-eltob-clock .ec-ring-warn { color: #eed49f; }
+.tema-moldura-eltob-clock .ec-ring-crit { color: #ed8796; }
+.tema-moldura-eltob-clock .ec-ring-idle { color: #aeb7d6; }
 .tema-moldura-eltob-clock .ec-ring-text { font-size: 13px; font-weight: 800; font-feature-settings: "tnum"; }
 .tema-moldura-eltob-clock .ec-sw-time { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; font-feature-settings: "tnum"; padding: 2px 0 4px 0; }
 .tema-moldura-eltob-clock .ec-act { background-color: #2b2f47; color: #dfe5fa; border-radius: 12px; height: 36px; padding: 0 12px; font-size: 12px; font-weight: 700; }
@@ -210,7 +217,7 @@
 .tema-moldura-eltob-clock .ec-sub-item:hover, .tema-moldura-eltob-clock .ec-sub-item:focus { background-color: rgba(238, 181, 114, 0.16); }
 .tema-moldura-eltob-clock .ec-sub-item:checked { background-color: rgba(238, 181, 114, 0.22); color: #eeb572; }
 .tema-moldura-eltob-clock .ec-weather { padding: 12px; spacing: 8px; background-color: rgba(43, 47, 71, 0.5); }
-.tema-moldura-eltob-clock .ec-curve { margin-top: 4px; }
+.tema-moldura-eltob-clock .ec-curve { margin-top: 4px; color: #eeb572; }
 .tema-moldura-eltob-clock .ec-weather-now { spacing: 12px; }
 .tema-moldura-eltob-clock .ec-weather-temp { font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; font-feature-settings: "tnum"; }
 .tema-moldura-eltob-clock .ec-weather-icon { color: #dfe5fa; }
@@ -313,3 +320,23 @@
 .tema-moldura-eltob-clock .ec-desktop-editorial.ec-accent-rosewater .ec-desktop-mark { background-color: #f4dbd6; }
 .tema-moldura-eltob-clock .calendar-today, .tema-moldura-eltob-clock .calendar-today:selected { background-color: #eeb572; color: #181a28; font-weight: 700; }
 .tema-moldura-eltob-clock .calendar-today:hover, .tema-moldura-eltob-clock .calendar-today:focus { background-color: #eeb572; color: #181a28; }
+.tema-moldura-eltob-clock .ec-title { font-size: 13px; letter-spacing: 0; }
+.tema-moldura-eltob-clock .ec-card { background-color: rgba(202, 211, 245, 0.07); border: 1px solid transparent; border-radius: 18px; }
+.tema-moldura-eltob-clock .ec-sub, .tema-moldura-eltob-clock .ec-chip-box { background-color: rgba(202, 211, 245, 0.07); border-radius: 14px; }
+.tema-moldura-eltob-clock .ec-chip:checked { background-color: #eeb572; color: #1d1406; border-color: transparent; }
+.tema-moldura-eltob-clock .ec-chip:checked:focus { background-color: #eeb572; box-shadow: inset 0 0 0 2px #1d1406; }
+.tema-moldura-eltob-clock .ec-btn, .tema-moldura-eltob-clock .ec-act { background-color: rgba(202, 211, 245, 0.09); border-radius: 14px; }
+.tema-moldura-eltob-clock .ec-btn:hover, .tema-moldura-eltob-clock .ec-act:hover { background-color: rgba(202, 211, 245, 0.17); }
+.tema-moldura-eltob-clock .ec-btn:focus, .tema-moldura-eltob-clock .ec-act:focus { box-shadow: inset 0 0 0 2px #eeb572; }
+.tema-moldura-eltob-clock .ec-btn-primary { background-color: #eeb572; color: #1d1406; }
+.tema-moldura-eltob-clock .ec-btn-primary:hover { background-color: #c99a66; }
+.tema-moldura-eltob-clock .ec-btn-primary:focus { background-color: #c99a66; box-shadow: inset 0 0 0 2px #1d1406; }
+.tema-moldura-eltob-clock .ec-sub-item { border-radius: 14px; }
+.tema-moldura-eltob-clock .ec-sub-item:hover { background-color: rgba(202, 211, 245, 0.12); }
+.tema-moldura-eltob-clock .ec-sub-item:focus { background-color: rgba(202, 211, 245, 0.12); box-shadow: inset 0 0 0 2px #eeb572; }
+.tema-moldura-eltob-clock .ec-chip { background-color: rgba(202, 211, 245, 0.09); }
+.tema-moldura-eltob-clock .ec-chip:hover, .tema-moldura-eltob-clock .ec-chip:focus { background-color: rgba(202, 211, 245, 0.17); }
+.tema-moldura-eltob-clock .ec-chip:checked:hover, .tema-moldura-eltob-clock .ec-chip:checked:focus { background-color: #c99a66; }
+.tema-moldura-eltob-clock .ec-time-tile { border-radius: 18px; background-color: #eeb572; color: #1d1406; }
+.tema-moldura-eltob-clock .ec-sub-item:checked { background-color: rgba(238, 181, 114, 0.18); color: #eeb572; }
+.tema-moldura-eltob-clock .ec-act-ic { color: #eeb572; }

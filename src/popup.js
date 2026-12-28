@@ -16,8 +16,6 @@ import { formatHasDate } from './sparkline.js';
 export const MENU_STYLES = [['system', 'Padrão'], ['light', 'Claro'], ['dark', 'Escuro']];
 export { timerLevel };
 
-const RING_COLORS = { ok: [166, 218, 149], warn: [238, 212, 159], crit: [237, 135, 150], idle: [128, 135, 162] };
-
 function hms(ms) {
   const total = Math.max(0, Math.floor(ms / 1000));
   const p = n => String(n).padStart(2, '0');
@@ -117,7 +115,7 @@ class ClockCard extends Card {
 class Ring {
   constructor(size) {
     this.actor = new St.Widget({ layout_manager: new Clutter.BinLayout(), style_class: 'ec-ring' });
-    this._area = new St.DrawingArea({ width: size, height: size });
+    this._area = new St.DrawingArea({ width: size, height: size, style_class: 'ec-ring-area ec-ring-idle' });
     this._area.connect('repaint', a => this._paint(a));
     this._text = new St.Label({ style_class: 'ec-ring-text', x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER });
     this.actor.add_child(this._area);
@@ -128,6 +126,10 @@ class Ring {
 
   set(fraction, level, text) {
     this._fraction = fraction;
+    if (level !== this._level) {
+      this._area.remove_style_class_name(`ec-ring-${this._level}`);
+      this._area.add_style_class_name(`ec-ring-${level}`);
+    }
     this._level = level;
     this._text.text = text;
     this._area.queue_repaint();
@@ -139,12 +141,12 @@ class Ring {
     const r = Math.min(w, h) / 2 - 4;
     cr.setLineWidth(5);
     cr.setLineCap(1);
-    cr.setSourceRGBA(0.5, 0.53, 0.64, 0.22);
+    const { red, green, blue } = area.get_theme_node().get_foreground_color();     // .ec-ring-ok, -warn, -crit, -idle
+    cr.setSourceRGBA(red / 255, green / 255, blue / 255, 0.22);
     cr.arc(w / 2, h / 2, r, 0, 2 * Math.PI);
     cr.stroke();
     if (this._fraction > 0) {
-      const [R, G, B] = RING_COLORS[this._level] ?? RING_COLORS.ok;
-      cr.setSourceRGBA(R / 255, G / 255, B / 255, 1);
+      cr.setSourceRGBA(red / 255, green / 255, blue / 255, 1);
       cr.arc(w / 2, h / 2, r, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * this._fraction);
       cr.stroke();
     }
