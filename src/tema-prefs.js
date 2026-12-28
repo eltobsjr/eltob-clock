@@ -27,6 +27,16 @@ export function tinge(css) {
     return css.replace(/#[0-9a-f]{6}\b/gi, h => c[FABRICA[h.toLowerCase()]] ?? h);
 }
 
+// Moldura de fábrica: vale quando não há tema gravado
+const MOLDURA = {mantle: '#1e2030', crust: '#181a28', text: '#dfe5fa', subtext0: '#aeb7d6', accent: '#eeb572', accent_ink: '#1d1406',
+    veu: '#cad3f5',
+    green: '#a6da95', yellow: '#eed49f', red: '#ed8796', sky: '#a9b8ef', peach: '#f5a97f', blue: '#eeb572'};
+/** As cores de uma extensão: as do tema dela, senão as do geral. */
+export function coresDe(id) {
+    const d = le(), c = d.cores_de?.[id] ?? d.cores ?? {};
+    return Object.fromEntries(Object.entries(MOLDURA).map(([k, v]) => [k, /^#[0-9a-f]{6}$/i.test(c[k] ?? '') ? c[k] : v]));
+}
+
 const central = () => {
     const f = GLib.build_filenamev([GLib.get_home_dir(), '.local', 'bin', 'eltob']);
     return GLib.file_test(f, GLib.FileTest.IS_EXECUTABLE) ? f : null;
@@ -87,3 +97,13 @@ export function grupoTema(id, outras = []) {
     }
     return g;
 }
+
+/** Só o controle: o tema de uma extensão, para as janelas feitas com ajustes.js. */
+export function escolhaTema(id) {
+    const d = le(), lista = [['', 'Seguir o geral'], ...(central() ? d.temas ?? [] : [])];
+    const w = new Gtk.DropDown({model: Gtk.StringList.new(lista.map(o => o[1])), selected: Math.max(0,
+        lista.findIndex(o => o[0] === (d.escolhas?.[id] ?? '')))});
+    w.connect('notify::selected', () => chama('tema', lista[w.selected][0] || 'seguir', '--extensao', id));
+    return w;
+}
+export const abreCentral = central() ? () => chama('central') : null;
